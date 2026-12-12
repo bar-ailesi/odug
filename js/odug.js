@@ -1,0 +1,233 @@
+/* Odug — çocuklar için çevrimdışı bilim uygulaması. Bar ailesinden.
+   Kod: GPL-3.0-or-later. İçerik (metinler, çizimler): CC BY-NC-SA 4.0.
+   İnternete bağlanmaz, veri toplamaz, reklam ve takip içermez. */
+(function(){
+'use strict';
+const SURUM='0.6.0';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Odug'un yüzü: uyanık, kocaman gözlü yuvarlak bir kafa ve tepesinde bir filiz. */
+/* Odug'un 12 yüzü. Çocuk birini seçer; seçim yalnız bu cihazda kalır. */
+const YUZLER=[
+ {ad:'Mutlu Odug',r:'#ff7a45',g:'n',a:'gul'},
+ {ad:'Şaşkın Odug',r:'#3d7bff',g:'kocaman',a:'o'},
+ {ad:'Göz kırpan Odug',r:'#22b07d',g:'kirp',a:'gul'},
+ {ad:'Kahkaha atan Odug',r:'#ffb020',g:'kapali',a:'genis'},
+ {ad:'Meraklı Odug',r:'#b05cff',g:'n',a:'duz',e:'kas'},
+ {ad:'Bilim insanı Odug',r:'#14a3b8',g:'n',a:'gul',e:'gozluk'},
+ {ad:'Utangaç Odug',r:'#ff6b9a',g:'asagi',a:'kucuk',e:'yanak'},
+ {ad:'Yıldız gözlü Odug',r:'#e5484d',g:'yildiz',a:'genis'},
+ {ad:'Şakacı Odug',r:'#7bc043',g:'kirp',a:'dil'},
+ {ad:'Düşünceli Odug',r:'#6b7bd6',g:'yukari',a:'duz'},
+ {ad:'Uykulu Odug',r:'#a58cff',g:'uykulu',a:'o2'},
+ {ad:'Kâşif Odug',r:'#c98a3c',g:'n',a:'gul',e:'sapka'}];
+const KAYIT_YUZ='odug.yuz.v1';
+function secilenYuz(){try{const n=+localStorage.getItem(KAYIT_YUZ);return n>=0&&n<12?n:0}catch(e){return 0}}
+function yuzYaz(n){try{localStorage.setItem(KAYIT_YUZ,String(n))}catch(e){}}
+function gozCiz(cx,t){const P='#1f2340';
+ switch(t){
+  case 'kocaman':return `<circle cx="${cx}" cy="53" r="14" fill="#fff"/><circle cx="${cx}" cy="53" r="5" fill="${P}"/><circle cx="${cx+2}" cy="50" r="1.8" fill="#fff"/>`;
+  case 'kirp':return cx>50?`<path d="M${cx-9} 55 Q${cx} 47 ${cx+9} 55" stroke="${P}" stroke-width="4" fill="none" stroke-linecap="round"/>`:gozCiz(cx,'n');
+  case 'kapali':return `<path d="M${cx-9} 56 Q${cx} 46 ${cx+9} 56" stroke="${P}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  case 'asagi':return `<circle cx="${cx}" cy="54" r="11" fill="#fff"/><circle cx="${cx-1}" cy="59" r="5.5" fill="${P}"/>`;
+  case 'yukari':return `<circle cx="${cx}" cy="54" r="11" fill="#fff"/><circle cx="${cx+3}" cy="49" r="5.5" fill="${P}"/><circle cx="${cx+4}" cy="47" r="1.6" fill="#fff"/>`;
+  case 'uykulu':return `<circle cx="${cx}" cy="54" r="11" fill="#fff"/><circle cx="${cx}" cy="57" r="5" fill="${P}"/><path d="M${cx-12} 54 A12 12 0 0 1 ${cx+12} 54Z" fill="currentColor"/><path d="M${cx-11} 54 H${cx+11}" stroke="${P}" stroke-width="2.5" stroke-linecap="round"/>`;
+  case 'yildiz':{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?5:12;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(54+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="#ffe066" stroke="${P}" stroke-width="2" stroke-linejoin="round"/>`}
+  default:return `<circle cx="${cx}" cy="54" r="12" fill="#fff"/><circle cx="${cx+2}" cy="55" r="6" fill="${P}"/><circle cx="${cx+4}" cy="52" r="2" fill="#fff"/>`}}
+function agizCiz(t){const P='#1f2340';
+ switch(t){
+  case 'o':return `<ellipse cx="50" cy="75" rx="6" ry="7" fill="${P}"/>`;
+  case 'o2':return `<ellipse cx="50" cy="75" rx="4" ry="4.5" fill="${P}"/><text x="76" y="30" font-size="14" font-weight="700" fill="${P}" font-family="sans-serif">z</text><text x="85" y="20" font-size="10" font-weight="700" fill="${P}" font-family="sans-serif">z</text>`;
+  case 'genis':return `<path d="M37 69 Q50 69 63 69 Q61 84 50 84 Q39 84 37 69Z" fill="${P}"/><path d="M43 79 Q50 75 57 79 Q54 83 50 83 Q46 83 43 79Z" fill="#ff8fa3"/>`;
+  case 'duz':return `<path d="M43 74 H57" stroke="${P}" stroke-width="4" stroke-linecap="round"/>`;
+  case 'kucuk':return `<path d="M45 73 Q50 77 55 73" stroke="${P}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  case 'dil':return `<path d="M40 71 Q50 79 60 71" stroke="${P}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M47 75 Q47 84 52 84 Q57 84 56 75Z" fill="#ff6b8b"/>`;
+  default:return `<path d="M41 72 Q50 79 59 72" stroke="${P}" stroke-width="4" fill="none" stroke-linecap="round"/>`}}
+function ekCiz(t){const P='#1f2340';
+ switch(t){
+  case 'kas':return `<path d="M26 40 Q36 34 45 39" stroke="${P}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M56 42 Q64 41 73 43" stroke="${P}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  case 'gozluk':return `<circle cx="36" cy="54" r="14" fill="none" stroke="${P}" stroke-width="3.5"/><circle cx="64" cy="54" r="14" fill="none" stroke="${P}" stroke-width="3.5"/><path d="M50 52 H50" stroke="${P}" stroke-width="3.5" stroke-linecap="round"/><path d="M47 53 Q50 50 53 53" stroke="${P}" stroke-width="3" fill="none"/>`;
+  case 'yanak':return `<ellipse cx="27" cy="68" rx="7" ry="4.5" fill="#ff3d6e" opacity=".45"/><ellipse cx="73" cy="68" rx="7" ry="4.5" fill="#ff3d6e" opacity=".45"/>`;
+  case 'sapka':return `<path d="M18 34 Q50 14 82 34 Q50 28 18 34Z" fill="#6b4a22"/><path d="M30 31 Q32 12 50 11 Q68 12 70 31 Q50 25 30 31Z" fill="#8a6230"/><path d="M31 27 Q50 21 69 27" stroke="#ffd166" stroke-width="3" fill="none"/>`;
+  default:return ''}}
+const YUZ=(boy=40,n)=>{const Y=YUZLER[n===undefined?secilenYuz():n];return `<svg viewBox="0 0 100 100" width="${boy}" height="${boy}" aria-hidden="true" style="color:${Y.r}">
+${Y.e==='sapka'?'':`<path d="M50 20 C50 12 54 6 62 4 C62 12 57 18 50 20Z" fill="#22b07d"/><path d="M50 21 C49 14 44 9 37 8 C38 15 43 19 50 21Z" fill="#3fcf8a"/>`}
+<circle cx="50" cy="58" r="38" fill="${Y.r}"/><circle cx="50" cy="63" r="30" fill="#fff" opacity=".22"/>
+${gozCiz(36,Y.g)}${gozCiz(64,Y.g)}${agizCiz(Y.a)}${ekCiz(Y.e)}</svg>`};
+
+/* ---------- Bar'ın sesiyle dinleme: dosyalar sırayla çalınır, yalnız düğmeye basınca ---------- */
+let calan=null,calanDugme=null;
+function sesDur(){if(calan){calan.pause();calan=null}if(calanDugme){calanDugme.classList.remove('caliyor');calanDugme.setAttribute('aria-label','Dinle');calanDugme=null}}
+function sesCal(liste,dugme){const ayni=calanDugme===dugme;sesDur();if(ayni||!liste||!liste.length)return;
+ calanDugme=dugme;dugme.classList.add('caliyor');dugme.setAttribute('aria-label','Durdur');let i=0;
+ const sonraki=()=>{if(calanDugme!==dugme)return;if(i>=liste.length){sesDur();return}const a=new Audio(liste[i++]);calan=a;a.onended=()=>setTimeout(sonraki,250);a.onerror=sonraki;a.play().catch(sonraki)};sonraki()}
+const dinleDugme=(id)=>{const l=sesListe(id);return l&&l.length?dinleHtml(id):''};
+const dinleHtml=(id)=>`<button type="button" class="dinle" data-ses="${id}" aria-label="Dinle"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="dalga" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>`;
+function sesListe(id){const [tur,pk,k]=id.split(':');const S=(window.ODUG_SES||{})[pk];if(!S)return null;
+ if(tur==='soru')return (S.deney[k]||[]).slice(0,1);if(tur==='neden')return (S.deney[k]||[]).slice(1);if(tur==='kart')return S.kart[+k];return null}
+document.addEventListener('click',e=>{const b=e.target.closest('button.dinle');if(b)sesCal(sesListe(b.dataset.ses),b)});
+addEventListener('hashchange',sesDur);
+
+/* ---------- güvenli yerel kayıt (yalnız bu cihazda kalır) ---------- */
+const KAYIT='odug.ilerleme.v1';
+function ilerlemeOku(){try{return JSON.parse(localStorage.getItem(KAYIT))||{}}catch(e){return {}}}
+function ilerlemeYaz(paket,deney){try{const d=ilerlemeOku();(d[paket]=d[paket]||{})[deney]=1;localStorage.setItem(KAYIT,JSON.stringify(d))}catch(e){}}
+
+/* ---------- paket kaydı ---------- */
+const PAKETLER={};const SIRA=[];
+const YAKINDA=[];
+
+/* Çizim araçları: her paket deneylerini bu kanvas araçlarıyla çizer. */
+function arac(C){const X=C.getContext('2d');let anim=null;
+ const T={X,R:()=>Math.random(),
+  yuvarlak(x,y,w,h,r,fill,stroke){X.beginPath();X.roundRect(x,y,w,h,r);if(fill){X.fillStyle=fill;X.fill()}if(stroke){X.strokeStyle=stroke;X.lineWidth=3;X.stroke()}},
+  yazi(t,x,y,s=18,c='#1f2340',al='center'){X.font=`700 ${s}px Nunito,sans-serif`;X.fillStyle=c;X.textAlign=al;X.fillText(t,x,y)},
+  arka(){const g=X.createLinearGradient(0,0,0,420);g.addColorStop(0,'#dff0ff');g.addColorStop(1,'#f7fbff');X.fillStyle=g;X.fillRect(0,0,640,420);X.fillStyle='#c9a77a';X.fillRect(0,350,640,70);X.fillStyle='#b18e62';X.fillRect(0,350,640,6)},
+  cerceve(f,sure,bitti){if(anim)cancelAnimationFrame(anim);const t0=performance.now();const ad=()=>{const p=Math.min(1,(performance.now()-t0)/sure);f(p);if(p<1)anim=requestAnimationFrame(ad);else{anim=null;bitti&&bitti()}};ad()},
+  durdur(){if(anim)cancelAnimationFrame(anim);anim=null}};
+ return T}
+
+/* ---------- soru-cevap: yalnız sabit bilgi kartlarından ---------- */
+const KATLA={'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u'};
+const katla=s=>s.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g,c=>KATLA[c]).replace(/[^a-z0-9 ]+/g,' ');
+const DOLGU=new Set('ne nedir neden nasil niye mi mu bir ve ile bu su o da de icin olur oluyor hangi kac ki gibi ama veya cok az daha en var yok ben sen biz bana bize sana odug lutfen acaba yapar yapiyor'.split(' '));
+const kelimeler=s=>katla(s).split(/\s+/).filter(w=>w.length>1&&!DOLGU.has(w));
+function benzer(w,k){if(w===k)return 1;const n=Math.min(w.length,k.length);if(n<3)return 0;const kok=Math.min(5,k.length);if(w.length>=kok&&w.slice(0,kok)===k.slice(0,kok))return .9;if(k.length>=4&&w.startsWith(k))return .9;if(w.length>=4&&k.startsWith(w))return .7;return 0}
+function kartBul(paket,soru){const ws=kelimeler(soru);if(!ws.length)return null;let en=null,es=0;
+ for(const k of paket.kartlar){let s=0;for(const a of k.a){const ak=katla(a).trim();const ap=ak.split(' ');
+   if(ap.length>1){if(katla(soru).includes(ak))s+=2.2;continue}
+   let b=0;for(const w of ws)b=Math.max(b,benzer(w,ak));s+=b}
+  s+= (k.oncelik||0);
+  if(s>es){es=s;en=k}}
+ return es>=0.9?en:null}
+/* Çocuk kişisel bilgi yazmaya kalkarsa nazikçe durdur; hiçbir şey saklanmaz zaten. */
+const KISISEL=/(\d[\s-]?){7,}|adres|telefon|numara|sifre|parola|soyad|okulum|evim nerede|instagram|whatsapp|@/;
+function kisiselMi(s){return KISISEL.test(katla(s))||/@/.test(s)}
+
+/* Türkçe tamlayan eki: "Fizik Atölyesi'nin", "Kimya Mutfağı'nın" */
+function tamlayan(ad){const k=ad.toLocaleLowerCase('tr');const sesli=k.match(/[aeıioöuü]/g)||['e'];const s=sesli[sesli.length-1];
+ const e={'a':'ın','ı':'ın','e':'in','i':'in','o':'un','u':'un','ö':'ün','ü':'ün'}[s];return "'"+(/[aeıioöuü]$/.test(k)?'n':'')+e}
+
+/* ---------- ebeveyn kapısı ---------- */
+const SAYI=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'];
+const ONLAR=['','on','yirmi'];
+const yaziyla=n=>(ONLAR[Math.floor(n/10)]+' '+SAYI[n%10]).trim();
+let kapiAcik=false,kapiYanlis=0,kapiCevap=0,kapiHedef='#/ebeveyn/bilgi';
+
+/* ---------- yönlendirme ---------- */
+let T=null,ekranTemizle=null;
+function cizEkran(html){if(ekranTemizle){ekranTemizle();ekranTemizle=null}$('ekran').innerHTML=html;scrollTo(0,0)}
+function rota(){const h=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+ if(!h.length)return anaEkran();
+ if(h[0]==='yuzler')return yuzEkran();
+ if(h[0]==='ebeveyn')return h[1]==='bilgi'&&kapiAcik?ebeveynBilgi(h[2]):ebeveynKapi();
+ const P=PAKETLER[h[0]];if(!P)return anaEkran();
+ if(!h[1])return paketEkran(P);
+ if(h[1]==='sor')return sorEkran(P);
+ return deneyEkran(P,h[1])}
+
+function anaEkran(){const il=ilerlemeOku();document.title='Odug';
+ const kart=SIRA.map(k=>{const P=PAKETLER[k],n=Object.keys(P.deneyler).length,b=Object.keys(il[k]||{}).filter(d=>P.deneyler[d]).length;
+  return `<a class="pk" style="--r:${P.renk}" href="#/${k}"><span class="etiket">${n} deney · ${P.kartlar.length} bilgi kartı</span><h2>${esc(P.ad)}</h2><p>${esc(P.kisa)}</p><div class="cubuk" aria-label="${b} / ${n} deney tamam"><i style="width:${n?b/n*100:0}%"></i></div></a>`}).join('');
+ const yak=YAKINDA.map(y=>`<div class="pk yakinda" style="--r:${y.renk}" aria-disabled="true"><span class="etiket">Yakında</span><h2>${esc(y.ad)}</h2><p>${esc(y.kisa)}</p></div>`).join('');
+ cizEkran(`<div class="w"><section class="selam">${YUZ(150)}<div><h1>Merhaba, ben ${esc(YUZLER[secilenYuz()].ad)}!</h1><p>Adım eski Türkçede "uyanık" demek. Merakını uyandırmak için buradayım. Bir laboratuvar seç, önce tahmin et, sonra deneyi kendin yap.</p><p><a class="dugme" href="#/yuzler">Odug'unun yüzünü seç</a></p></div></section>
+ <div class="paketler">${kart}${yak}</div><p class="bar-satir">Odug, Bar ailesinden bir yapay zekâdır.</p></div>`)}
+
+function paketEkran(P){const il=ilerlemeOku()[P.kimlik]||{};document.title=P.ad+' · Odug';
+ const dk=Object.entries(P.deneyler).map(([k,D])=>`<a class="dk ${il[k]?'tamam':''}" href="#/${P.kimlik}/${k}"><b>${esc(D.ad)}</b><span>${esc(D.soru)}</span></a>`).join('');
+ cizEkran(`<div class="w" style="--paket:${P.renk}"><div class="pbas"><h1>${esc(P.ad)}</h1><p>${esc(P.giris)}</p></div><div class="deneyler">${dk}</div>
+ <div class="sorkart">${YUZ(56)}<div><b>Aklına bir soru mu takıldı?</b><p>Odug, bu laboratuvarın bilgi kartlarından cevap verir.</p></div><a class="dugme ana" href="#/${P.kimlik}/sor">Odug'a sor</a></div></div>`)}
+
+function deneyEkran(P,k){const D=P.deneyler[k];if(!D)return paketEkran(P);document.title=D.ad+' · Odug';
+ const sek=Object.entries(P.deneyler).map(([kk,DD])=>`<a href="#/${P.kimlik}/${kk}" class="${kk===k?'on':''}">${esc(DD.ad)}</a>`).join('');
+ cizEkran(`<div class="w"><nav class="sek" aria-label="Deneyler">${sek}</nav></div>
+<div class="w lab"><div class="sahne"><canvas id="cv" width="640" height="420" aria-label="Deney sahnesi"></canvas></div>
+<div class="pan"><h2>${esc(D.ad)}</h2><div class="soru">${esc(D.soru)} ${dinleDugme('soru:'+P.kimlik+':'+k)}</div>
+<span class="adim">1 · Tahmin et</span><div class="sec" id="tahmin"></div>
+<span class="adim">2 · Koşulları seç ve dene</span><div class="kon" id="kon"></div>
+<div style="margin-top:10px"><button class="go" id="basla">Deneyi başlat</button></div>
+<div class="sonuc" id="sonuc" aria-live="polite"></div>
+<span class="adim">3 · Sonuçlar</span><table class="tab"><thead><tr><th>Koşul</th><th>${esc(D.olcu)}</th></tr></thead><tbody id="tablo"></tbody></table>
+<div style="margin-top:10px"><button id="kontrol">Tahminimi kontrol et</button></div></div></div>
+<div class="w alt"><div class="pan" id="neden"><h3>Neden böyle oldu? <span id="nedenSes"></span></h3><p id="nedenYazi">Tahminini kontrol ettiğinde burada açılacak.</p></div><div class="pan"><h3>Evde dene</h3><div id="evde"></div></div></div>
+<div class="w"><p class="kay">Sayılar temsilîdir; gerçek deneyde sonuçlar malzemeye ve ortama göre biraz değişir. Evde yapılacak her deneyi bir büyüğünle birlikte yap.</p>
+<div class="sorkart">${YUZ(56)}<div><b>${esc(D.ad)} hakkında merak ettiğin bir şey var mı?</b><p>Bilgi kartlarından cevap veririm.</p></div><a class="dugme ana" href="#/${P.kimlik}/sor">Odug'a sor</a></div></div>`);
+ T=arac($('cv'));const deneyler=P.yap(T);const DD=deneyler[k];ekranTemizle=()=>T.durdur();
+ P.durum[k]=P.durum[k]||{tahmin:null,deneme:[],p:Object.fromEntries(D.kon.map(c=>[c.id,c.v]))};const S=P.durum[k];
+ const tablo=()=>{$('tablo').innerHTML=S.deneme.length?S.deneme.map(d=>`<tr><td>${esc(d[1])}</td><td>${esc(d[0])}</td></tr>`).join(''):'<tr><td colspan="2" style="color:var(--mut)">Henüz deneme yok. En az iki farklı koşul dene.</td></tr>'};
+ $('tahmin').innerHTML=D.tahmin.map((t,i)=>`<button data-i="${i}" class="${S.tahmin===i?'on':''}">${esc(t)}</button>`).join('');
+ $('kon').innerHTML=D.kon.map(c=>`<label>${esc(c.ad)}<select data-id="${c.id}">${c.sec.map((s,i)=>`<option value="${i}" ${S.p[c.id]===i?'selected':''}>${esc(s)}</option>`).join('')}</select></label>`).join('');
+ const E=D.evde;$('evde').innerHTML=`<b>Malzemeler</b><ul>${E.mal.map(m=>`<li>${esc(m)}</li>`).join('')}</ul><b>Adımlar</b><ol>${E.adim.map(m=>`<li>${esc(m)}</li>`).join('')}</ol><div class="uyari">Güvenlik: ${esc(E.uyari)}</div>`;
+ $('sonuc').textContent=S.tahmin===null?'Önce bir tahmin seç, sonra deneyi başlat.':'Hazır! Deneyi başlat.';
+ const etiket=()=>{const n=S.deneme.length;$('kontrol').textContent=n>=2?'Tahminimi kontrol et':`Tahminimi kontrol et (${Math.min(n,2)}/2 deneme)`};
+ tablo();etiket();
+ T.arka();T.yazi(D.ad,320,200,34);T.yazi('Tahminini seç ve deneyi başlat',320,245,20,'#5b6080');
+ $('tahmin').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tahmin=+b.dataset.i;for(const x of $('tahmin').children)x.classList.toggle('on',x===b);$('sonuc').textContent='Tahminini kaydettim. Şimdi deneyi başlat.'};
+ $('kon').onchange=e=>{const s=e.target.closest('select');if(s)S.p[s.dataset.id]=+s.value};
+ $('basla').onclick=()=>{if(S.tahmin===null){$('sonuc').textContent='Önce yukarıdan bir tahmin seç!';return}
+  $('basla').disabled=true;$('sonuc').textContent='Deney yapılıyor...';
+  DD.calis({...S.p},(olcum,kosul,yorum)=>{S.deneme=S.deneme.filter(d=>d[1]!==kosul).concat([[olcum,kosul]]);tablo();$('sonuc').textContent=yorum;$('basla').disabled=false;etiket();if(S.deneme.length===1)$('sonuc').textContent+=' Şimdi koşulu değiştirip deneyi bir kez daha başlat, sonra tahminini kontrol et.'})};
+ $('kontrol').onclick=()=>{
+  if(S.tahmin===null){$('sonuc').textContent='Önce yukarıdan bir tahmin seç.';return}
+  if(S.deneme.length<2){$('sonuc').textContent=S.deneme.length?'Bir deneme daha lazım: 2. adımdaki koşulu değiştir ve deneyi yeniden başlat.':'Önce deneyi yap: 2. adımda bir koşul seç ve "Deneyi başlat"a bas. Sonra koşulu değiştirip bir kez daha dene.';return}
+  const ok=S.tahmin===D.dogru;ilerlemeYaz(P.kimlik,k);
+  $('sonuc').innerHTML=ok?`<span class="dogru">Tahminin doğru! Tıpkı bir bilim insanı gibi düşündün.</span>`:`<span class="yanlis">Bu sefer tahminin tutmadı. Doğrusu: "${esc(D.tahmin[D.dogru])}". Yanılmak da bilimin parçası!</span>`;
+  $('nedenYazi').textContent=D.neden;$('nedenSes').innerHTML=dinleDugme('neden:'+P.kimlik+':'+k);$('neden').scrollIntoView({behavior:'smooth',block:'nearest'})};
+}
+
+function sorEkran(P){document.title="Odug'a sor · Odug";
+ const oneriler=P.oneriler.map(s=>`<button type="button">${esc(s)}</button>`).join('');
+ cizEkran(`<div class="w" style="max-width:820px"><div class="pbas"><h1>Odug'a sor</h1><p>${esc(P.ad)} hakkında bir soru yaz ya da aşağıdakilerden birine dokun. Odug yalnız bu laboratuvarın bilgi kartlarından cevap verir; soruların hiçbir yere gönderilmez ve kaydedilmez.</p></div>
+ <div class="sohbet" id="sohbet" aria-live="polite"></div><div class="oneri" id="oneri">${oneriler}</div>
+ <form class="sorform" id="sorform" autocomplete="off"><input id="soruGir" maxlength="140" placeholder="Örneğin: Maya neden balonu şişirir?" aria-label="Sorunu yaz" enterkeyhint="send"><button class="dugme ana">Sor</button></form></div>`);
+ const sohbet=$('sohbet');
+ const ekle=(cls,html)=>{const d=document.createElement('div');d.className='bal '+cls;d.innerHTML=(cls.startsWith('odug')?`<span class="balyuz">${YUZ(34)}</span><div>${html}</div>`:html);sohbet.appendChild(d);d.scrollIntoView({block:'nearest',behavior:'smooth'})};
+ ekle('odug',`Merhaba! ${esc(P.ad)} hakkında ne merak ediyorsun?`);
+ const sor=s=>{s=s.trim().slice(0,140);if(!s)return;ekle('cocuk',esc(s));
+  if(kisiselMi(s)){ekle('odug koruma','Bir dakika! Adını, adresini, telefonunu ya da şifreni hiçbir uygulamaya ve kimseye yazma. Ben onlara hiç ihtiyaç duymam. Bana bilim sorabilirsin.');return}
+  const k=kartBul(P,s);
+  if(!k){for(const kk of SIRA){if(kk===P.kimlik)continue;const Q=PAKETLER[kk];if(kartBul(Q,s)){ekle('odug',`Bu soru ${esc(Q.ad)}${tamlayan(Q.ad)} konusu. Oraya gidip bana orada sorabilirsin.<br><a class="dugme kucuk git" href="#/${kk}/sor">${esc(Q.ad)}: Odug'a sor</a>`);return}}
+   ekle('odug',`Bunu henüz bilmiyorum. Bilmediğim bir şeyi uydurmam. Bu soruyu bir büyüğüne ya da öğretmenine sorabilirsin. İstersen şunlardan birini sor: ${P.oneriler.slice(0,3).map(esc).join(' · ')}`);return}
+  ekle('odug',esc(k.c)+' '+dinleDugme('kart:'+P.kimlik+':'+P.kartlar.indexOf(k))+(k.deney&&P.deneyler[k.deney]?`<br><a class="dugme kucuk git" href="#/${P.kimlik}/${k.deney}">Deneyini yap: ${esc(P.deneyler[k.deney].ad)}</a>`:''))};
+ $('sorform').onsubmit=e=>{e.preventDefault();sor($('soruGir').value);$('soruGir').value=''};
+ $('oneri').onclick=e=>{const b=e.target.closest('button');if(b)sor(b.textContent)};
+}
+
+function yuzEkran(){document.title='Yüzünü seç · Odug';const sec=secilenYuz();
+ cizEkran(`<div class="w"><div class="pbas"><h1>Odug'unun yüzünü seç</h1><p>Hangisi sana benziyor? Birine dokun; Odug her yerde o yüzle görünür. İstediğin zaman değiştirebilirsin.</p></div>
+ <div class="yuzler" id="yuzler">${YUZLER.map((Y,i)=>`<button type="button" class="yz ${i===sec?'on':''}" data-i="${i}" aria-pressed="${i===sec}">${YUZ(96,i)}<span>${esc(Y.ad)}</span></button>`).join('')}</div>
+ <p style="text-align:center;margin:10px 0 40px"><a class="dugme ana" href="#/">Tamam, ana ekrana dön</a></p></div>`);
+ $('yuzler').onclick=e=>{const b=e.target.closest('.yz');if(!b)return;const n=+b.dataset.i;yuzYaz(n);
+  for(const x of $('yuzler').children){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)}
+  $('logo').innerHTML=YUZ(40)+'<b>odug</b>'}}
+function ebeveynKapi(){document.title='Ebeveyn köşesi · Odug';
+ const a=11+Math.floor(Math.random()*9),b=3+Math.floor(Math.random()*7);kapiCevap=a*b;
+ cizEkran(`<div class="w"><div class="kapi pan"><h1 style="font-size:30px">Ebeveyn köşesi</h1><p>Bu bölüm büyükler içindir. Devam etmek için işlemin sonucunu rakamla yaz.</p>
+ <div class="islem">${yaziyla(a)} çarpı ${yaziyla(b)}</div><form id="kapiForm"><input id="kapiGir" inputmode="numeric" aria-label="Sonuç"> <button class="dugme ana">Devam</button></form><p id="kapiNot" class="kay"></p>
+ <p><a class="dugme kucuk" href="#/">Ana ekrana dön</a></p></div></div>`);
+ $('kapiForm').onsubmit=e=>{e.preventDefault();if(+$('kapiGir').value===kapiCevap){kapiAcik=true;kapiYanlis=0;location.hash='#/ebeveyn/bilgi'}else{kapiYanlis++;if(kapiYanlis>=3){kapiYanlis=0;location.hash='#/'}else{$('kapiNot').textContent='Olmadı, tekrar dene.';$('kapiGir').value=''}}};
+}
+function ebeveynBilgi(){document.title='Ebeveyn köşesi · Odug';
+ cizEkran(`<div class="w"><div class="metin">
+<h1 style="font-size:36px">Ebeveyn köşesi</h1>
+<h2>Gizlilik</h2>
+<p>Odug hiçbir kişisel bilgi toplamaz, istemez ve hiçbir yere göndermez. Uygulamada hesap, giriş, reklam, analiz aracı, konum, kamera ya da mikrofon kullanımı yoktur. Uygulama internete bağlanmaz; her şey telefonun içinde çalışır.</p>
+<p>Çocuğun "Odug'a sor" bölümüne yazdığı sorular yalnız ekranda gösterilir; saklanmaz, kaydedilmez, gönderilmez. Odug serbest sohbet yapmaz: cevaplarının tamamı uzmanların kontrol edebileceği sabit bilgi kartlarından gelir. Kartlarda cevap yoksa "bilmiyorum" der ve bir büyüğe sormayı önerir. Çocuk soru kutusuna telefon numarası, adres ya da şifre gibi bir şey yazarsa Odug onu nazikçe uyarır.</p>
+<p>Cihazda yalnız tek bir şey tutulur: hangi deneylerin tamamlandığı. Bu bilgi telefondan dışarı çıkmaz; uygulama silinince o da silinir.</p>
+<h2>Güvenlik</h2>
+<p>Deneylerin "Evde dene" bölümleri okul fen derslerinde yapılan basit, güvenli deneylerdir ve her birinde güvenlik notu vardır. Yine de evde yapılan her deneyde bir yetişkinin yanında olmasını öneriyoruz. İyot, sıcak su ve bıçak gerektiren adımları bir yetişkin yapmalıdır.</p>
+<h2>Lisans</h2>
+<p>Odug'un kodu GNU Genel Kamu Lisansı sürüm 3 (GPL-3.0) ile açıktır: kodu inceleyebilir, değiştirebilir ve paylaşabilirsiniz; değiştirilmiş hâlini dağıtan herkes kendi kodunu da aynı lisansla açmak zorundadır. Metinler, çizimler ve anlatımlar Creative Commons Atıf-GayriTicari-AynıLisanslaPaylaş 4.0 (CC BY-NC-SA 4.0) ile paylaşılır: ticari olmayan amaçlarla, kaynak gösterilerek ve aynı lisansla kullanılabilir. Yazı tipleri (Nunito, Baloo 2) SIL Open Font License 1.1 ile kullanılmaktadır.</p>
+<h2>Hakkında</h2>
+<p>Odug ("uyanık"), Bar ailesinden çocuklar için yapılmış bir bilim yapay zekâsıdır. Bilgilerini yetenek paketlerinden alır; ilk paket Biyoloji Laboratuvarı'dır. Sürüm ${SURUM}.</p>
+<p><a class="dugme" href="#/">Ana ekrana dön</a></p></div></div>`);
+ kapiAcik=false}
+
+/* ---------- dışa açık arayüz ---------- */
+window.Odug={SURUM,YUZ,YUZLER,
+ paket(P){P.durum={};P.deneyler=P.yap(arac(document.createElement('canvas')));PAKETLER[P.kimlik]=P;if(!SIRA.includes(P.kimlik))SIRA.push(P.kimlik)},
+ baslat(){$('logo').innerHTML=YUZ(40)+'<b>odug</b>';addEventListener('hashchange',rota);rota();
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}},
+ kartBul,kisiselMi,PAKETLER};
+})();

@@ -1,0 +1,6 @@
+{
+  "appId": "com.odug.bilim",
+  "appName": "Odug",
+  "webDir": "www",
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false }
+}

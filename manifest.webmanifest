@@ -1,0 +1,2 @@
+{"name":"Odug","short_name":"Odug","description":"Çocuklar için internetsiz bilim uygulaması. Bar ailesinden.","lang":"tr","start_url":"./index.html","scope":"./","display":"standalone","orientation":"any","background_color":"#fff8ec","theme_color":"#ff7a45",
+"icons":[{"src":"ikon/odug-192.png","sizes":"192x192","type":"image/png"},{"src":"ikon/odug-512.png","sizes":"512x512","type":"image/png"},{"src":"ikon/odug-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

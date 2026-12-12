@@ -1,3 +1,44 @@
 # Odug
 
-Cocuklar icin internetsiz bilim uygulamasi. Dosyalar yukleniyor.
+**Odug** ("uyanık", eski Türkçe) çocuklar için internetsiz çalışan, açık kaynaklı bir bilim uygulamasıdır. Bar ailesinden.
+
+*Odug (Old Turkic for "awake") is an offline, open-source science app for children. Turkish only for now.*
+
+## Neler var?
+
+| Laboratuvar | Deneyler |
+|---|---|
+| Biyoloji Laboratuvarı | Maya balonu, su bitkisi ve ışık, patates ve tuzlu su, nişasta testi, fasulye çimlenmesi, sıcak-soğuk suda boya |
+| Fizik Atölyesi | Mıknatıs, sarkaç, tuzlu suda yumurta, bardakların sesi, gölgenin boyu, basit elektrik devresi |
+| Kimya Mutfağı | Lahana suyu ile asit-baz, karbonat-sirke balonu, kristal büyütme, yağ-su-deterjan, çözünme, paslanma |
+| Gökyüzü Gözlemevi | Ay evreleri, gece-gündüz, mevsimler, gezegenlerde ağırlık, gölge saati, krater deneyi |
+
+Her deneyde çocuk önce tahmin eder, koşulları değiştirerek deneyi canlandırır, sonuç tablosunu okur ve nedenini öğrenir. "Evde dene" bölümleri güvenlik notlarıyla birlikte gelir. Anlatımlar sesli dinlenebilir.
+
+**Odug'a sor:** Odug serbest sohbet yapmaz. Cevaplarının tamamı uzmanların kontrol edebileceği sabit bilgi kartlarından gelir; bilmediği bir şeyi uydurmaz.
+
+## İlkeler
+
+1. **İnternetsiz.** Yazı tipleri ve sesler dahil her şey uygulamanın içindedir; hiçbir ağ isteği yapılmaz.
+2. **Veri toplamaz.** Hesap, reklam, analiz aracı, konum, kamera ya da mikrofon yoktur. Sorular saklanmaz.
+3. **Çocuğu korur.** Soru kutusuna telefon, adres gibi kişisel bilgi yazılırsa uyarır. Büyükler bölümü ebeveyn kapısının arkasındadır.
+4. **Güvenli deneyler.** Yalnız ev ve okulda güvenle yapılabilecek deneyler; her birinde güvenlik notu.
+
+Bu ilkeleri bozan katkılar (ağ isteği, takip, reklam, veri toplama) kabul edilmez.
+
+## Kullanmak
+
+Tarayıcıda `index.html` dosyasını açmak yeterlidir. Telefonda "Ana ekrana ekle" ile uygulama gibi kurulur ve internetsiz çalışır. Android paketi için `android/ANDROID_KURULUM.md` dosyasına bakın.
+
+## Yeni yetenek paketi eklemek
+
+`paketler/<ad>/paket.js` dosyası `Odug.paket({...})` çağırır: `kimlik`, `ad`, `renk`, `kisa`, `giris`, deneyleri döndüren `yap(T)`, `kartlar` ve `oneriler`. Ayrıntılar için `KATKI.md`.
+
+## Lisans
+
+- Kod: [GPL-3.0-or-later](LICENSE)
+- Metinler, çizimler, sesli anlatımlar ve maskot: [CC BY-NC-SA 4.0](LISANS-ICERIK.md)
+- Yazı tipleri (Nunito, Baloo 2): SIL Open Font License 1.1 (`yazi/OFL.txt`)
+- "Odug" adı ve maskotu marka olarak korunmaktadır; çatallanan (fork) sürümler farklı bir ad kullanmalıdır.
+
+Gizlilik politikası: [GIZLILIK.md](GIZLILIK.md)
