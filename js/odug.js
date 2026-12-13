@@ -3,7 +3,7 @@
    İnternete bağlanmaz, veri toplamaz, reklam ve takip içermez. */
 (function(){
 'use strict';
-const SURUM='0.7.4';
+const SURUM='0.8.0';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -76,7 +76,7 @@ function ilerlemeYaz(paket,deney){try{const d=ilerlemeOku();(d[paket]=d[paket]||
 
 /* ---------- paket kaydı ---------- */
 const PAKETLER={};const SIRA=[];
-const EK_ROTA={},EK_KART=[];
+const EK_ROTA={},EK_KART=[],EK_PAKET={};
 const YAKINDA=[];
 
 /* Çizim araçları: her paket deneylerini bu kanvas araçlarıyla çizer. */
@@ -138,7 +138,7 @@ function anaEkran(){const il=ilerlemeOku();document.title='Odug';
 
 function paketEkran(P){const il=ilerlemeOku()[P.kimlik]||{};document.title=P.ad+' · Odug';
  const dk=Object.entries(P.deneyler).map(([k,D])=>`<a class="dk ${il[k]?'tamam':''}" href="#/${P.kimlik}/${k}"><b>${esc(D.ad)}</b><span>${esc(D.soru)}</span></a>`).join('');
- cizEkran(`<div class="w" style="--paket:${P.renk}"><div class="pbas"><h1>${esc(P.ad)}</h1><p>${esc(P.giris)}</p></div><div class="deneyler">${dk}</div>
+ cizEkran(`<div class="w" style="--paket:${P.renk}"><div class="pbas"><h1>${esc(P.ad)}</h1><p>${esc(P.giris)}</p></div><div class="deneyler">${dk}</div>${(EK_PAKET[P.kimlik]||[]).join('')}
  <div class="sorkart">${YUZ(56)}<div><b>Aklına bir soru mu takıldı?</b><p>Odug, bu laboratuvarın bilgi kartlarından cevap verir.</p></div><a class="dugme ana" href="#/${P.kimlik}/sor">Odug'a sor</a></div></div>`)}
 
 function deneyEkran(P,k){const D=P.deneyler[k];if(!D)return paketEkran(P);document.title=D.ad+' · Odug';
@@ -234,5 +234,5 @@ window.Odug={SURUM,YUZ,YUZLER,
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}},
  kartBul,kisiselMi,PAKETLER,
  ekran(html,temizle){cizEkran(html);if(temizle)ekranTemizle=temizle},
- rotaEkle(ad,f){EK_ROTA[ad]=f},anaKartEkle(html){EK_KART.push(html)}};
+ rotaEkle(ad,f){EK_ROTA[ad]=f},paketKartEkle(k,html){(EK_PAKET[k]=EK_PAKET[k]||[]).push(html)},anaKartEkle(html){EK_KART.push(html)}};
 })();

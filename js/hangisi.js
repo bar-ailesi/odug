@@ -43,6 +43,65 @@ const N={
  kitap:{ad:'Kitap',bu:'Bu bir kitap. İçinde yazılar ve resimler var.',ipucu:'Kitabın sayfaları var, açılıp kapanır.'},
  tas:{ad:'Taş',bu:'Bu bir taş. Sert ve ağırdır.',ipucu:'Taş gri renklidir ve çok serttir.'}};
 
+
+/* Laboratuvar resimleri (biyoloji, fizik, kimya) */
+Object.assign(N,{
+ kalp:{ad:'Kalp',bu:'Bu kalp. Kanı bütün vücuda pompalar.',ipucu:'Kalp göğsümüzde durur ve hiç durmadan atar.'},
+ akciger:{ad:'Akciğer',bu:'Bunlar akciğerler. Nefes alınca havayla dolarlar.',ipucu:'Akciğerler iki tanedir, göğsümüzün iki yanında durur.'},
+ beyin:{ad:'Beyin',bu:'Bu beyin. Düşünmemizi ve hatırlamamızı sağlar.',ipucu:'Beyin kafamızın içindedir ve kıvrım kıvrımdır.'},
+ dis:{ad:'Diş',bu:'Bu bir diş. Yemeği onunla çiğneriz.',ipucu:'Diş beyaz ve serttir, ağzımızın içindedir.'},
+ goz:{ad:'Göz',bu:'Bu bir göz. Onunla görürüz.',ipucu:'Gözün ortasında yuvarlak, koyu bir bebek var.'},
+ kemik:{ad:'Kemik',bu:'Bu bir kemik. Vücudumuzu dik tutar.',ipucu:'Kemik serttir, iki ucu yumru yumrudur.'},
+ yaprak:{ad:'Yaprak',bu:'Bu bir yaprak. Bitki, güneş ışığıyla yaprağında besin yapar.',ipucu:'Yaprak yeşildir ve üstünde damarları var.'},
+ tohum:{ad:'Tohum',bu:'Bu bir tohum. İçinden yeni bir bitki çıkar.',ipucu:'Tohumun içinden minik bir filiz çıkıyor.'},
+ hucre:{ad:'Hücre',bu:'Bu bir bitki hücresi. Bütün canlılar hücrelerden oluşur.',ipucu:'Hücreyi ancak mikroskopla görürüz. Ortasında yuvarlak bir çekirdeği var.'},
+ kurbaga:{ad:'Kurbağa',bu:'Bu bir kurbağa. Hem suda hem karada yaşar.',ipucu:'Kurbağa yeşildir, iri gözleri ve uzun arka bacakları var.'},
+ mantar:{ad:'Mantar',bu:'Bu bir mantar. Mantarlar ne bitkidir ne hayvan, ayrı bir canlı grubudur.',ipucu:'Mantarın şapka gibi bir başı ve bir sapı var.'},
+ miknatis:{ad:'Mıknatıs',bu:'Bu bir mıknatıs. Demiri kendine çeker.',ipucu:'Mıknatıs at nalı gibi kıvrıktır, uçlarında N ve S yazar.'},
+ civi:{ad:'Çivi',bu:'Bu bir çivi. Demirden yapılır.',ipucu:'Çivinin sivri bir ucu ve düz bir başı var.'},
+ atac:{ad:'Ataç',bu:'Bu bir ataç. Kâğıtları bir arada tutar.',ipucu:'Ataç, kıvrılmış ince bir teldir.'},
+ anahtar:{ad:'Anahtar',bu:'Bu bir anahtar. Kapıyı açar.',ipucu:'Anahtarın yuvarlak bir başı ve dişli bir ucu var.'},
+ tuy:{ad:'Tüy',bu:'Bu bir kuş tüyü. Çok hafiftir.',ipucu:'Tüy ince ve hafiftir, rüzgârda uçar.'},
+ ampul:{ad:'Ampul',bu:'Bu bir ampul. Elektrikle ışık verir.',ipucu:'Ampul armut biçimindedir, içinde ince bir tel var.'},
+ mum:{ad:'Mum',bu:'Bu bir mum. Yanınca ışık verir.',ipucu:'Mumun tepesinde küçük bir alev var.'},
+ fener:{ad:'El feneri',bu:'Bu bir el feneri. Pille ışık verir.',ipucu:'El fenerinin ucundan ışık çıkar.'},
+ kutuk:{ad:'Kütük',bu:'Bu bir ağaç kütüğü. Tahta suda yüzer.',ipucu:'Kütük kahverengi ve yuvarlaktır, ucunda halkaları var.'},
+ ordek:{ad:'Oyuncak ördek',bu:'Bu bir oyuncak ördek. Suda yüzer.',ipucu:'Oyuncak ördek sarıdır ve suyun üstünde durur.'},
+ sut:{ad:'Süt',bu:'Bu bir kutu süt. Süt bir sıvıdır.',ipucu:'Süt kutusunun üstünde süt yazar.'},
+ buz:{ad:'Buz',bu:'Bu bir buz küpü. Buz, donmuş sudur.',ipucu:'Buz şeffaf ve soğuktur, ısınınca erir.'},
+ dondurma:{ad:'Dondurma',bu:'Bu bir dondurma. Sıcakta erir.',ipucu:'Dondurma bir külahın içindedir.'},
+ limon:{ad:'Limon',bu:'Bu bir limon. Tadı ekşidir.',ipucu:'Limon sarıdır, iki ucu sivridir.'},
+ seker:{ad:'Şeker',bu:'Bu bir küp şeker. Tadı tatlıdır.',ipucu:'Küp şeker beyaz bir küptür.'},
+ tuz:{ad:'Tuz',bu:'Bu bir tuzluk. Tuz suda çözünür.',ipucu:'Tuzluğun üstünde küçük delikler var.'},
+ cikolata:{ad:'Çikolata',bu:'Bu bir çikolata. Sıcakta erir.',ipucu:'Çikolata kahverengidir ve kare kare bölünür.'},
+ ekmek:{ad:'Ekmek',bu:'Bu bir ekmek. Fırında pişer.',ipucu:'Ekmeğin üstü kızarmıştır ve çizikleri var.'},
+ balon:{ad:'Balon',bu:'Bu bir balon. İçinde hava, yani gaz var.',ipucu:'Balon yuvarlaktır ve bir ipi var.'},
+ meyvesuyu:{ad:'Meyve suyu',bu:'Bu bir bardak meyve suyu. Meyve suyu bir sıvıdır.',ipucu:'Meyve suyunun içinde bir pipet var.'}});
+
+/* Laboratuvarların Hangisi? soruları: yarısı adıyla, yarısı özelliğiyle */
+const LAB={
+ biyoloji:{ad:'Biyoloji',renk:'#22b07d',adlar:['kalp','akciger','beyin','dis','goz','kemik','yaprak','tohum','hucre','kurbaga','mantar'],kavram:[
+  {id:'b_bitki',soru:'Hangisi bitki?',dogru:['agac','cicek','yaprak'],yanlis:['kedi','balik','kus','kurbaga','tas','mantar'],ipucu:'Bitkiler toprakta büyür, yeşil yaprakları vardır ve yer değiştirmez.'},
+  {id:'b_hayvan',soru:'Hangisi hayvan?',dogru:['kedi','balik','kus','kurbaga','kelebek','tavsan'],yanlis:['agac','cicek','mantar','tas','yaprak'],ipucu:'Hayvanlar hareket eder ve beslenmek için yiyecek arar.'},
+  {id:'b_pompa',soru:'Hangisi kanı vücuda pompalar?',dogru:['kalp'],yanlis:['akciger','beyin','dis','goz','kemik'],ipucu:'Kanı pompalayan organ göğsümüzde hiç durmadan atar.'},
+  {id:'b_nefes',soru:'Hangisiyle nefes alırız?',dogru:['akciger'],yanlis:['kalp','beyin','dis','kemik','goz'],ipucu:'Nefes alınca hava, göğsümüzdeki iki organa dolar.'},
+  {id:'b_gor',soru:'Hangisiyle görürüz?',dogru:['goz'],yanlis:['dis','kemik','kalp','beyin'],ipucu:'Bir şeye bakarken onu kullanırız.'},
+  {id:'b_dusun',soru:'Hangisiyle düşünürüz?',dogru:['beyin'],yanlis:['kalp','dis','kemik','akciger'],ipucu:'Düşünmemizi sağlayan organ kafamızın içindedir.'},
+  {id:'b_ikisi',soru:'Hangisi hem suda hem karada yaşar?',dogru:['kurbaga'],yanlis:['balik','kedi','kus','tavsan'],ipucu:'Bu hayvan yavruyken suda yaşar, büyüyünce karaya da çıkar.'}]},
+ fizik:{ad:'Fizik',renk:'#3d7bff',adlar:['miknatis','civi','atac','anahtar','tuy','ampul','mum','fener','kutuk','ordek','top'],kavram:[
+  {id:'f_miknatis',soru:'Hangisi mıknatısa yapışır?',dogru:['civi','atac'],yanlis:['tuy','kitap','elma','kutuk','top'],ipucu:'Mıknatıs demirden yapılmış şeyleri çeker. Kâğıt, tahta ve plastik yapışmaz.'},
+  {id:'f_yuzer',soru:'Hangisi suda yüzer?',dogru:['kutuk','ordek','top'],yanlis:['tas','civi','anahtar'],ipucu:'Hafif ve içi hava dolu şeyler suyun üstünde kalır. Taş ve demir batar.'},
+  {id:'f_isik',soru:'Hangisi ışık verir?',dogru:['ampul','mum','fener','gunes'],yanlis:['kitap','tas','top','anahtar','kutuk'],ipucu:'Işık veren şeyler karanlıkta etrafı aydınlatır.'},
+  {id:'f_hafif',soru:'Hangisi en hafif?',dogru:['tuy'],yanlis:['tas','kutuk','kitap','anahtar'],ipucu:'O kadar hafiftir ki üflesen uçar.'},
+  {id:'f_yuvarlan',soru:'Hangisi itince yuvarlanır?',dogru:['top'],yanlis:['kitap','anahtar','tuy','ekmek'],ipucu:'Yuvarlak şeyler itince yuvarlanır.'}]},
+ kimya:{ad:'Kimya',renk:'#ff7a45',adlar:['sut','buz','dondurma','limon','seker','tuz','cikolata','ekmek','balon','meyvesuyu','mum'],kavram:[
+  {id:'k_sivi',soru:'Hangisi sıvı?',dogru:['sut','meyvesuyu'],yanlis:['tas','buz','ekmek','seker','kitap','civi'],ipucu:'Sıvılar akar, bardağa dökülür ve kabın şeklini alır.'},
+  {id:'k_kati',soru:'Hangisi katı?',dogru:['tas','buz','kitap','civi','seker'],yanlis:['sut','meyvesuyu'],ipucu:'Katıların kendi şekli vardır, elimizle tutabiliriz.'},
+  {id:'k_erir',soru:'Hangisi sıcakta erir?',dogru:['buz','dondurma','cikolata','mum'],yanlis:['tas','civi','kitap','anahtar'],ipucu:'Bazı katılar ısınınca yumuşar ve sıvı olur. Buna erime denir.'},
+  {id:'k_eksi',soru:'Hangisinin tadı ekşi?',dogru:['limon'],yanlis:['seker','sut','ekmek','cikolata'],ipucu:'Ekşi şeyler yüzümüzü buruşturur. Sarı, sivri uçlu bir meyve düşün.'},
+  {id:'k_tatli',soru:'Hangisinin tadı tatlı?',dogru:['seker','cikolata','dondurma'],yanlis:['limon','tuz'],ipucu:'Tatlı şeylerin içinde şeker vardır.'},
+  {id:'k_cozunur',soru:'Hangisi suda çözünür?',dogru:['seker','tuz'],yanlis:['tas','civi','kutuk','anahtar'],ipucu:'Suda çözünen şey karıştırınca kaybolmuş gibi görünür ama hâlâ suyun içindedir.'},
+  {id:'k_gaz',soru:'Hangisinin içinde gaz var?',dogru:['balon'],yanlis:['tas','sut','civi','seker'],ipucu:'Gazları göremeyiz ama bir şeyi şişirebilirler.'}]}};
 /* Birbirine benzeyenler: "Benzerler" seviyesinde birlikte çıkar */
 const BENZER=[['bardak','fincan','surahi'],['kasik','catal','tabak'],['elma','portakal','cilek'],['armut','muz','elma'],['uzum','cilek','portakal'],
  ['kedi','kopek','tavsan'],['kus','kelebek','ucak'],['araba','otobus','bisiklet'],['gemi','ucak','araba'],['ay','gunes','yildiz'],
@@ -63,7 +122,9 @@ const SEVIYE=[
  {id:'orta',ad:'Orta',kisa:'4 resim',adet:4,renk:'#3d7bff'},
  {id:'benzer',ad:'Benzerler',kisa:'Dikkatli bak!',adet:3,renk:'#ff7a45'},
  {id:'dusun',ad:'Düşün',kisa:'Canlı mı, uçar mı?',adet:3,renk:'#b05cff'}];
+SEVIYE.push(...Object.entries(LAB).map(([id,L])=>({id,ad:L.ad,kisa:'Resimli sorular',adet:3,renk:L.renk,lab:true})));
 const TUR=10;
+const KAVRAM_HEPSI=KAVRAM.concat(...Object.values(LAB).map(L=>L.kavram));
 const BRAVO=['Aferin!','Harika, buldun!','Süper!','Çok güzel!','Bravo!'];
 
 /* ---------- ses: önce Bar'ın kayıtlı sesi, yoksa telefonun Türkçe sesi ---------- */
@@ -100,7 +161,11 @@ const karistir=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(
 const HEPSI=Object.keys(N);
 /* Bir turun 10 sorusu baştan hazırlanır: aynı resim bir turda iki kez sorulmaz. */
 function desteYap(sev){const D=[],kul=new Set();
- if(sev.id==='dusun'){const sira=karistir(KAVRAM).concat(karistir(KAVRAM));
+ if(LAB[sev.id]){const L=LAB[sev.id];const ad=karistir(L.adlar),kv=karistir(L.kavram).concat(karistir(L.kavram));let ai=0,ki=0;
+  for(let n=0;n<TUR*3&&D.length<TUR;n++){
+   if(n%2===0&&ai<ad.length){const hedef=ad[ai++];if(kul.has(hedef))continue;kul.add(hedef);D.push({tur:'ad',hedef,secenek:karistir([hedef,...karistir(L.adlar.filter(x=>x!==hedef)).slice(0,sev.adet-1)])})}
+   else if(ki<kv.length){const k=kv[ki++];const hedef=karistir(k.dogru).find(x=>!kul.has(x));if(!hedef)continue;kul.add(hedef);D.push({tur:'kavram',k,hedef,secenek:karistir([hedef,...karistir(k.yanlis.filter(x=>!kul.has(x)||true)).slice(0,sev.adet-1)])})}}}
+ else if(sev.id==='dusun'){const sira=karistir(KAVRAM).concat(karistir(KAVRAM));
   for(const k of sira){if(D.length>=TUR)break;const hedef=karistir(k.dogru).find(x=>!kul.has(x));if(!hedef)continue;kul.add(hedef);
    D.push({tur:'kavram',k,hedef,secenek:karistir([hedef,...karistir(k.yanlis).slice(0,sev.adet-1)])})}}
  else if(sev.id==='benzer'){for(const g of karistir(BENZER)){if(D.length>=TUR)break;const hedef=karistir(g).find(x=>!kul.has(x));if(!hedef)continue;kul.add(hedef);
@@ -115,7 +180,8 @@ const soruSesi=s=>s.tur==='kavram'?'k_'+s.k.id+'_soru':s.hedef+'_soru';
 /* ---------- ekranlar ---------- */
 function giris(){document.title='Hangisi? · Odug';sus();sesPaketi();const iyi=enIyiOku();
  Odug.ekran(`<div class="w"><div class="pbas hg-bas">${Odug.YUZ(84)}<div><h1>Hangisi?</h1><p>Odug bir şey sorar, sen resme dokunursun. Okuma bilmesen de oynayabilirsin, Odug sorusunu sesli söyler. Yanılırsan Odug sana ipucu verir.</p></div></div>
- <div class="hg-seviyeler">${SEVIYE.map(v=>`<a class="pk hg-sv" style="--r:${v.renk}" href="#/hangisi/${v.id}"><span class="etiket">${esc(v.kisa)}</span><h2>${esc(v.ad)}</h2><span class="hg-yildiz" aria-label="En iyi: ${iyi[v.id]||0} / ${TUR} yıldız">${'★'.repeat(Math.round((iyi[v.id]||0)/2))}${'☆'.repeat(5-Math.round((iyi[v.id]||0)/2))}</span></a>`).join('')}</div>
+ <div class="hg-seviyeler">${SEVIYE.filter(v=>!v.lab).map(v=>`<a class="pk hg-sv" style="--r:${v.renk}" href="#/hangisi/${v.id}"><span class="etiket">${esc(v.kisa)}</span><h2>${esc(v.ad)}</h2><span class="hg-yildiz" aria-label="En iyi: ${iyi[v.id]||0} / ${TUR} yıldız">${'★'.repeat(Math.round((iyi[v.id]||0)/2))}${'☆'.repeat(5-Math.round((iyi[v.id]||0)/2))}</span></a>`).join('')}</div>
+ <h2 class="hg-ara">Laboratuvarlarda Hangisi?</h2><div class="hg-seviyeler">${SEVIYE.filter(v=>v.lab).map(v=>`<a class="pk hg-sv" style="--r:${v.renk}" href="#/hangisi/${v.id}"><span class="etiket">${esc(v.kisa)}</span><h2>${esc(v.ad)}</h2><span class="hg-yildiz" aria-label="En iyi: ${iyi[v.id]||0} / ${TUR} yıldız">${'★'.repeat(Math.round((iyi[v.id]||0)/2))}${'☆'.repeat(5-Math.round((iyi[v.id]||0)/2))}</span></a>`).join('')}</div>
  <p class="kay">Bir büyüğün yanında oynamak daha eğlenceli. Ses gelmiyorsa telefonun sesini aç.</p></div>`)}
 
 function oyun(sevId){const sev=SEVIYE.find(v=>v.id===sevId);if(!sev)return giris();document.title=sev.ad+' · Hangisi? · Odug';
@@ -151,9 +217,10 @@ function oyun(sevId){const sev=SEVIYE.find(v=>v.id===sevId);if(!sev)return giris
 
 Odug.rotaEkle('hangisi',h=>h[1]?oyun(h[1].split('?')[0]):giris());
 Odug.anaKartEkle(`<a class="pk hg-ana" style="--r:#ffb020" href="#/hangisi"><span class="etiket">Resimli oyun · okumayan da oynar</span><h2>Hangisi?</h2><p>Odug sorar, sen resme dokunursun. Bardak hangisi? Hangisi canlı?</p><div class="hg-mini">${['bardak','kedi','elma','yildiz'].map(k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${R()[k]||''}</svg>`).join('')}</div></a>`);
+for(const [id,L] of Object.entries(LAB))Odug.paketKartEkle&&Odug.paketKartEkle(id,`<div class="sorkart hg-labkart" style="--r:${L.renk}"><div class="hg-mini">${L.adlar.slice(0,3).map(k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${R()[k]||''}</svg>`).join('')}</div><div><b>Resimli soru: Hangisi?</b><p>Odug sesli sorar, sen doğru resme dokunursun.</p></div><a class="dugme ana" href="#/hangisi/${id}">Oyna</a></div>`);
 /* Bar'ın sesiyle kaydedilecek cümlelerin listesi (işçiye verilir) */
 Odug.hangisiCumleler=()=>{const L=[];for(const [k,v] of Object.entries(N)){L.push([k+'_soru',v.ad+' hangisi?'],[k+'_bu',v.bu],[k+'_ipucu',v.ipucu])}
- for(const k of KAVRAM)L.push(['k_'+k.id+'_soru',k.soru],['k_'+k.id+'_ipucu',k.ipucu]);
+ for(const k of KAVRAM_HEPSI)L.push(['k_'+k.id+'_soru',k.soru],['k_'+k.id+'_ipucu',k.ipucu]);
  BRAVO.forEach((b,i)=>L.push(['bravo'+(i+1),b]));
  L.push(['son_cok','Muhteşemsin! Neredeyse hepsini ilk seferde buldun.'],['son_iyi','Çok iyi gidiyorsun! Bir tur daha oynayalım mı?'],['son_deneme','Güzel deneme! Her oyunda daha iyi göreceksin.']);return L};
 })();
