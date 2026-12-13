@@ -180,7 +180,9 @@ kartlar:[
 "güneş doğar",
 "güneş batar",
 "doğu",
-"batı"
+"batı",
+"doğudan",
+"batıdan"
 ],
 "c": "Güneş doğudan doğar, batıdan batar gibi görünür. Aslında hareket eden Güneş değil, kendi çevresinde dönen Dünya'dır.",
 "deney": "gece"
@@ -270,7 +272,9 @@ kartlar:[
 "a": [
 "gölge",
 "güneş saati",
-"öğle"
+"öğle",
+"gölgemiz",
+"gün içinde"
 ],
 "c": "Gölgemiz sabah ve akşam uzun, öğle saatlerinde en kısadır. Çünkü Güneş öğlen gökyüzünde en yüksek noktasındadır. Eskiden insanlar zamanı güneş saatleriyle ölçerdi.",
 "deney": "golge"
@@ -354,7 +358,8 @@ kartlar:[
 "odug kim",
 "sen kimsin",
 "adın",
-"ne demek"
+"odug ne demek",
+"adın ne demek"
 ],
 "c": "Ben Odug! Adım eski Türkçede \"uyanık\" demek. Bar ailesinden çocuklar için yapılmış bir bilim yapay zekâsıyım. Cevaplarımı yalnız bu gözlemevinin bilgi kartlarından veririm."
 },
