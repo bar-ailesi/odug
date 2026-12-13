@@ -133,7 +133,9 @@ kartlar:[
 "sıcak su",
 "sıcaklık",
 "ılık",
-"soğuk"
+"soğuk",
+"hangi sıcaklık",
+"sıcaklıkta"
 ],
 "c": "Canlıların çoğu en iyi belli bir sıcaklıkta çalışır. Maya ılık suda (vücut sıcaklığına yakın) en hızlı çalışır, soğukta yavaşlar, çok sıcak suda ise ölür. Laboratuvarda su sıcaklığını değiştirip kendin görebilirsin.",
 "deney": "maya"
@@ -221,7 +223,9 @@ kartlar:[
 {
 "a": [
 "karanlık yaprak",
-"karanlıkta kalan"
+"karanlıkta kalan",
+"nişasta kalmaz",
+"karanlıkta bekleyen"
 ],
 "c": "Karanlıkta bekleyen bitki fotosentez yapamaz ve depoladığı nişastayı harcar. Bu yüzden iki gün karanlıkta kalmış yaprakta nişasta neredeyse kalmaz.",
 "deney": "nisasta"
@@ -260,7 +264,9 @@ kartlar:[
 "a": [
 "tanecik",
 "molekül",
-"atom"
+"atom",
+"her şey",
+"neyden oluşur"
 ],
 "c": "Her şey gözle göremeyeceğimiz kadar küçük taneciklerden oluşur. Bu tanecikler hiç durmadan hareket eder. Sıcaklık arttıkça daha hızlı hareket ederler.",
 "deney": "difuzyon"
@@ -337,7 +343,9 @@ kartlar:[
 "a": [
 "su neden",
 "su önemli",
-"su ihtiyac"
+"su ihtiyac",
+"suya ihtiyaç",
+"neden suya"
 ],
 "c": "Bütün canlılar suya ihtiyaç duyar. Vücudumuzun yarısından fazlası sudur. Tohum çimlenmek, bitki fotosentez yapmak için suya muhtaçtır.",
 "deney": "fasulye"
@@ -347,7 +355,8 @@ kartlar:[
 "odug kim",
 "sen kimsin",
 "adın",
-"ne demek"
+"odug ne demek",
+"adın ne demek"
 ],
 "c": "Ben Odug! Adım eski Türkçede \"uyanık\" demek. Bar ailesinden çocuklar için yapılmış bir bilim yapay zekâsıyım. Cevaplarımı yalnız bu laboratuvarın bilgi kartlarından veririm.",
 "oncelik": 0
@@ -357,7 +366,9 @@ kartlar:[
 "güvenli",
 "tehlikeli",
 "evde dene",
-"büyük"
+"büyük",
+"dikkat",
+"deneyi yaparken"
 ],
 "c": "Evde yapacağın her deneyi bir büyüğünle birlikte yap. Sıcak su, bıçak ve iyot gibi şeyleri bir yetişkin kullansın. Her deneyin \"Evde dene\" bölümünde güvenlik notunu mutlaka oku."
 }
