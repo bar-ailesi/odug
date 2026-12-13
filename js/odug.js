@@ -3,7 +3,7 @@
    İnternete bağlanmaz, veri toplamaz, reklam ve takip içermez. */
 (function(){
 'use strict';
-const SURUM='0.7.2';
+const SURUM='0.7.3';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -66,7 +66,7 @@ const dinleDugme=(id)=>{const l=sesListe(id);return l&&l.length?dinleHtml(id):''
 const dinleHtml=(id)=>`<button type="button" class="dinle" data-ses="${id}" aria-label="Dinle"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="dalga" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>`;
 function sesListe(id){const [tur,pk,k]=id.split(':');const S=(window.ODUG_SES||{})[pk];if(!S)return null;
  if(tur==='soru')return (S.deney[k]||[]).slice(0,1);if(tur==='neden')return (S.deney[k]||[]).slice(1);if(tur==='kart')return S.kart[+k];return null}
-document.addEventListener('click',e=>{const b=e.target.closest('button.dinle');if(b)sesCal(sesListe(b.dataset.ses),b)});
+document.addEventListener('click',e=>{const b=e.target.closest('button.dinle');if(b&&b.dataset.ses)sesCal(sesListe(b.dataset.ses),b)});
 addEventListener('hashchange',sesDur);
 
 /* ---------- güvenli yerel kayıt (yalnız bu cihazda kalır) ---------- */

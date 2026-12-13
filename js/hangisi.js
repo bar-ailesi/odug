@@ -68,11 +68,17 @@ const BRAVO=['Aferin!','Harika, buldun!','Süper!','Çok güzel!','Bravo!'];
 
 /* ---------- ses: önce Bar'ın kayıtlı sesi, yoksa telefonun Türkçe sesi ---------- */
 let calan=null;
+/* Tek bir ses çalar: telefonlarda (özellikle iPhone) ilk dokunuşta açılır, sonra hep o kullanılır. */
+const oynatici=new Audio();oynatici.preload='auto';let acildi=false;
+const SESSIZ='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';
+function sesAc(){if(acildi||!oynatici.paused)return;acildi=true;try{oynatici.src=SESSIZ;const p=oynatici.play();p&&p.catch(e=>{if(e&&e.name==='NotAllowedError')acildi=false})}catch(e){acildi=false}}
+document.addEventListener('pointerdown',sesAc,{capture:true});document.addEventListener('keydown',sesAc,{capture:true});
+const engellendi=()=>{const d=document.getElementById('hgDinle');if(d)d.classList.add('cagir')};
 const kayitli=id=>((window.HANGISI_SES||{})[id]);
 let sesYukleniyor=null;
 function sesPaketi(){if(window.HANGISI_SES||!window.HANGISI_SES_YOL)return Promise.resolve();if(sesYukleniyor)return sesYukleniyor;
  sesYukleniyor=new Promise(r=>{const e=document.createElement('script');e.src=window.HANGISI_SES_YOL;e.onload=r;e.onerror=()=>{sesYukleniyor=null;r()};document.head.appendChild(e)});return sesYukleniyor}
-function sus(){if(calan){calan.pause();calan=null}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+function sus(){try{oynatici.pause()}catch(e){}if(calan){calan=null}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 /* parcalar: [[sesKimliği, metin], ...] sırayla söylenir. Kayıtlı ses yoksa telefonun Türkçe sesi okur. */
 let soyNo=0;
 function soyle(parcalar){sus();const benim=++soyNo;let i=0;
@@ -81,7 +87,7 @@ function soyle(parcalar){sus();const benim=++soyNo;let i=0;
    try{const ss=window.speechSynthesis;if(!ss)return devam();const u=new SpeechSynthesisUtterance(metin);u.lang='tr-TR';
     const v=ss.getVoices().find(v=>/^tr/i.test(v.lang)&&v.localService);if(!v)return devam();u.voice=v;u.rate=.92;u.onend=devam;u.onerror=devam;ss.speak(u);
     setTimeout(devam,1500+metin.length*110)}catch(e){devam()}};
-  if(d){const a=new Audio(d);calan=a;a.onended=()=>setTimeout(sonraki,150);a.onerror=sentez;a.play().catch(sentez)}else sentez()};
+  if(d){const a=oynatici;calan=a;a.onended=()=>setTimeout(sonraki,150);a.onerror=sentez;a.src=d;const pr=a.play();pr&&pr.then(()=>{acildi=true;const x=document.getElementById('hgDinle');x&&x.classList.remove('cagir')}).catch(e=>{if(e&&e.name==='NotAllowedError'){engellendi();return}sentez()})}else sentez()};
  sonraki()}
 
 /* ---------- kayıt: yalnız en iyi yıldızlar ---------- */
