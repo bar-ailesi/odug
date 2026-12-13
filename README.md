@@ -42,3 +42,5 @@ Tarayıcıda `index.html` dosyasını açmak yeterlidir. Telefonda "Ana ekrana e
 - "Odug" adı ve maskotu marka olarak korunmaktadır; çatallanan (fork) sürümler farklı bir ad kullanmalıdır.
 
 Gizlilik politikası: [GIZLILIK.md](GIZLILIK.md)
+
+Bar Ailesi'nin bütün araçları: **[bar-ailesi.github.io](https://bar-ailesi.github.io/)**
