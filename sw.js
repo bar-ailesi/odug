@@ -1,6 +1,6 @@
 /* Odug çevrimdışı önbellek. Hiçbir isteği dışarı göndermez; yalnız uygulamanın kendi dosyalarını saklar.
    Önce uygulamanın kendisi kaydedilir. Sesler arkadan teker teker iner; inmeyen ses bir sonraki açılışta yeniden denenir. */
-const AD='odug-v0.7.0';
+const AD='odug-v0.7.1';
 const PAKETLER=['biyoloji','fizik','kimya','gokyuzu'];
 const CEKIRDEK=['./','index.html','manifest.webmanifest','css/odug.css','js/odug.js',
  'yazi/baloo-2-latin-700-normal.woff2','yazi/baloo-2-latin-ext-700-normal.woff2',
@@ -12,12 +12,12 @@ const CEKIRDEK=['./','index.html','manifest.webmanifest','css/odug.css','js/odug
 
 function sesler(){
  self.window=self;
- try{importScripts(...PAKETLER.map(p=>'paketler/'+p+'/ses.js'),'js/hangisi_ses.js')}catch(e){return[]}
+ try{importScripts(...PAKETLER.map(p=>'paketler/'+p+'/ses.js'))}catch(e){return[]}
  const S=self.ODUG_SES||{},liste=new Set();
  for(const p in S){const o=S[p];
   for(const k in (o.deney||{}))(o.deney[k]||[]).forEach(x=>liste.add(x));
   (o.kart||[]).forEach(a=>(a||[]).forEach(x=>liste.add(x)))}
- Object.values(self.HANGISI_SES||{}).forEach(x=>liste.add(x));
+ liste.add('ses/hangisi_sesler.js');
  return[...liste]}
 const SESLER=sesler();
 
