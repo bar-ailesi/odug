@@ -1,6 +1,6 @@
 /* Odug çevrimdışı önbellek. Hiçbir isteği dışarı göndermez; yalnız uygulamanın kendi dosyalarını saklar.
    Önce uygulamanın kendisi kaydedilir. Sesler arkadan teker teker iner; inmeyen ses bir sonraki açılışta yeniden denenir. */
-const AD='odug-v0.9.1';
+const AD='odug-v0.9.2';
 const PAKETLER=['biyoloji','fizik','kimya','gokyuzu'];
 const CEKIRDEK=['./','index.html','manifest.webmanifest','css/odug.css','js/odug.js',
  'yazi/baloo-2-latin-700-normal.woff2','yazi/baloo-2-latin-ext-700-normal.woff2',
@@ -17,7 +17,7 @@ function sesler(){
  for(const p in S){const o=S[p];
   for(const k in (o.deney||{}))(o.deney[k]||[]).forEach(x=>liste.add(x));
   (o.kart||[]).forEach(a=>(a||[]).forEach(x=>liste.add(x)))}
- liste.add('ses/hangisi_sesler.js');
+ liste.add('ses/hangisi_sesler.js');liste.add('ses/hangisi_sesler2.js');
  return[...liste]}
 const SESLER=sesler();
 
