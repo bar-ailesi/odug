@@ -3,7 +3,7 @@
    İnternete bağlanmaz, veri toplamaz, reklam ve takip içermez. */
 (function(){
 'use strict';
-const SURUM='0.6.2';
+const SURUM='0.7.0';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -76,6 +76,7 @@ function ilerlemeYaz(paket,deney){try{const d=ilerlemeOku();(d[paket]=d[paket]||
 
 /* ---------- paket kaydı ---------- */
 const PAKETLER={};const SIRA=[];
+const EK_ROTA={},EK_KART=[];
 const YAKINDA=[];
 
 /* Çizim araçları: her paket deneylerini bu kanvas araçlarıyla çizer. */
@@ -121,6 +122,7 @@ function cizEkran(html){if(ekranTemizle){ekranTemizle();ekranTemizle=null}$('ekr
 function rota(){const h=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
  if(!h.length)return anaEkran();
  if(h[0]==='yuzler')return yuzEkran();
+ if(EK_ROTA[h[0]])return EK_ROTA[h[0]](h);
  if(h[0]==='ebeveyn')return h[1]==='bilgi'&&kapiAcik?ebeveynBilgi(h[2]):ebeveynKapi();
  const P=PAKETLER[h[0]];if(!P)return anaEkran();
  if(!h[1])return paketEkran(P);
@@ -132,7 +134,7 @@ function anaEkran(){const il=ilerlemeOku();document.title='Odug';
   return `<a class="pk" style="--r:${P.renk}" href="#/${k}"><span class="etiket">${n} deney · ${P.kartlar.length} bilgi kartı</span><h2>${esc(P.ad)}</h2><p>${esc(P.kisa)}</p><div class="cubuk" aria-label="${b} / ${n} deney tamam"><i style="width:${n?b/n*100:0}%"></i></div></a>`}).join('');
  const yak=YAKINDA.map(y=>`<div class="pk yakinda" style="--r:${y.renk}" aria-disabled="true"><span class="etiket">Yakında</span><h2>${esc(y.ad)}</h2><p>${esc(y.kisa)}</p></div>`).join('');
  cizEkran(`<div class="w"><section class="selam">${YUZ(150)}<div><h1>Merhaba, ben ${esc(YUZLER[secilenYuz()].ad)}!</h1><p>Adım eski Türkçede "uyanık" demek. Merakını uyandırmak için buradayım. Bir laboratuvar seç, önce tahmin et, sonra deneyi kendin yap.</p><p><a class="dugme" href="#/yuzler">Odug'unun yüzünü seç</a></p></div></section>
- <div class="paketler">${kart}${yak}</div><p class="bar-satir">Odug, Bar ailesinden bir yapay zekâdır.</p></div>`)}
+ <div class="paketler">${EK_KART.join('')}${kart}${yak}</div><p class="bar-satir">Odug, Bar ailesinden bir yapay zekâdır.</p></div>`)}
 
 function paketEkran(P){const il=ilerlemeOku()[P.kimlik]||{};document.title=P.ad+' · Odug';
  const dk=Object.entries(P.deneyler).map(([k,D])=>`<a class="dk ${il[k]?'tamam':''}" href="#/${P.kimlik}/${k}"><b>${esc(D.ad)}</b><span>${esc(D.soru)}</span></a>`).join('');
@@ -214,13 +216,14 @@ function ebeveynBilgi(){document.title='Ebeveyn köşesi · Odug';
 <h2>Gizlilik</h2>
 <p>Odug hiçbir kişisel bilgi toplamaz, istemez ve hiçbir yere göndermez. Uygulamada hesap, giriş, reklam, analiz aracı, konum, kamera ya da mikrofon kullanımı yoktur. Uygulama internete bağlanmaz; her şey telefonun içinde çalışır.</p>
 <p>Çocuğun "Odug'a sor" bölümüne yazdığı sorular yalnız ekranda gösterilir; saklanmaz, kaydedilmez, gönderilmez. Odug serbest sohbet yapmaz: cevaplarının tamamı uzmanların kontrol edebileceği sabit bilgi kartlarından gelir. Kartlarda cevap yoksa "bilmiyorum" der ve bir büyüğe sormayı önerir. Çocuk soru kutusuna telefon numarası, adres ya da şifre gibi bir şey yazarsa Odug onu nazikçe uyarır.</p>
-<p>Cihazda yalnız tek bir şey tutulur: hangi deneylerin tamamlandığı. Bu bilgi telefondan dışarı çıkmaz; uygulama silinince o da silinir.</p>
+<p>Cihazda yalnız şunlar tutulur: hangi deneylerin tamamlandığı, seçilen Odug yüzü ve "Hangisi?" oyunundaki en iyi yıldız sayıları. Bu bilgiler telefondan dışarı çıkmaz; uygulama silinince onlar da silinir.</p>
+<p>"Hangisi?" oyununda Bar'ın sesiyle kaydı olmayan cümleler için telefonun kendi Türkçe sesi kullanılır. Odug yalnız telefonun içinde çalışan sesleri seçer; internetten okuyan sesleri kullanmaz. Okunan cümleler oyunun sabit cümleleridir, çocuğun yazdığı bir şey değildir.</p>
 <h2>Güvenlik</h2>
 <p>Deneylerin "Evde dene" bölümleri okul fen derslerinde yapılan basit, güvenli deneylerdir ve her birinde güvenlik notu vardır. Yine de evde yapılan her deneyde bir yetişkinin yanında olmasını öneriyoruz. İyot, sıcak su ve bıçak gerektiren adımları bir yetişkin yapmalıdır.</p>
 <h2>Lisans</h2>
 <p>Odug'un kodu GNU Genel Kamu Lisansı sürüm 3 (GPL-3.0) ile açıktır: kodu inceleyebilir, değiştirebilir ve paylaşabilirsiniz; değiştirilmiş hâlini dağıtan herkes kendi kodunu da aynı lisansla açmak zorundadır. Metinler, çizimler ve anlatımlar Creative Commons Atıf-GayriTicari-AynıLisanslaPaylaş 4.0 (CC BY-NC-SA 4.0) ile paylaşılır: ticari olmayan amaçlarla, kaynak gösterilerek ve aynı lisansla kullanılabilir. Yazı tipleri (Nunito, Baloo 2) SIL Open Font License 1.1 ile kullanılmaktadır.</p>
 <h2>Hakkında</h2>
-<p>Odug ("uyanık"), Bar ailesinden çocuklar için yapılmış bir bilim yapay zekâsıdır. Bilgilerini yetenek paketlerinden alır; ilk paket Biyoloji Laboratuvarı'dır. Sürüm ${SURUM}.</p>
+<p>Odug ("uyanık"), Bar ailesinden çocuklar için yapılmış bir bilim yapay zekâsıdır. Bilgilerini yetenek paketlerinden alır. Okumayı bilmeyen çocuklar için "Hangisi?" resimli oyunu da vardır; soruları Bar'ın kayıtlı sesiyle, kaydı olmayan cümleleri telefonun kendi Türkçe sesiyle okur. Sürüm ${SURUM}.</p>
 <p><a class="dugme" href="#/">Ana ekrana dön</a></p></div></div>`);
  kapiAcik=false}
 
@@ -229,5 +232,7 @@ window.Odug={SURUM,YUZ,YUZLER,
  paket(P){P.durum={};P.deneyler=P.yap(arac(document.createElement('canvas')));PAKETLER[P.kimlik]=P;if(!SIRA.includes(P.kimlik))SIRA.push(P.kimlik)},
  baslat(){$('logo').innerHTML=YUZ(40)+'<b>odug</b>';addEventListener('hashchange',rota);rota();
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}},
- kartBul,kisiselMi,PAKETLER};
+ kartBul,kisiselMi,PAKETLER,
+ ekran(html,temizle){cizEkran(html);if(temizle)ekranTemizle=temizle},
+ rotaEkle(ad,f){EK_ROTA[ad]=f},anaKartEkle(html){EK_KART.push(html)}};
 })();
