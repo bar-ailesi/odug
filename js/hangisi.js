@@ -35,13 +35,13 @@ const N={
  gemi:{ad:'Gemi',bu:'Bu bir gemi. Denizde yüzer.',ipucu:'Gemi suyun üstünde durur, bacası var.'},
  agac:{ad:'Ağaç',bu:'Bu bir ağaç. Gövdesi ve yaprakları var.',ipucu:'Ağacın kahverengi bir gövdesi ve yeşil yaprakları var.'},
  cicek:{ad:'Çiçek',bu:'Bu bir çiçek. Güzel kokar.',ipucu:'Çiçeğin renkli taç yaprakları ve ince bir sapı var.'},
- gunes:{ad:'Güneş',bu:'Bu güneş. Bize ışık ve sıcaklık verir.',ipucu:'Güneş sarı ve yuvarlaktır, etrafına ışık saçar.'},
- ay:{ad:'Ay',bu:'Bu ay. Geceleri gökyüzünde görünür.',ipucu:'Ay bazen böyle ince bir hilal gibi görünür.'},
+ gunes:{ad:'Güneş',bu:'İşte güneş! Bize ışık ve sıcaklık verir.',ipucu:'Güneş sarı ve yuvarlaktır, etrafına ışık saçar.'},
+ ay:{ad:'Ay',bu:'İşte ay! Geceleri gökyüzünde görünür.',ipucu:'Ay bazen böyle ince bir hilal gibi görünür.'},
  yildiz:{ad:'Yıldız',bu:'Bu bir yıldız. Geceleri parlar.',ipucu:'Yıldızın sivri uçları var.'},
  bulut:{ad:'Bulut',bu:'Bu bir bulut. Yağmur bulutlardan yağar.',ipucu:'Bulut beyaz ve pamuk gibi kabarıktır.'},
  top:{ad:'Top',bu:'Bu bir top. Onunla oyun oynarız.',ipucu:'Top yuvarlaktır ve renkli çizgileri var.'},
  kitap:{ad:'Kitap',bu:'Bu bir kitap. İçinde yazılar ve resimler var.',ipucu:'Kitabın sayfaları var, açılıp kapanır.'},
- tas:{ad:'Taş',bu:'Bu bir taş. Sert ve ağırdır.',ipucu:'Taş gri ve serttir.'}};
+ tas:{ad:'Taş',bu:'Bu bir taş. Sert ve ağırdır.',ipucu:'Taş gri renklidir ve çok serttir.'}};
 
 /* Birbirine benzeyenler: "Benzerler" seviyesinde birlikte çıkar */
 const BENZER=[['bardak','fincan','surahi'],['kasik','catal','tabak'],['elma','portakal','cilek'],['armut','muz','elma'],['uzum','cilek','portakal'],
@@ -69,6 +69,9 @@ const BRAVO=['Aferin!','Harika, buldun!','Süper!','Çok güzel!','Bravo!'];
 /* ---------- ses: önce Bar'ın kayıtlı sesi, yoksa telefonun Türkçe sesi ---------- */
 let calan=null;
 const kayitli=id=>((window.HANGISI_SES||{})[id]);
+let sesYukleniyor=null;
+function sesPaketi(){if(window.HANGISI_SES||!window.HANGISI_SES_YOL)return Promise.resolve();if(sesYukleniyor)return sesYukleniyor;
+ sesYukleniyor=new Promise(r=>{const e=document.createElement('script');e.src=window.HANGISI_SES_YOL;e.onload=r;e.onerror=()=>{sesYukleniyor=null;r()};document.head.appendChild(e)});return sesYukleniyor}
 function sus(){if(calan){calan.pause();calan=null}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 /* parcalar: [[sesKimliği, metin], ...] sırayla söylenir. Kayıtlı ses yoksa telefonun Türkçe sesi okur. */
 let soyNo=0;
@@ -102,7 +105,7 @@ const soruMetni=s=>s.tur==='kavram'?s.k.soru:N[s.hedef].ad+' hangisi?';
 const soruSesi=s=>s.tur==='kavram'?'k_'+s.k.id+'_soru':s.hedef+'_soru';
 
 /* ---------- ekranlar ---------- */
-function giris(){document.title='Hangisi? · Odug';sus();const iyi=enIyiOku();
+function giris(){document.title='Hangisi? · Odug';sus();sesPaketi();const iyi=enIyiOku();
  Odug.ekran(`<div class="w"><div class="pbas hg-bas">${Odug.YUZ(84)}<div><h1>Hangisi?</h1><p>Odug bir şey sorar, sen resme dokunursun. Okuma bilmesen de oynayabilirsin, Odug sorusunu sesli söyler. Yanılırsan Odug sana ipucu verir.</p></div></div>
  <div class="hg-seviyeler">${SEVIYE.map(v=>`<a class="pk hg-sv" style="--r:${v.renk}" href="#/hangisi/${v.id}"><span class="etiket">${esc(v.kisa)}</span><h2>${esc(v.ad)}</h2><span class="hg-yildiz" aria-label="En iyi: ${iyi[v.id]||0} / ${TUR} yıldız">${'★'.repeat(Math.round((iyi[v.id]||0)/2))}${'☆'.repeat(5-Math.round((iyi[v.id]||0)/2))}</span></a>`).join('')}</div>
  <p class="kay">Bir büyüğün yanında oynamak daha eğlenceli. Ses gelmiyorsa telefonun sesini aç.</p></div>`)}
@@ -136,7 +139,7 @@ function oyun(sevId){const sev=SEVIYE.find(v=>v.id===sevId);if(!sev)return giris
   Odug.ekran(`<div class="w hg-son" style="--r:${sev.renk}">${Odug.YUZ(130)}<h1>${yildiz} yıldız!</h1><div class="hg-buyuk">${'★'.repeat(yildiz)}<span>${'☆'.repeat(TUR-yildiz)}</span></div><p>${esc(metin)}</p>
   <p><a class="dugme ana" href="#/hangisi/${sev.id}?${Date.now()}">Bir daha oyna</a> <a class="dugme" href="#/hangisi">Başka seviye</a></p></div>`,sus);
   soyle([[yildiz>=8?'son_cok':yildiz>=5?'son_iyi':'son_deneme',metin]])}
- yeni()}
+ sesPaketi().then(yeni)}
 
 Odug.rotaEkle('hangisi',h=>h[1]?oyun(h[1].split('?')[0]):giris());
 Odug.anaKartEkle(`<a class="pk hg-ana" style="--r:#ffb020" href="#/hangisi"><span class="etiket">Resimli oyun · okumayan da oynar</span><h2>Hangisi?</h2><p>Odug sorar, sen resme dokunursun. Bardak hangisi? Hangisi canlı?</p><div class="hg-mini">${['bardak','kedi','elma','yildiz'].map(k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${R()[k]||''}</svg>`).join('')}</div></a>`);
