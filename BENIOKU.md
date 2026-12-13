@@ -2,9 +2,9 @@
 
 Odug ("uyanık"), çocuklar için internetsiz çalışan bir bilim uygulamasıdır. Bar ailesinden.
 
-- Sürüm: 0.7.0 (13 Aralık 2026)
+- Sürüm: 0.8.0 (13 Aralık 2026)
 - Dört laboratuvar: Biyoloji, Fizik, Kimya, Gökyüzü (24 deney, 117 bilgi kartı)
-- "Hangisi?" resimli oyunu: okumayı bilmeyen çocuklar için (32 resim, 4 seviye)
+- "Hangisi?" resimli oyunu: okumayı bilmeyen çocuklar için (63 resim; 4 genel seviye + Biyoloji, Fizik, Kimya laboratuvarlarında resimli sorular)
 
 ## İlkeler
 
@@ -48,6 +48,7 @@ Fikir: Ahmet. Odug bir şey sorar ("Bardak hangisi?"), çocuk resme dokunur.
 - Yönlendirme: yanlış resme dokununca Odug o resmin ne olduğunu ve aranan şeyin farkını söyler. İkinci yanlışta doğru resim parlar. İlk seferde bulunan her soru bir yıldız.
 - Resimler `js/hangisi_resim.js` içinde elle çizilmiş SVG'lerdir (32 resim). Sözler ve ipuçları `js/hangisi.js` içindedir.
 - Ses: önce Bar'ın kayıtlı sesi (`js/hangisi_ses.js`), yoksa telefonun kendi Türkçe sesi. Yalnız cihazın içinde çalışan sesler seçilir; internetten okuyan sesler kullanılmaz.
+- 0.8.0: Biyoloji (organlar, bitki/hayvan, hücre), Fizik (mıknatıs, yüzme-batma, ışık) ve Kimya (sıvı/katı, erime, tat, çözünme, gaz) için resimli sorular. Laboratuvar sayfalarından da açılır. Resimler `js/hangisi_resim2.js`, sorular `LAB` içinde.
 - Yeni resim eklemek: `HANGISI_RESIM` içine `viewBox 0 0 100 100` bir çizim, `N` içine `ad`, `bu`, `ipucu`. Benzer grupları `BENZER`, özellik soruları `KAVRAM` listesindedir.
 
 ## Lisanslar

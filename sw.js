@@ -1,12 +1,12 @@
 /* Odug çevrimdışı önbellek. Hiçbir isteği dışarı göndermez; yalnız uygulamanın kendi dosyalarını saklar.
    Önce uygulamanın kendisi kaydedilir. Sesler arkadan teker teker iner; inmeyen ses bir sonraki açılışta yeniden denenir. */
-const AD='odug-v0.7.4';
+const AD='odug-v0.8.0';
 const PAKETLER=['biyoloji','fizik','kimya','gokyuzu'];
 const CEKIRDEK=['./','index.html','manifest.webmanifest','css/odug.css','js/odug.js',
  'yazi/baloo-2-latin-700-normal.woff2','yazi/baloo-2-latin-ext-700-normal.woff2',
  'yazi/nunito-latin-400-normal.woff2','yazi/nunito-latin-700-normal.woff2',
  'yazi/nunito-latin-ext-400-normal.woff2','yazi/nunito-latin-ext-700-normal.woff2',
- 'js/hangisi_resim.js','js/hangisi_ses.js','js/hangisi.js',
+ 'js/hangisi_resim.js','js/hangisi_resim2.js','js/hangisi_ses.js','js/hangisi.js',
  'ikon/odug-192.png','ikon/odug-512.png','ikon/odug-maskable-512.png']
  .concat(PAKETLER.flatMap(p=>['paketler/'+p+'/paket.js','paketler/'+p+'/ses.js']));
 
