@@ -7,6 +7,9 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const R=()=>window.HANGISI_RESIM||{};
+/* 3D görünüm (v0.8.1, Ahmet'in isteği): çizimlere ışık, hacim ve gölge veren tek bir süzgeç. Az hareket isteyen/eski cihazda da çalışır; süzgeç yoksa düz çizim görünür. */
+(function(){const d=document.createElement('div');d.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="hgHacim" x="-20%" y="-20%" width="140%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/><feSpecularLighting in="b" surfaceScale="5" specularConstant="0.9" specularExponent="18" lighting-color="#ffffff" result="s"><fePointLight x="-30" y="-50" z="120"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1" lighting-color="#ffffff" result="d"><feDistantLight azimuth="225" elevation="55"/></feDiffuseLighting><feComposite in="d" in2="SourceAlpha" operator="in" result="d2"/><feBlend in="SourceGraphic" in2="d2" mode="multiply" result="gm"/><feComposite in="gm" in2="SourceGraphic" operator="arithmetic" k1="0" k2="0.55" k3="0.5" k4="0.02" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="g2"/><feComposite in="s2" in2="g2" operator="arithmetic" k1="0" k2="0.75" k3="1" k4="0" result="lit"/><feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="gb"/><feOffset in="gb" dx="3" dy="6" result="go"/><feFlood flood-color="#1f2340" flood-opacity=".28"/><feComposite in2="go" operator="in" result="golge"/><feMerge><feMergeNode in="golge"/><feMergeNode in="lit"/></feMerge></filter></defs></svg>';document.body.appendChild(d.firstChild)})();
+const resim=(k,cls='')=>`<svg viewBox="0 0 100 100" aria-hidden="true" style="overflow:visible"${cls?` class="${cls}"`:''}><g filter="url(#hgHacim)">${R()[k]||''}</g></svg>`;
 
 /* ad: ekranda ve seste; bu: "Bu bir ..." den sonra söylenen tanıtım; ipucu: aranan şeyi ayırt ettiren söz */
 const N={
@@ -194,7 +197,7 @@ function oyun(sevId){const sev=SEVIYE.find(v=>v.id===sevId);if(!sev)return giris
  const yeni=()=>{if(no>=TUR||!deste[no])return bitti();s=deste[no];yanlis=0;kilit=false;sayac();
   $('hgSoru').textContent=soruMetni(s);$('hgNot').textContent='';$('hgYuz').classList.remove('sevinc');
   const iz=$('hgIzgara');iz.className='hg-izgara n'+s.secenek.length;
-  iz.innerHTML=s.secenek.map(k=>`<button type="button" class="hg-resim" data-k="${k}" aria-label="${esc(N[k].ad)}"><svg viewBox="0 0 100 100" aria-hidden="true">${R()[k]}</svg></button>`).join('');
+  iz.innerHTML=s.secenek.map(k=>`<button type="button" class="hg-resim" data-k="${k}" aria-label="${esc(N[k].ad)}">${resim(k)}</button>`).join('');
   soyle([[soruSesi(s),soruMetni(s)]])};
  $('hgDinle').onclick=()=>soyle([[soruSesi(s),soruMetni(s)]]);
  $('hgIzgara').onclick=e=>{const b=e.target.closest('.hg-resim');if(!b||kilit||b.disabled)return;const k=b.dataset.k;
@@ -216,8 +219,8 @@ function oyun(sevId){const sev=SEVIYE.find(v=>v.id===sevId);if(!sev)return giris
  sesPaketi().then(yeni)}
 
 Odug.rotaEkle('hangisi',h=>h[1]?oyun(h[1].split('?')[0]):giris());
-Odug.anaKartEkle(`<a class="pk hg-ana" style="--r:#ffb020" href="#/hangisi"><span class="etiket">Resimli oyun · okumayan da oynar</span><h2>Hangisi?</h2><p>Odug sorar, sen resme dokunursun. Bardak hangisi? Hangisi canlı?</p><div class="hg-mini">${['bardak','kedi','elma','yildiz'].map(k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${R()[k]||''}</svg>`).join('')}</div></a>`);
-for(const [id,L] of Object.entries(LAB))Odug.paketKartEkle&&Odug.paketKartEkle(id,`<div class="sorkart hg-labkart" style="--r:${L.renk}"><div class="hg-mini">${L.adlar.slice(0,3).map(k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${R()[k]||''}</svg>`).join('')}</div><div><b>Resimli soru: Hangisi?</b><p>Odug sesli sorar, sen doğru resme dokunursun.</p></div><a class="dugme ana" href="#/hangisi/${id}">Oyna</a></div>`);
+Odug.anaKartEkle(`<a class="pk hg-ana" style="--r:#ffb020" href="#/hangisi"><span class="etiket">Resimli oyun · okumayan da oynar</span><h2>Hangisi?</h2><p>Odug sorar, sen resme dokunursun. Bardak hangisi? Hangisi canlı?</p><div class="hg-mini">${['bardak','kedi','elma','yildiz'].map(k=>resim(k)).join('')}</div></a>`);
+for(const [id,L] of Object.entries(LAB))Odug.paketKartEkle&&Odug.paketKartEkle(id,`<div class="sorkart hg-labkart" style="--r:${L.renk}"><div class="hg-mini">${L.adlar.slice(0,3).map(k=>resim(k)).join('')}</div><div><b>Resimli soru: Hangisi?</b><p>Odug sesli sorar, sen doğru resme dokunursun.</p></div><a class="dugme ana" href="#/hangisi/${id}">Oyna</a></div>`);
 /* Bar'ın sesiyle kaydedilecek cümlelerin listesi (işçiye verilir) */
 Odug.hangisiCumleler=()=>{const L=[];for(const [k,v] of Object.entries(N)){L.push([k+'_soru',v.ad+' hangisi?'],[k+'_bu',v.bu],[k+'_ipucu',v.ipucu])}
  for(const k of KAVRAM_HEPSI)L.push(['k_'+k.id+'_soru',k.soru],['k_'+k.id+'_ipucu',k.ipucu]);
