@@ -92,15 +92,17 @@ function enIyiYaz(sev,y){try{const d=enIyiOku();if(!(d[sev]>=y)){d[sev]=y;localS
 /* ---------- soru üretimi ---------- */
 const karistir=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const HEPSI=Object.keys(N);
-function soruYap(sev,onceki){
- if(sev.id==='dusun'){const k=KAVRAM[Math.floor(Math.random()*KAVRAM.length)];const dogru=karistir(k.dogru)[0];
-  return {tur:'kavram',k,hedef:dogru,secenek:karistir([dogru,...karistir(k.yanlis).slice(0,sev.adet-1)])}}
- if(sev.id==='benzer'){const g=karistir(BENZER)[0];const hedef=karistir(g).find(x=>x!==onceki)||g[0];return {tur:'ad',hedef,secenek:karistir(g)}}
- let hedef;do{hedef=HEPSI[Math.floor(Math.random()*HEPSI.length)]}while(hedef===onceki);
- /* kolay/orta: hedefe benzeyenleri karıştırma */
- const yasak=new Set(BENZER.filter(g=>g.includes(hedef)).flat());
- const digerleri=karistir(HEPSI.filter(x=>x!==hedef&&!yasak.has(x))).slice(0,sev.adet-1);
- return {tur:'ad',hedef,secenek:karistir([hedef,...digerleri])}}
+/* Bir turun 10 sorusu baştan hazırlanır: aynı resim bir turda iki kez sorulmaz. */
+function desteYap(sev){const D=[],kul=new Set();
+ if(sev.id==='dusun'){const sira=karistir(KAVRAM).concat(karistir(KAVRAM));
+  for(const k of sira){if(D.length>=TUR)break;const hedef=karistir(k.dogru).find(x=>!kul.has(x));if(!hedef)continue;kul.add(hedef);
+   D.push({tur:'kavram',k,hedef,secenek:karistir([hedef,...karistir(k.yanlis).slice(0,sev.adet-1)])})}}
+ else if(sev.id==='benzer'){for(const g of karistir(BENZER)){if(D.length>=TUR)break;const hedef=karistir(g).find(x=>!kul.has(x));if(!hedef)continue;kul.add(hedef);
+   D.push({tur:'ad',hedef,secenek:karistir(g)})}}
+ else for(const hedef of karistir(HEPSI).slice(0,TUR)){
+  const yasak=new Set(BENZER.filter(g=>g.includes(hedef)).flat());
+  D.push({tur:'ad',hedef,secenek:karistir([hedef,...karistir(HEPSI.filter(x=>x!==hedef&&!yasak.has(x))).slice(0,sev.adet-1)])})}
+ return D}
 const soruMetni=s=>s.tur==='kavram'?s.k.soru:N[s.hedef].ad+' hangisi?';
 const soruSesi=s=>s.tur==='kavram'?'k_'+s.k.id+'_soru':s.hedef+'_soru';
 
@@ -111,13 +113,13 @@ function giris(){document.title='Hangisi? · Odug';sus();sesPaketi();const iyi=e
  <p class="kay">Bir büyüğün yanında oynamak daha eğlenceli. Ses gelmiyorsa telefonun sesini aç.</p></div>`)}
 
 function oyun(sevId){const sev=SEVIYE.find(v=>v.id===sevId);if(!sev)return giris();document.title=sev.ad+' · Hangisi? · Odug';
- let no=0,yildiz=0,s=null,yanlis=0,kilit=false,onceki=null;
+ let no=0,yildiz=0,s=null,yanlis=0,kilit=false;const deste=desteYap(sev);
  Odug.ekran(`<div class="w hg" style="--r:${sev.renk}"><div class="hg-ust"><a class="dugme kucuk" href="#/hangisi">← Seviyeler</a><span class="hg-sayac" id="hgSayac"></span></div>
  <div class="hg-soru"><span class="hg-yuz" id="hgYuz">${Odug.YUZ(70)}</span><div class="hg-balon"><b id="hgSoru"></b><p id="hgNot" aria-live="polite"></p></div>
  <button type="button" class="dinle hg-dinle" id="hgDinle" aria-label="Soruyu tekrar dinle"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
  <div class="hg-izgara" id="hgIzgara"></div></div>`,sus);
  const sayac=()=>{$('hgSayac').textContent=`${Math.min(no+1,TUR)} / ${TUR}  ·  ★ ${yildiz}`};
- const yeni=()=>{if(no>=TUR)return bitti();s=soruYap(sev,onceki);onceki=s.hedef;yanlis=0;kilit=false;sayac();
+ const yeni=()=>{if(no>=TUR||!deste[no])return bitti();s=deste[no];yanlis=0;kilit=false;sayac();
   $('hgSoru').textContent=soruMetni(s);$('hgNot').textContent='';$('hgYuz').classList.remove('sevinc');
   const iz=$('hgIzgara');iz.className='hg-izgara n'+s.secenek.length;
   iz.innerHTML=s.secenek.map(k=>`<button type="button" class="hg-resim" data-k="${k}" aria-label="${esc(N[k].ad)}"><svg viewBox="0 0 100 100" aria-hidden="true">${R()[k]}</svg></button>`).join('');
