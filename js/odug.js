@@ -3,7 +3,7 @@
    İnternete bağlanmaz, veri toplamaz, reklam ve takip içermez. */
 (function(){
 'use strict';
-const SURUM='0.9.3';
+const SURUM='0.9.4';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -57,11 +57,13 @@ ${Y.e==='sapka'?'':`<path d="M50 20 C50 12 54 6 62 4 C62 12 57 18 50 20Z" fill="
 ${gozCiz(36,Y.g)}${gozCiz(64,Y.g)}${agizCiz(Y.a)}${ekCiz(Y.e)}</svg>`};
 
 /* ---------- Bar'ın sesiyle dinleme: dosyalar sırayla çalınır, yalnız düğmeye basınca ---------- */
-let calan=null,calanDugme=null;
-function sesDur(){if(calan){calan.pause();calan=null}if(calanDugme){calanDugme.classList.remove('caliyor');calanDugme.setAttribute('aria-label','Dinle');calanDugme=null}}
+/* Tek oynatıcı: telefonlar dokunuşla açılan oynatıcıya sonraki cümleleri de çaldırır; her cümleye yeni oynatıcı açılınca ikinci cümle engellenip gerisi atlanıyordu (0.9.4). */
+let calan=null,calanDugme=null;const oynatici=new Audio();oynatici.preload='auto';
+function sesDur(){if(calan){calan.pause();calan.onended=calan.onerror=null;calan=null}if(calanDugme){calanDugme.classList.remove('caliyor');calanDugme.setAttribute('aria-label','Dinle');calanDugme=null}}
 function sesCal(liste,dugme){const ayni=calanDugme===dugme;sesDur();if(ayni||!liste||!liste.length)return;
  calanDugme=dugme;dugme.classList.add('caliyor');dugme.setAttribute('aria-label','Durdur');let i=0;
- const sonraki=()=>{if(calanDugme!==dugme)return;if(i>=liste.length){sesDur();return}const a=new Audio(liste[i++]);calan=a;a.onended=()=>setTimeout(sonraki,250);a.onerror=sonraki;a.play().catch(sonraki)};sonraki()}
+ const sonraki=()=>{if(calanDugme!==dugme)return;if(i>=liste.length){sesDur();return}const a=oynatici;calan=a;a.onended=()=>setTimeout(sonraki,250);let hata=0;a.onerror=()=>{if(!hata++)sonraki()};a.src=liste[i++];
+  a.play().catch(err=>{if(err&&err.name==='NotAllowedError'){sesDur();dugme.classList.add('cagir');return}sonraki()})};sonraki()}
 const dinleDugme=(id)=>{const l=sesListe(id);return l&&l.length?dinleHtml(id):''};
 const dinleHtml=(id)=>`<button type="button" class="dinle" data-ses="${id}" aria-label="Dinle"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="dalga" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>`;
 function sesListe(id){const [tur,pk,k]=id.split(':');const S=(window.ODUG_SES||{})[pk];if(!S)return null;
