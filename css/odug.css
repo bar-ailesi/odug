@@ -164,3 +164,4 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .kayar-uc{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin:0 4px}
 #tahmin .kayar{grid-column:1/-1}
 .kayar-cizgi span:last-child{transform:translateX(-80%)}.kayar-cizgi span:first-child{transform:translateX(-20%)}
+.dinle.cagir{animation:hgParla 1s ease-in-out infinite;box-shadow:0 0 0 8px #ffb02066}
