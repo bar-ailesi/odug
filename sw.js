@@ -1,6 +1,6 @@
 /* Odug çevrimdışı önbellek. Hiçbir isteği dışarı göndermez; yalnız uygulamanın kendi dosyalarını saklar.
    Önce uygulamanın kendisi kaydedilir. Sesler arkadan teker teker iner; inmeyen ses bir sonraki açılışta yeniden denenir. */
-const AD='odug-v0.7.3';
+const AD='odug-v0.7.4';
 const PAKETLER=['biyoloji','fizik','kimya','gokyuzu'];
 const CEKIRDEK=['./','index.html','manifest.webmanifest','css/odug.css','js/odug.js',
  'yazi/baloo-2-latin-700-normal.woff2','yazi/baloo-2-latin-ext-700-normal.woff2',
