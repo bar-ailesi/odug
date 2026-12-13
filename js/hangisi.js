@@ -218,11 +218,13 @@ function oyun(sevId){const sev=SEVIYE.find(v=>v.id===sevId);if(!sev)return giris
   soyle([[yildiz>=8?'son_cok':yildiz>=5?'son_iyi':'son_deneme',metin]])}
  sesPaketi().then(yeni)}
 
+Odug.soyle=soyle;Odug.sus=sus;Odug.sesPaketi=sesPaketi;
 Odug.rotaEkle('hangisi',h=>h[1]?oyun(h[1].split('?')[0]):giris());
 Odug.anaKartEkle(`<a class="pk hg-ana" style="--r:#ffb020" href="#/hangisi"><span class="etiket">Resimli oyun · okumayan da oynar</span><h2>Hangisi?</h2><p>Odug sorar, sen resme dokunursun. Bardak hangisi? Hangisi canlı?</p><div class="hg-mini">${['bardak','kedi','elma','yildiz'].map(k=>resim(k)).join('')}</div></a>`);
 for(const [id,L] of Object.entries(LAB))Odug.paketKartEkle&&Odug.paketKartEkle(id,`<div class="sorkart hg-labkart" style="--r:${L.renk}"><div class="hg-mini">${L.adlar.slice(0,3).map(k=>resim(k)).join('')}</div><div><b>Resimli soru: Hangisi?</b><p>Odug sesli sorar, sen doğru resme dokunursun.</p></div><a class="dugme ana" href="#/hangisi/${id}">Oyna</a></div>`);
 /* Bar'ın sesiyle kaydedilecek cümlelerin listesi (işçiye verilir) */
 Odug.hangisiCumleler=()=>{const L=[];for(const [k,v] of Object.entries(N)){L.push([k+'_soru',v.ad+' hangisi?'],[k+'_bu',v.bu],[k+'_ipucu',v.ipucu])}
+ if(Odug.agCumleler)L.push(...Odug.agCumleler());
  for(const k of KAVRAM_HEPSI)L.push(['k_'+k.id+'_soru',k.soru],['k_'+k.id+'_ipucu',k.ipucu]);
  BRAVO.forEach((b,i)=>L.push(['bravo'+(i+1),b]));
  L.push(['son_cok','Muhteşemsin! Neredeyse hepsini ilk seferde buldun.'],['son_iyi','Çok iyi gidiyorsun! Bir tur daha oynayalım mı?'],['son_deneme','Güzel deneme! Her oyunda daha iyi göreceksin.']);return L};
