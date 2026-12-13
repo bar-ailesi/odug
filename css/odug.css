@@ -165,3 +165,9 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 #tahmin .kayar{grid-column:1/-1}
 .kayar-cizgi span:last-child{transform:translateX(-80%)}.kayar-cizgi span:first-child{transform:translateX(-20%)}
 .dinle.cagir{animation:hgParla 1s ease-in-out infinite;box-shadow:0 0 0 8px #ffb02066}
+/* 0.9.5: dar telefonda üst düğmeler tek satır; Yakında etiketi rozet */
+.ust nav .dugme{white-space:nowrap}
+@media (max-width:400px){.ust nav{gap:4px}.ust nav .dugme{padding:8px 10px;font-size:14px}.ust .w{gap:6px}}
+.pk.yakinda{opacity:.75;border-style:dashed}
+.pk.yakinda .etiket{align-self:flex-start;background:var(--r);color:#fff;padding:3px 10px;border-radius:99px;opacity:1}
+@media (max-width:360px){.logo b{font-size:24px}.logo svg{width:34px;height:34px}.logo{gap:5px;flex:none}}
