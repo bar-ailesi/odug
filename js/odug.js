@@ -3,7 +3,7 @@
    İnternete bağlanmaz, veri toplamaz, reklam ve takip içermez. */
 (function(){
 'use strict';
-const SURUM='0.9.0';
+const SURUM='0.9.1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -116,6 +116,32 @@ const ONLAR=['','on','yirmi'];
 const yaziyla=n=>(ONLAR[Math.floor(n/10)]+' '+SAYI[n%10]).trim();
 let kapiAcik=false,kapiYanlis=0,kapiCevap=0,kapiHedef='#/ebeveyn/bilgi';
 
+
+/* ---------- seçim kuralı (0.9.1, Ahmet'in önerisi): açılır liste yok ----------
+   iki seçenek → tek dokunuşlu düğmeler; sayılı ve artan seçenekler (sıcaklık, uzaklık, gün, saat) → değer kaydırma çubuğu
+   (sıcaklık 0–100 °C, en yakın deney değerine oturur); sıralı ama sayısız seçenekler → sıra kaydırma çubuğu; geri kalanı → büyük düğmeler. */
+const SIRALI=new Set(['biyoloji:osmoz:c','biyoloji:elodea:u','fizik:yuzme:s','fizik:ses:d','kimya:cozunme:s','kimya:balon:k']);
+const sayi=t=>{const m=String(t).match(/(\d+(?:[.,]\d+)?)/);return m?parseFloat(m[1].replace(',','.')):null};
+const kisa=t=>{const m=String(t).match(/\(([^)]*)\)/);return m?m[1]:t};
+function secimTuru(anahtar,sec){
+ if(sec.length<=2)return {tur:'dugme'};
+ const d=sec.map(sayi);
+ if(d.every(x=>x!==null)&&d.every((x,i)=>!i||x>d[i-1])){const sicak=sec.some(t=>/°C/.test(t));
+  return {tur:'deger',d,min:sicak?0:(/cm|gün|g\b/.test(sec.join(' '))?0:d[0]),max:sicak?100:d[d.length-1],birim:sicak?'°C':''}}
+ if(SIRALI.has(anahtar))return {tur:'sira'};
+ return {tur:'dugme'}}
+function secimHtml(anahtar,id,ad,sec,secili){const T=secimTuru(anahtar,sec);
+ if(T.tur==='dugme')return `<div class="secim" data-id="${id}"><span class="secim-ad">${esc(ad)}</span><div class="cips">${sec.map((t,i)=>`<button type="button" data-i="${i}" class="${secili===i?'on':''}" aria-pressed="${secili===i}">${esc(t)}</button>`).join('')}</div></div>`;
+ const min=T.tur==='deger'?T.min:0,max=T.tur==='deger'?T.max:sec.length-1;const konum=i=>T.tur==='deger'?T.d[i]:i;
+ const yuzde=v=>((v-min)/(max-min||1)*100).toFixed(1);const deger=secili==null?(T.tur==='deger'?Math.round((min+max)/2):Math.floor(max/2)):konum(secili);
+ return `<div class="kayar${T.birim?' sicak':''}" data-id="${id}" data-tur="${T.tur}" data-d='${JSON.stringify(T.d||[])}'><div class="kayar-ust"><span>${esc(ad)}</span><b class="kayar-yazi">${secili==null?'Kaydır ve seç':esc(sec[secili])}</b></div>
+ <input type="range" min="${min}" max="${max}" step="${T.tur==='deger'?1:1}" value="${deger}" aria-label="${esc(ad)}">
+ <div class="kayar-cizgi">${sec.map((t,i)=>`<span style="left:${yuzde(konum(i))}%">${esc(kisa(t))}</span>`).join('')}</div>${T.tur==='deger'&&T.birim?`<div class="kayar-uc"><span>${min}${T.birim}</span><span>${max}${T.birim}</span></div>`:''}</div>`}
+/* kaydırınca en yakın seçeneğe oturt; seçilen sırayı döndür */
+function kayarOku(el){const inp=el.querySelector('input'),tur=el.dataset.tur;let i;
+ if(tur==='deger'){const d=JSON.parse(el.dataset.d),v=+inp.value;i=0;d.forEach((x,j)=>{if(Math.abs(x-v)<Math.abs(d[i]-v))i=j});inp.value=d[i]}else i=Math.round(+inp.value);
+ return i}
+
 /* ---------- yönlendirme ---------- */
 let T=null,ekranTemizle=null;
 function cizEkran(html){if(ekranTemizle){ekranTemizle();ekranTemizle=null}$('ekran').innerHTML=html;scrollTo(0,0)}
@@ -158,15 +184,18 @@ function deneyEkran(P,k){const D=P.deneyler[k];if(!D)return paketEkran(P);docume
  T=arac($('cv'));const deneyler=P.yap(T);const DD=deneyler[k];ekranTemizle=()=>T.durdur();
  P.durum[k]=P.durum[k]||{tahmin:null,deneme:[],p:Object.fromEntries(D.kon.map(c=>[c.id,c.v]))};const S=P.durum[k];
  const tablo=()=>{$('tablo').innerHTML=S.deneme.length?S.deneme.map(d=>`<tr><td>${esc(d[1])}</td><td>${esc(d[0])}</td></tr>`).join(''):'<tr><td colspan="2" style="color:var(--mut)">Henüz deneme yok. En az iki farklı koşul dene.</td></tr>'};
- $('tahmin').innerHTML=D.tahmin.map((t,i)=>`<button data-i="${i}" class="${S.tahmin===i?'on':''}">${esc(t)}</button>`).join('');
- $('kon').innerHTML=D.kon.map(c=>`<label>${esc(c.ad)}<select data-id="${c.id}">${c.sec.map((s,i)=>`<option value="${i}" ${S.p[c.id]===i?'selected':''}>${esc(s)}</option>`).join('')}</select></label>`).join('');
+ const tahKayar=secimTuru('tahmin',D.tahmin).tur==='deger'&&D.tahmin.length>2;
+ $('tahmin').innerHTML=tahKayar?secimHtml('tahmin','tahmin','Tahminin',D.tahmin,S.tahmin):D.tahmin.map((t,i)=>`<button data-i="${i}" class="${S.tahmin===i?'on':''}">${esc(t)}</button>`).join('');
+ $('kon').innerHTML=D.kon.map(c=>secimHtml(P.kimlik+':'+k+':'+c.id,c.id,c.ad,c.sec,S.p[c.id])).join('');
  const E=D.evde;$('evde').innerHTML=`<b>Malzemeler</b><ul>${E.mal.map(m=>`<li>${esc(m)}</li>`).join('')}</ul><b>Adımlar</b><ol>${E.adim.map(m=>`<li>${esc(m)}</li>`).join('')}</ol><div class="uyari">Güvenlik: ${esc(E.uyari)}</div>`;
  $('sonuc').textContent=S.tahmin===null?'Önce bir tahmin seç, sonra deneyi başlat.':'Hazır! Deneyi başlat.';
  const etiket=()=>{const n=S.deneme.length;$('kontrol').textContent=n>=2?'Tahminimi kontrol et':`Tahminimi kontrol et (${Math.min(n,2)}/2 deneme)`};
  tablo();etiket();
  T.arka();T.yazi(D.ad,320,200,34);T.yazi('Tahminini seç ve deneyi başlat',320,245,20,'#5b6080');
- $('tahmin').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tahmin=+b.dataset.i;for(const x of $('tahmin').children)x.classList.toggle('on',x===b);$('sonuc').textContent='Tahminini kaydettim. Şimdi deneyi başlat.'};
- $('kon').onchange=e=>{const s=e.target.closest('select');if(s)S.p[s.dataset.id]=+s.value};
+ $('tahmin').oninput=e=>{const el=e.target.closest('.kayar');if(!el)return;const i=kayarOku(el);S.tahmin=i;el.querySelector('.kayar-yazi').textContent=D.tahmin[i];$('sonuc').textContent='Tahminini kaydettim. Şimdi deneyi başlat.'};
+ $('tahmin').onclick=e=>{const b=e.target.closest('button');if(!b||tahKayar)return;S.tahmin=+b.dataset.i;for(const x of $('tahmin').children)x.classList.toggle('on',x===b);$('sonuc').textContent='Tahminini kaydettim. Şimdi deneyi başlat.'};
+ $('kon').oninput=e=>{const el=e.target.closest('.kayar');if(!el)return;const i=kayarOku(el);S.p[el.dataset.id]=i;const c=D.kon.find(x=>x.id===el.dataset.id);el.querySelector('.kayar-yazi').textContent=c.sec[i]};
+ $('kon').onclick=e=>{const b=e.target.closest('.secim button');if(!b)return;const el=b.closest('.secim');S.p[el.dataset.id]=+b.dataset.i;for(const x of el.querySelectorAll('button')){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)}};
  $('basla').onclick=()=>{if(S.tahmin===null){$('sonuc').textContent='Önce yukarıdan bir tahmin seç!';return}
   $('basla').disabled=true;$('sonuc').textContent='Deney yapılıyor...';
   DD.calis({...S.p},(olcum,kosul,yorum)=>{S.deneme=S.deneme.filter(d=>d[1]!==kosul).concat([[olcum,kosul]]);tablo();$('sonuc').textContent=yorum;$('basla').disabled=false;etiket();if(S.deneme.length===1)$('sonuc').textContent+=' Şimdi koşulu değiştirip deneyi bir kez daha başlat, sonra tahminini kontrol et.'})};
