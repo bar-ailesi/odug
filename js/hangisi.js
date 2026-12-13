@@ -140,8 +140,9 @@ document.addEventListener('pointerdown',sesAc,{capture:true});document.addEventL
 const engellendi=()=>{const d=document.getElementById('hgDinle');if(d)d.classList.add('cagir')};
 const kayitli=id=>((window.HANGISI_SES||{})[id]);
 let sesYukleniyor=null;
-function sesPaketi(){if(window.HANGISI_SES||!window.HANGISI_SES_YOL)return Promise.resolve();if(sesYukleniyor)return sesYukleniyor;
- sesYukleniyor=new Promise(r=>{const e=document.createElement('script');e.src=window.HANGISI_SES_YOL;e.onload=r;e.onerror=()=>{sesYukleniyor=null;r()};document.head.appendChild(e)});return sesYukleniyor}
+function sesPaketi(){const yol=[].concat(window.HANGISI_SES_YOL||[]);if(!yol.length)return Promise.resolve();if(sesYukleniyor)return sesYukleniyor;
+ const yukle=y=>new Promise(r=>{const e=document.createElement('script');e.src=y;e.onload=()=>r(true);e.onerror=()=>r(false);document.head.appendChild(e)});
+ sesYukleniyor=Promise.all(yol.map(yukle)).then(s=>{if(s.includes(false))sesYukleniyor=null});return sesYukleniyor}
 function sus(){try{oynatici.pause()}catch(e){}if(calan){calan=null}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 /* parcalar: [[sesKimliği, metin], ...] sırayla söylenir. Kayıtlı ses yoksa telefonun Türkçe sesi okur. */
 let soyNo=0;
