@@ -135,3 +135,13 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .hg-dinle.cagir{animation:hgParla 1s ease-in-out infinite;box-shadow:0 0 0 8px #ffb02066}
 .hg-ara{font-size:26px;margin:26px 0 4px}
 .hg-labkart{border-color:var(--r)}.hg-labkart .hg-mini{display:flex;gap:4px}.hg-labkart .hg-mini svg{width:40px;height:40px;background:#fff;border-radius:10px;padding:3px;border:2px solid var(--ln)}
+/* ---------- Orman altındaki internet (v0.9) ---------- */
+.ag-sahne{position:relative;border-radius:26px;overflow:hidden;background:#07090c;height:min(62vh,540px);min-height:380px;margin:10px 0 14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.ag-sahne canvas{display:block;width:100%;height:100%;cursor:pointer}
+.ag-ipucu{position:absolute;left:12px;top:10px;right:12px;color:#d8fff3;font-weight:700;font-size:15px;text-shadow:0 1px 4px #000}
+.ag-lejant{position:absolute;left:12px;bottom:10px;display:flex;gap:12px;flex-wrap:wrap;color:#cfe;font-size:13px}.ag-lejant i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.ag-pan{margin-bottom:16px}.ag-ust{display:flex;justify-content:space-between;align-items:center}.ag-pan h2{font-size:26px;margin:4px 0}
+.ag-dugmeler{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.ag-noktalar{display:flex;gap:6px}.ag-noktalar i{width:9px;height:9px;border-radius:50%;background:var(--ln)}.ag-noktalar i.on{background:#22b07d}
+.ag-q{margin:12px 0}.ag-q .sec{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.ag-q button.dogru{border-color:#22b07d;background:#e6f7ef}.ag-geri.dogru{color:#1f9e70;font-weight:700}.ag-geri.yanlis{color:#d93c41}
+.ag-kart{text-decoration:none;color:inherit;background:linear-gradient(120deg,#0b1730,#14303a);color:#e8fff7;border-color:#2a6b5a}.ag-kart p{color:#bfe}
+.ag-mini{width:56px;height:56px;border-radius:14px;flex:none;background:radial-gradient(circle at 30% 30%,#5fffd2 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,#5fffd2 0 2px,transparent 3px),linear-gradient(135deg,transparent 46%,#7fffe0 48%,transparent 50%),linear-gradient(45deg,transparent 46%,#7fffe0 48%,transparent 50%),#0a1a22}
