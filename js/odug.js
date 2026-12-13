@@ -3,7 +3,7 @@
    İnternete bağlanmaz, veri toplamaz, reklam ve takip içermez. */
 (function(){
 'use strict';
-const SURUM='0.9.4';
+const SURUM='0.9.5';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -79,7 +79,10 @@ function ilerlemeYaz(paket,deney){try{const d=ilerlemeOku();(d[paket]=d[paket]||
 /* ---------- paket kaydı ---------- */
 const PAKETLER={};const SIRA=[];
 const EK_ROTA={},EK_KART=[],EK_PAKET={};
-const YAKINDA=[];
+/* Yakında gelecek özellikler (tam sürüm). Açık sürüm bunların tanıtımını gösterir. */
+const YAKINDA=[
+ {ad:'Bar sorar, sen söylersin',renk:'#8a5cff',kisa:'Deneyde sorular tek tek açılır, Bar her soruyu ve seçeneği okur. Sen "patates" de, o seçsin. Sesin telefondan dışarı çıkmaz.'},
+ {ad:'3D laboratuvar',renk:'#22b0c8',kisa:'Deneyleri gerçeğe yakın, üç boyutlu görüntülerle izle; döndür, yaklaş, içine bak.'}];
 
 /* Çizim araçları: her paket deneylerini bu kanvas araçlarıyla çizer. */
 function arac(C){const X=C.getContext('2d');let anim=null;
