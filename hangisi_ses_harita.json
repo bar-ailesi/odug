@@ -247,5 +247,15 @@
  "k_k_cozunur_soru": "hangisi5_62",
  "k_k_cozunur_ipucu": "hangisi5_63",
  "k_k_gaz_soru": "hangisi5_64",
- "k_k_gaz_ipucu": "hangisi5_65"
+ "k_k_gaz_ipucu": "hangisi5_65",
+ "ag_1": "hangisi6_01",
+ "ag_2": "hangisi6_02",
+ "ag_3": "hangisi6_03",
+ "ag_4": "hangisi6_04",
+ "ag_5": "hangisi6_05",
+ "ag_6": "hangisi6_06",
+ "ag_s1_evet": "hangisi6_07",
+ "ag_s1_hayir": "hangisi6_08",
+ "ag_s2_evet": "hangisi6_09",
+ "ag_s2_hayir": "hangisi6_10"
 }
