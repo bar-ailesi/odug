@@ -132,3 +132,4 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 @keyframes hgParla{0%,100%{box-shadow:0 0 0 0 #ffb02000,0 6px 0 var(--ln)}50%{box-shadow:0 0 0 10px #ffb02066,0 6px 0 var(--ln)}}
 .hg-son{text-align:center;padding:30px 0 50px}.hg-son h1{font-size:clamp(40px,8vw,64px)}.hg-buyuk{font-size:clamp(26px,6vw,40px);color:#ffb020;letter-spacing:3px}.hg-buyuk span{color:var(--ln)}
 @media(prefers-reduced-motion:reduce){.hg-resim,.hg-yuz{animation:none!important}}
+.hg-dinle.cagir{animation:hgParla 1s ease-in-out infinite;box-shadow:0 0 0 8px #ffb02066}
