@@ -141,7 +141,9 @@ kartlar:[
 "kuzey",
 "güney",
 "itme",
-"iter"
+"iter",
+"kutupları",
+"kutbu"
 ],
 "c": "Her mıknatısın iki kutbu vardır: kuzey ve güney. Farklı kutuplar birbirini çeker, aynı kutuplar birbirini iter.",
 "deney": "miknatis"
@@ -156,10 +158,15 @@ kartlar:[
 },
 {
 "a": [
-"buzdolabı"
+"buzdolabı",
+"buzdolabına",
+"yapışır",
+"buzdolabı kapağı",
+"kapağına"
 ],
 "c": "Buzdolabı kapağının içinde demirli bir sac vardır. Mıknatıs bu demiri çektiği için kapağa yapışır.",
-"deney": "miknatis"
+"deney": "miknatis",
+"oncelik": 0.2
 },
 {
 "a": [
@@ -248,7 +255,9 @@ kartlar:[
 "kalın ses",
 "tiz",
 "pes",
-"frekans"
+"frekans",
+"ince",
+"kalın"
 ],
 "c": "Bir şey hızlı titreşirse ince, yani tiz ses çıkar; yavaş titreşirse kalın, yani pes ses çıkar. Saniyedeki titreşim sayısına frekans denir.",
 "deney": "ses"
@@ -257,7 +266,9 @@ kartlar:[
 "a": [
 "bardak",
 "şişe",
-"su dolu"
+"su dolu",
+"su artınca",
+"bardaktaki"
 ],
 "c": "Bardağa kaşıkla vurduğunda su arttıkça ses kalınlaşır. Şişenin ağzına üflediğinde ise tersi olur, çünkü orada titreşen içerideki havadır.",
 "deney": "ses"
@@ -390,7 +401,8 @@ kartlar:[
 "odug kim",
 "sen kimsin",
 "adın",
-"ne demek"
+"odug ne demek",
+"adın ne demek"
 ],
 "c": "Ben Odug! Adım eski Türkçede \"uyanık\" demek. Bar ailesinden çocuklar için yapılmış bir bilim yapay zekâsıyım. Cevaplarımı yalnız bu atölyenin bilgi kartlarından veririm."
 },
@@ -398,7 +410,10 @@ kartlar:[
 "a": [
 "güvenli",
 "evde dene",
-"büyük"
+"büyük",
+"dikkat",
+"deney yaparken",
+"deneyi yaparken"
 ],
 "c": "Evde yapacağın her deneyi bir büyüğünle birlikte yap. Elektrik deneylerinde yalnız küçük pil kullan, cam bardaklara hafif vur. Her deneyin \"Evde dene\" bölümündeki güvenlik notunu mutlaka oku."
 }
