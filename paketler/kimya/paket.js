@@ -179,7 +179,8 @@ kartlar:[
 {
 "a": [
 "tepkime",
-"kimyasal değişim"
+"kimyasal değişim",
+"kimyasal tepkime"
 ],
 "c": "Kimyasal tepkimede maddeler birleşir ya da ayrışır ve yeni maddeler oluşur. Gaz çıkması, renk değişmesi, ısı çıkması tepkimenin işaretleridir. Paslanma ve kek pişmesi kimyasal değişimdir.",
 "deney": "balon"
@@ -188,7 +189,8 @@ kartlar:[
 "a": [
 "fiziksel değişim",
 "buz erir",
-"erime"
+"erime",
+"fark"
 ],
 "c": "Fiziksel değişimde maddenin kendisi değişmez, yalnız şekli ya da hâli değişir. Buzun erimesi, kâğıdın yırtılması fiziksel değişimdir. Kâğıdın yanması ise kimyasal değişimdir."
 },
@@ -211,7 +213,9 @@ kartlar:[
 },
 {
 "a": [
-"kar tanesi"
+"kar tanesi",
+"kar taneleri",
+"kar"
 ],
 "c": "Kar taneleri, havadaki su buharının donarak oluşturduğu buz kristalleridir. Hepsi altı kollu olur ama iki kar tanesi neredeyse hiç birbirinin aynısı değildir.",
 "deney": "kristal"
@@ -221,14 +225,17 @@ kartlar:[
 "çözünme",
 "çözün",
 "erir",
-"şeker erir"
+"şeker erir",
+"kaybolur",
+"şeker suda"
 ],
 "c": "Şeker suya atılınca taneciklerine ayrılıp suyun içine dağılır; buna çözünme denir. Sıcak suda ve karıştırınca çözünme hızlanır.",
 "deney": "cozunme"
 },
 {
 "a": [
-"karışım"
+"karışım",
+"karışım nedir"
 ],
 "c": "Karışım, iki ya da daha fazla maddenin bir araya gelmesidir ama maddeler birbirine dönüşmez. Tuzlu su, salata ve kum ile çakıl karışımdır.",
 "deney": "karisim"
@@ -286,11 +293,10 @@ kartlar:[
 },
 {
 "a": [
-"temizlik ürünü",
 "çamaşır suyu",
 "kireç çözücü",
-"karıştırırsam",
-"temizlik"
+"temizlik ürün",
+"birbirine karıştır"
 ],
 "oncelik": 0.3,
 "c": "Temizlik ürünlerini asla birbirine karıştırma. Bazıları karışınca zehirli gaz çıkarabilir. Bu ürünler deney malzemesi değildir; onları yalnız büyükler, etiketindeki talimatla kullanır."
@@ -299,7 +305,11 @@ kartlar:[
 "a": [
 "zehir",
 "yutarsam",
-"içersem"
+"içersem",
+"kokla",
+"şişe",
+"tatma",
+"tadabilir"
 ],
 "oncelik": 0.3,
 "c": "Bilmediğin hiçbir şişeyi koklama, tatma ya da içme. Biri yanlışlıkla bir kimyasal yutarsa hemen bir büyüğe söyle; büyükler zehir danışma hattını ya da yüz on iki acil numarasını arar."
@@ -318,7 +328,8 @@ kartlar:[
 "odug kim",
 "sen kimsin",
 "adın",
-"ne demek"
+"odug ne demek",
+"adın ne demek"
 ],
 "c": "Ben Odug! Adım eski Türkçede \"uyanık\" demek. Bar ailesinden çocuklar için yapılmış bir bilim yapay zekâsıyım. Cevaplarımı yalnız bu mutfağın bilgi kartlarından veririm."
 },
@@ -326,7 +337,10 @@ kartlar:[
 "a": [
 "güvenli",
 "evde dene",
-"büyük"
+"büyük",
+"dikkat",
+"deney yaparken",
+"deneyi yaparken"
 ],
 "c": "Kimya deneylerini yalnız mutfaktaki güvenli malzemelerle ve bir büyüğünle yap. Sıcak suyu büyükler koysun. Temizlik ürünlerini asla kullanma. Her deneyin güvenlik notunu mutlaka oku."
 }
