@@ -15,6 +15,12 @@
 
 Her deneyde çocuk önce tahmin eder, koşulları değiştirerek deneyi canlandırır, sonuç tablosunu okur ve nedenini öğrenir. "Evde dene" bölümleri güvenlik notlarıyla birlikte gelir. Anlatımlar sesli dinlenebilir.
 
+**Bar sorar, sen seç:** Deney istenirse açılır pencerelerle adım adım yürür; Bar her soruyu ve her seçeneği kendi sesiyle okur, çocuk dokunarak seçer.
+
+**Masal modu:** Deneyi bitiren çocuk, o deneyin gerçek bilgisinden yazılmış kısa bir masalı Bar'ın sesiyle dinler (24 deney, 24 masal).
+
+**Ebeveyn köşesi:** Büyükler çocuğun yaşını, öğrenmesini istedikleri konuları ve hedefleri seçer; ana ekranda her gün buna göre bir öneri çıkar. İlerleme ve günlük süre hatırlatması da buradadır. Her şey yalnız cihazda kalır.
+
 **Odug'a sor:** Odug serbest sohbet yapmaz. Cevaplarının tamamı uzmanların kontrol edebileceği sabit bilgi kartlarından gelir; bilmediği bir şeyi uydurmaz.
 
 ## İlkeler

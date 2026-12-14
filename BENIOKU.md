@@ -2,7 +2,7 @@
 
 Odug ("uyanık"), çocuklar için internetsiz çalışan bir bilim uygulamasıdır. Bar ailesinden.
 
-- Sürüm: 0.8.0 (13 Aralık 2026)
+- Sürüm: 1.0.0 (14 Aralık 2026)
 - Dört laboratuvar: Biyoloji, Fizik, Kimya, Gökyüzü (24 deney, 117 bilgi kartı)
 - "Hangisi?" resimli oyunu: okumayı bilmeyen çocuklar için (63 resim; 4 genel seviye + Biyoloji, Fizik, Kimya laboratuvarlarında resimli sorular)
 
@@ -50,6 +50,13 @@ Fikir: Ahmet. Odug bir şey sorar ("Bardak hangisi?"), çocuk resme dokunur.
 - Ses: önce Bar'ın kayıtlı sesi (`js/hangisi_ses.js`), yoksa telefonun kendi Türkçe sesi. Yalnız cihazın içinde çalışan sesler seçilir; internetten okuyan sesler kullanılmaz.
 - 0.8.0: Biyoloji (organlar, bitki/hayvan, hücre), Fizik (mıknatıs, yüzme-batma, ışık) ve Kimya (sıvı/katı, erime, tat, çözünme, gaz) için resimli sorular. Laboratuvar sayfalarından da açılır. Resimler `js/hangisi_resim2.js`, sorular `LAB` içinde.
 - Yeni resim eklemek: `HANGISI_RESIM` içine `viewBox 0 0 100 100` bir çizim, `N` içine `ad`, `bu`, `ipucu`. Benzer grupları `BENZER`, özellik soruları `KAVRAM` listesindedir.
+
+## 1.0.0 ile gelenler (14 Aralık 2026)
+
+- **Bar sorar, sen seç:** Deney açılır pencerelerle adım adım yürür. Bar iki ısınma sorusu, tahmin, koşul seçimi ve sonucu sesli okur; her seçenek okunurken parlar. Kayıtlar `ses/rehber_sesler.js` ve `ses/secenek_sesler.js`, kod `js/rehber.js`, sorular `js/rehber_sorular.js`.
+- **Masal modu:** Deneyi bitiren çocuğa o deneyin gerçek bilgisinden kısa bir masal anlatılır (24 deney, 24 masal; "önce doğru bilgi, sonra masal"). Arkada bu projede üretilmiş telifsiz bir ninni çalar. Kod `js/masal.js`, metinler `js/masal_metin.js`, sesler `ses/masal_sesler.js`, müzik `ses/masal_muzik.js`.
+- **Ebeveyn köşesi — öğrenme planı:** Çarpma kapısının arkasında yaş, konu, hedef ve günlük süre hatırlatması seçilir. Ana ekranda her gün "Bugün senin için" önerisi çıkar; ilerleme ve doğru tahmin oranı gösterilir. Her şey yalnız cihazda tutulur. Kod `js/ebeveyn.js`.
+- **Eklenti kancası:** `Odug.deneyKanca(f)` her deney ekranı açıldığında `f({P,k,D,S,yenile,calistir,kontrol})` çağırır.
 
 ## Lisanslar
 

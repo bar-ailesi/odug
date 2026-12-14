@@ -3,7 +3,7 @@
    İnternete bağlanmaz, veri toplamaz, reklam ve takip içermez. */
 (function(){
 'use strict';
-const SURUM='0.9.6';
+const SURUM='1.0.0';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -77,11 +77,10 @@ function ilerlemeOku(){try{return JSON.parse(localStorage.getItem(KAYIT))||{}}ca
 function ilerlemeYaz(paket,deney){try{const d=ilerlemeOku();(d[paket]=d[paket]||{})[deney]=1;localStorage.setItem(KAYIT,JSON.stringify(d))}catch(e){}}
 
 /* ---------- paket kaydı ---------- */
-const PAKETLER={};const SIRA=[];
+const PAKETLER={};const SIRA=[];const DENEY_KANCA=[];
 const EK_ROTA={},EK_KART=[],EK_PAKET={};
-/* Yakında gelecek özellikler (tam sürüm). Açık sürüm bunların tanıtımını gösterir. */
+/* Yakında gelecek özellikler. */
 const YAKINDA=[
- {ad:'Bar sorar, sen söylersin',renk:'#8a5cff',kisa:'Deneyde sorular tek tek açılır, Bar her soruyu ve seçeneği okur. Sen "patates" de, o seçsin. Sesin telefondan dışarı çıkmaz.'},
  {ad:'3D laboratuvar',renk:'#22b0c8',kisa:'Deneyleri gerçeğe yakın, üç boyutlu görüntülerle izle; döndür, yaklaş, içine bak.'}];
 
 /* Çizim araçları: her paket deneylerini bu kanvas araçlarıyla çizer. */
@@ -161,11 +160,13 @@ function rota(){const h=location.hash.replace(/^#\/?/,'').split('/').filter(Bool
  return deneyEkran(P,h[1])}
 
 function anaEkran(){const il=ilerlemeOku();document.title='Odug';
- const kart=SIRA.map(k=>{const P=PAKETLER[k],n=Object.keys(P.deneyler).length,b=Object.keys(il[k]||{}).filter(d=>P.deneyler[d]).length;
-  return `<a class="pk" style="--r:${P.renk}" href="#/${k}"><span class="etiket">${n} deney · ${P.kartlar.length} bilgi kartı</span><h2>${esc(P.ad)}</h2><p>${esc(P.kisa)}</p><div class="cubuk" aria-label="${b} / ${n} deney tamam"><i style="width:${n?b/n*100:0}%"></i></div></a>`}).join('');
+ let kartlar=EK_KART.map(h=>({k:/#\/hangisi"/.test(h)?'hangisi':'',h})).concat(SIRA.map(k=>{const P=PAKETLER[k],n=Object.keys(P.deneyler).length,b=Object.keys(il[k]||{}).filter(d=>P.deneyler[d]).length;
+  return {k,h:`<a class="pk" style="--r:${P.renk}" href="#/${k}"><span class="etiket">${n} deney · ${P.kartlar.length} bilgi kartı</span><h2>${esc(P.ad)}</h2><p>${esc(P.kisa)}</p><div class="cubuk" aria-label="${b} / ${n} deney tamam"><i style="width:${n?b/n*100:0}%"></i></div></a>`}}));
+ let bugunKart='';if(window.OdugPlan){try{const s=OdugPlan.sirala(kartlar);kartlar=s.on.concat(s.arka);bugunKart=OdugPlan.anaKart()}catch(e){console.error(e)}}
+ const kart=bugunKart+kartlar.map(c=>c.h).join('');
  const yak=YAKINDA.map(y=>`<div class="pk yakinda" style="--r:${y.renk}" aria-disabled="true"><span class="etiket">Yakında</span><h2>${esc(y.ad)}</h2><p>${esc(y.kisa)}</p></div>`).join('');
  cizEkran(`<div class="w"><section class="selam">${YUZ(150)}<div><h1>Merhaba, ben ${esc(YUZLER[secilenYuz()].ad)}!</h1><p>Adım eski Türkçede "uyanık" demek. Merakını uyandırmak için buradayım. Bir laboratuvar seç, önce tahmin et, sonra deneyi kendin yap.</p><p><a class="dugme" href="#/yuzler">Odug'unun yüzünü seç</a></p></div></section>
- <div class="paketler">${EK_KART.join('')}${kart}${yak}</div><p class="bar-satir">Odug, Bar ailesinden bir yapay zekâdır.</p></div>`)}
+ <div class="paketler">${kart}${yak}</div><p class="bar-satir">Odug, Bar ailesinden bir yapay zekâdır.</p></div>`)}
 
 function paketEkran(P){const il=ilerlemeOku()[P.kimlik]||{};document.title=P.ad+' · Odug';
  const dk=Object.entries(P.deneyler).map(([k,D])=>`<a class="dk ${il[k]?'tamam':''}" href="#/${P.kimlik}/${k}"><b>${esc(D.ad)}</b><span>${esc(D.soru)}</span></a>`).join('');
@@ -190,8 +191,8 @@ function deneyEkran(P,k){const D=P.deneyler[k];if(!D)return paketEkran(P);docume
  P.durum[k]=P.durum[k]||{tahmin:null,deneme:[],p:Object.fromEntries(D.kon.map(c=>[c.id,c.v]))};const S=P.durum[k];
  const tablo=()=>{$('tablo').innerHTML=S.deneme.length?S.deneme.map(d=>`<tr><td>${esc(d[1])}</td><td>${esc(d[0])}</td></tr>`).join(''):'<tr><td colspan="2" style="color:var(--mut)">Henüz deneme yok. En az iki farklı koşul dene.</td></tr>'};
  const tahKayar=secimTuru('tahmin',D.tahmin).tur==='deger'&&D.tahmin.length>2;
- $('tahmin').innerHTML=tahKayar?secimHtml('tahmin','tahmin','Tahminin',D.tahmin,S.tahmin):D.tahmin.map((t,i)=>`<button data-i="${i}" class="${S.tahmin===i?'on':''}">${esc(t)}</button>`).join('');
- $('kon').innerHTML=D.kon.map(c=>secimHtml(P.kimlik+':'+k+':'+c.id,c.id,c.ad,c.sec,S.p[c.id])).join('');
+ const kontrolCiz=()=>{$('tahmin').innerHTML=tahKayar?secimHtml('tahmin','tahmin','Tahminin',D.tahmin,S.tahmin):D.tahmin.map((t,i)=>`<button data-i="${i}" class="${S.tahmin===i?'on':''}">${esc(t)}</button>`).join('');
+ $('kon').innerHTML=D.kon.map(c=>secimHtml(P.kimlik+':'+k+':'+c.id,c.id,c.ad,c.sec,S.p[c.id])).join('');};kontrolCiz();
  const E=D.evde;$('evde').innerHTML=`<b>Malzemeler</b><ul>${E.mal.map(m=>`<li>${esc(m)}</li>`).join('')}</ul><b>Adımlar</b><ol>${E.adim.map(m=>`<li>${esc(m)}</li>`).join('')}</ol><div class="uyari">Güvenlik: ${esc(E.uyari)}</div>`;
  $('sonuc').textContent=S.tahmin===null?'Önce bir tahmin seç, sonra deneyi başlat.':'Hazır! Deneyi başlat.';
  const etiket=()=>{const n=S.deneme.length;$('kontrol').textContent=n>=2?'Tahminimi kontrol et':`Tahminimi kontrol et (${Math.min(n,2)}/2 deneme)`};
@@ -207,9 +208,13 @@ function deneyEkran(P,k){const D=P.deneyler[k];if(!D)return paketEkran(P);docume
  $('kontrol').onclick=()=>{
   if(S.tahmin===null){$('sonuc').textContent='Önce yukarıdan bir tahmin seç.';return}
   if(S.deneme.length<2){$('sonuc').textContent=S.deneme.length?'Bir deneme daha lazım: 2. adımdaki koşulu değiştir ve deneyi yeniden başlat.':'Önce deneyi yap: 2. adımda bir koşul seç ve "Deneyi başlat"a bas. Sonra koşulu değiştirip bir kez daha dene.';return}
-  const ok=S.tahmin===D.dogru;ilerlemeYaz(P.kimlik,k);
+  const ok=S.tahmin===D.dogru;ilerlemeYaz(P.kimlik,k);try{window.OdugPlan&&OdugPlan.tahmin(P.kimlik,k,ok)}catch(e){}
   $('sonuc').innerHTML=ok?`<span class="dogru">Tahminin doğru! Tıpkı bir bilim insanı gibi düşündün.</span>`:`<span class="yanlis">Bu sefer tahminin tutmadı. Doğrusu: "${esc(D.tahmin[D.dogru])}". Yanılmak da bilimin parçası!</span>`;
   $('nedenYazi').textContent=D.neden;$('nedenSes').innerHTML=dinleDugme('neden:'+P.kimlik+':'+k);$('neden').scrollIntoView({behavior:'smooth',block:'nearest'})};
+ const ctx={P,k,D,S,yenile:()=>{kontrolCiz();$('sonuc').textContent='Hazır! Deneyi başlat.'},
+  calistir:()=>new Promise(r=>{$('basla').click();const t=setInterval(()=>{if(!$('basla')){clearInterval(t);r(null)}else if(!$('basla').disabled){clearInterval(t);r($('sonuc').textContent)}},250)}),
+  kontrol:()=>{$('kontrol').click();return S.tahmin===D.dogru}};
+ DENEY_KANCA.forEach(f=>{try{f(ctx)}catch(e){console.error(e)}});
 }
 
 function sorEkran(P){document.title="Odug'a sor · Odug";
@@ -247,14 +252,15 @@ function ebeveynKapi(){document.title='Ebeveyn köşesi · Odug';
 function ebeveynBilgi(){document.title='Ebeveyn köşesi · Odug';
  cizEkran(`<div class="w"><div class="metin">
 <h1 style="font-size:36px">Ebeveyn köşesi</h1>
+${window.OdugPlan?OdugPlan.html():''}
 <h2>Görüş bildirin</h2>
-<p>Odug şu an deneme (demo) sürümündedir. Beğendiklerinizi, zorlandığınız yerleri ve çalışmayan şeyleri bize yazarsanız sonraki sürümü buna göre geliştiriyoruz.</p>
+<p>Beğendiklerinizi, zorlandığınız yerleri ve çalışmayan şeyleri bize yazarsanız sonraki sürümü buna göre geliştiriyoruz.</p>
 <p><a class="dugme" href="https://github.com/bar-ailesi/odug/issues/new?title=G%C3%B6r%C3%BC%C5%9F%3A+&body=Odug%27u+denedi%C4%9Finiz+i%C3%A7in+te%C5%9Fekk%C3%BCrler%21+A%C5%9Fa%C4%9F%C4%B1dakileri+doldurman%C4%B1z+yeter%2C+istemedi%C4%9Finizi+bo%C5%9F+b%C4%B1rak%C4%B1n.%0A%0A%C3%87ocu%C4%9Fun+ya%C5%9F%C4%B1+%28yakla%C5%9F%C4%B1k%29%3A%0AHangi+b%C3%B6l%C3%BCm%C3%BC+kulland%C4%B1n%C4%B1z%3F+%28Hangisi%3F%2C+Biyoloji%2C+Fizik%2C+Kimya%2C+G%C3%B6ky%C3%BCz%C3%BC%29%0AEn+%C3%A7ok+neyi+be%C4%9Fendiniz%3F%0ANeyi+zor+buldunuz+ya+da+ne+%C3%A7al%C4%B1%C5%9Fmad%C4%B1%3F%0ATelefon+%2F+taray%C4%B1c%C4%B1%3A%0AEklemek+istedikleriniz%3A%0A%0A%28L%C3%BCtfen+%C3%A7ocu%C4%9Fun+ad%C4%B1%2C+foto%C4%9Fraf%C4%B1+ya+da+ileti%C5%9Fim+bilgisi+yazmay%C4%B1n.%29" target="_blank" rel="noopener">GitHub'da görüş yaz</a> <a class="dugme" href="https://ig.me/m/bar.evreni" target="_blank" rel="noopener">Instagram'dan yaz</a></p>
 <p class="kucuk-not">Bu düğmeler tarayıcıda yeni bir sayfa açar; Odug sizin adınıza hiçbir şey göndermez. Görüşünüzü siz yazıp gönderirsiniz. GitHub'da yazılanlar herkese açıktır; lütfen çocuğun adını, fotoğrafını ya da iletişim bilgisini yazmayın.</p>
 <h2>Gizlilik</h2>
 <p>Odug hiçbir kişisel bilgi toplamaz, istemez ve hiçbir yere göndermez. Uygulamada hesap, giriş, reklam, analiz aracı, konum, kamera ya da mikrofon kullanımı yoktur. Uygulama internete bağlanmaz; her şey telefonun içinde çalışır.</p>
 <p>Çocuğun "Odug'a sor" bölümüne yazdığı sorular yalnız ekranda gösterilir; saklanmaz, kaydedilmez, gönderilmez. Odug serbest sohbet yapmaz: cevaplarının tamamı uzmanların kontrol edebileceği sabit bilgi kartlarından gelir. Kartlarda cevap yoksa "bilmiyorum" der ve bir büyüğe sormayı önerir. Çocuk soru kutusuna telefon numarası, adres ya da şifre gibi bir şey yazarsa Odug onu nazikçe uyarır.</p>
-<p>Cihazda yalnız şunlar tutulur: hangi deneylerin tamamlandığı, seçilen Odug yüzü ve "Hangisi?" oyunundaki en iyi yıldız sayıları. Bu bilgiler telefondan dışarı çıkmaz; uygulama silinince onlar da silinir.</p>
+<p>Cihazda yalnız şunlar tutulur: hangi deneylerin tamamlandığı, deneylerdeki tahminlerin doğru ya da yanlış çıkma sayısı, seçilen Odug yüzü, "Hangisi?" oyunundaki en iyi yıldız sayıları, bu ekranda seçtiğiniz öğrenme planı ve o gün uygulamada geçen süre (dakika olarak). Bu bilgiler telefondan dışarı çıkmaz; uygulama silinince onlar da silinir.</p>
 <p>"Hangisi?" oyununda Bar'ın sesiyle kaydı olmayan cümleler için telefonun kendi Türkçe sesi kullanılır. Odug yalnız telefonun içinde çalışan sesleri seçer; internetten okuyan sesleri kullanmaz. Okunan cümleler oyunun sabit cümleleridir, çocuğun yazdığı bir şey değildir.</p>
 <h2>Güvenlik</h2>
 <p>Deneylerin "Evde dene" bölümleri okul fen derslerinde yapılan basit, güvenli deneylerdir ve her birinde güvenlik notu vardır. Yine de evde yapılan her deneyde bir yetişkinin yanında olmasını öneriyoruz. İyot, sıcak su ve bıçak gerektiren adımları bir yetişkin yapmalıdır.</p>
@@ -263,14 +269,15 @@ function ebeveynBilgi(){document.title='Ebeveyn köşesi · Odug';
 <h2>Hakkında</h2>
 <p>Odug ("uyanık"), Bar ailesinden çocuklar için yapılmış bir bilim yapay zekâsıdır. Bilgilerini yetenek paketlerinden alır. Okumayı bilmeyen çocuklar için "Hangisi?" resimli oyunu da vardır; soruları Bar'ın kayıtlı sesiyle, kaydı olmayan cümleleri telefonun kendi Türkçe sesiyle okur. Sürüm ${SURUM}.</p>
 <p><a class="dugme" href="#/">Ana ekrana dön</a></p></div></div>`);
+ try{window.OdugPlan&&OdugPlan.bagla()}catch(e){console.error(e)}
  kapiAcik=false}
 
 /* ---------- dışa açık arayüz ---------- */
-window.Odug={SURUM,YUZ,YUZLER,
+window.Odug={SURUM,YUZ,YUZLER,PAKETLER,sesListe:(id)=>sesListe(id),
  paket(P){P.durum={};P.deneyler=P.yap(arac(document.createElement('canvas')));PAKETLER[P.kimlik]=P;if(!SIRA.includes(P.kimlik))SIRA.push(P.kimlik)},
  baslat(){$('logo').innerHTML=YUZ(40)+'<b>odug</b>';addEventListener('hashchange',rota);rota();
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}},
  kartBul,kisiselMi,PAKETLER,
  ekran(html,temizle){cizEkran(html);if(temizle)ekranTemizle=temizle},
- rotaEkle(ad,f){EK_ROTA[ad]=f},paketKartEkle(k,html){(EK_PAKET[k]=EK_PAKET[k]||[]).push(html)},anaKartEkle(html){EK_KART.push(html)}};
+ rotaEkle(ad,f){EK_ROTA[ad]=f},paketKartEkle(k,html){(EK_PAKET[k]=EK_PAKET[k]||[]).push(html)},anaKartEkle(html){EK_KART.push(html)},deneyKanca(f){DENEY_KANCA.push(f)}};
 })();
