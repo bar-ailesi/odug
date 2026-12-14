@@ -3,7 +3,7 @@
    İnternete bağlanmaz, veri toplamaz, reklam ve takip içermez. */
 (function(){
 'use strict';
-const SURUM='0.9.5';
+const SURUM='0.9.6';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -247,6 +247,10 @@ function ebeveynKapi(){document.title='Ebeveyn köşesi · Odug';
 function ebeveynBilgi(){document.title='Ebeveyn köşesi · Odug';
  cizEkran(`<div class="w"><div class="metin">
 <h1 style="font-size:36px">Ebeveyn köşesi</h1>
+<h2>Görüş bildirin</h2>
+<p>Odug şu an deneme (demo) sürümündedir. Beğendiklerinizi, zorlandığınız yerleri ve çalışmayan şeyleri bize yazarsanız sonraki sürümü buna göre geliştiriyoruz.</p>
+<p><a class="dugme" href="https://github.com/bar-ailesi/odug/issues/new?title=G%C3%B6r%C3%BC%C5%9F%3A+&body=Odug%27u+denedi%C4%9Finiz+i%C3%A7in+te%C5%9Fekk%C3%BCrler%21+A%C5%9Fa%C4%9F%C4%B1dakileri+doldurman%C4%B1z+yeter%2C+istemedi%C4%9Finizi+bo%C5%9F+b%C4%B1rak%C4%B1n.%0A%0A%C3%87ocu%C4%9Fun+ya%C5%9F%C4%B1+%28yakla%C5%9F%C4%B1k%29%3A%0AHangi+b%C3%B6l%C3%BCm%C3%BC+kulland%C4%B1n%C4%B1z%3F+%28Hangisi%3F%2C+Biyoloji%2C+Fizik%2C+Kimya%2C+G%C3%B6ky%C3%BCz%C3%BC%29%0AEn+%C3%A7ok+neyi+be%C4%9Fendiniz%3F%0ANeyi+zor+buldunuz+ya+da+ne+%C3%A7al%C4%B1%C5%9Fmad%C4%B1%3F%0ATelefon+%2F+taray%C4%B1c%C4%B1%3A%0AEklemek+istedikleriniz%3A%0A%0A%28L%C3%BCtfen+%C3%A7ocu%C4%9Fun+ad%C4%B1%2C+foto%C4%9Fraf%C4%B1+ya+da+ileti%C5%9Fim+bilgisi+yazmay%C4%B1n.%29" target="_blank" rel="noopener">GitHub'da görüş yaz</a> <a class="dugme" href="https://ig.me/m/bar.evreni" target="_blank" rel="noopener">Instagram'dan yaz</a></p>
+<p class="kucuk-not">Bu düğmeler tarayıcıda yeni bir sayfa açar; Odug sizin adınıza hiçbir şey göndermez. Görüşünüzü siz yazıp gönderirsiniz. GitHub'da yazılanlar herkese açıktır; lütfen çocuğun adını, fotoğrafını ya da iletişim bilgisini yazmayın.</p>
 <h2>Gizlilik</h2>
 <p>Odug hiçbir kişisel bilgi toplamaz, istemez ve hiçbir yere göndermez. Uygulamada hesap, giriş, reklam, analiz aracı, konum, kamera ya da mikrofon kullanımı yoktur. Uygulama internete bağlanmaz; her şey telefonun içinde çalışır.</p>
 <p>Çocuğun "Odug'a sor" bölümüne yazdığı sorular yalnız ekranda gösterilir; saklanmaz, kaydedilmez, gönderilmez. Odug serbest sohbet yapmaz: cevaplarının tamamı uzmanların kontrol edebileceği sabit bilgi kartlarından gelir. Kartlarda cevap yoksa "bilmiyorum" der ve bir büyüğe sormayı önerir. Çocuk soru kutusuna telefon numarası, adres ya da şifre gibi bir şey yazarsa Odug onu nazikçe uyarır.</p>
