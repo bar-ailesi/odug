@@ -171,3 +171,4 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .pk.yakinda{opacity:.75;border-style:dashed}
 .pk.yakinda .etiket{align-self:flex-start;background:var(--r);color:#fff;padding:3px 10px;border-radius:99px;opacity:1}
 @media (max-width:360px){.logo b{font-size:24px}.logo svg{width:34px;height:34px}.logo{gap:5px;flex:none}}
+.kucuk-not{font-size:13px;color:var(--mut)}
