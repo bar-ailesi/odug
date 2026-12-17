@@ -1,0 +1,46 @@
+name: Deney önerisi
+description: Odug'a eklenmesini istediğiniz bir deneyi ya da konuyu önerin.
+title: "Deney önerisi: "
+labels: ["deney önerisi"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Önerdiğiniz için teşekkürler! Öneriler herkese açıktır; lütfen çocuğun adını, fotoğrafını ya da iletişim bilgisini yazmayın.
+        Uygun bulduğumuz önerileri güvenlik kontrolünden geçirip Odug'un bir sonraki sürümüne ekliyoruz.
+  - type: input
+    id: ders
+    attributes:
+      label: Ders
+      description: "Örneğin: Fen bilimleri, Matematik, Türkçe, Sosyal bilgiler, Sağlık"
+    validations:
+      required: true
+  - type: input
+    id: yas
+    attributes:
+      label: Yaş
+      description: "3-5, 6-8 ya da 9-12"
+  - type: input
+    id: konu
+    attributes:
+      label: Konu
+      description: "Örneğin: Mıknatıslar, kesirler, su döngüsü"
+    validations:
+      required: true
+  - type: textarea
+    id: fikir
+    attributes:
+      label: Deney fikri
+      description: Çocuk ne yapacak, ne gözlemleyecek, neyi öğrenecek?
+    validations:
+      required: true
+  - type: textarea
+    id: malzeme
+    attributes:
+      label: Malzemeler
+      description: Evde bulunabilen malzemeler.
+  - type: textarea
+    id: guvenlik
+    attributes:
+      label: Güvenlik notu
+      description: Dikkat edilmesi gereken bir şey varsa yazın.

@@ -278,3 +278,8 @@ body.yas-35 #nedenYazi{font-size:18px;line-height:1.55}
 .sertifika h1{font-family:'Baloo 2',sans-serif;font-size:40px;margin:6px 0;color:#c98a00}
 .sertifika .ad{font-size:28px;font-weight:800;border:none;border-bottom:3px dashed #c98a00;background:transparent;text-align:center;width:80%;color:#1f2340;font-family:inherit}
 @media print{header,nav,.yazdirma{display:none!important}body{background:#fff}.sertifika{border-color:#c98a00}}
+
+/* deney öner */
+.deney-oner{margin-top:28px}
+.deney-oner h3{font-size:18px;margin:18px 0 8px}
+.deney-oner-dugmeler{display:flex;flex-wrap:wrap;gap:10px;align-items:center}

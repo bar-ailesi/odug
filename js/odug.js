@@ -3,7 +3,7 @@
    İnternete bağlanmaz, veri toplamaz, reklam ve takip içermez. */
 (function(){
 'use strict';
-const SURUM='1.1.0';
+const SURUM='1.2.0';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -273,6 +273,7 @@ function ebeveynBilgi(){document.title='Ebeveyn köşesi · Odug';
  cizEkran(`<div class="w"><div class="metin">
 <h1 style="font-size:36px">Ebeveyn köşesi</h1>
 ${window.OdugPlan?OdugPlan.html():''}
+${window.OdugOneri?OdugOneri.html():''}
 <h2>Görüş bildirin</h2>
 <p>Beğendiklerinizi, zorlandığınız yerleri ve çalışmayan şeyleri bize yazarsanız sonraki sürümü buna göre geliştiriyoruz.</p>
 <p><a class="dugme" href="https://github.com/bar-ailesi/odug/issues/new?title=G%C3%B6r%C3%BC%C5%9F%3A+&body=Odug%27u+denedi%C4%9Finiz+i%C3%A7in+te%C5%9Fekk%C3%BCrler%21+A%C5%9Fa%C4%9F%C4%B1dakileri+doldurman%C4%B1z+yeter%2C+istemedi%C4%9Finizi+bo%C5%9F+b%C4%B1rak%C4%B1n.%0A%0A%C3%87ocu%C4%9Fun+ya%C5%9F%C4%B1+%28yakla%C5%9F%C4%B1k%29%3A%0AHangi+b%C3%B6l%C3%BCm%C3%BC+kulland%C4%B1n%C4%B1z%3F+%28Hangisi%3F%2C+Biyoloji%2C+Fizik%2C+Kimya%2C+G%C3%B6ky%C3%BCz%C3%BC%29%0AEn+%C3%A7ok+neyi+be%C4%9Fendiniz%3F%0ANeyi+zor+buldunuz+ya+da+ne+%C3%A7al%C4%B1%C5%9Fmad%C4%B1%3F%0ATelefon+%2F+taray%C4%B1c%C4%B1%3A%0AEklemek+istedikleriniz%3A%0A%0A%28L%C3%BCtfen+%C3%A7ocu%C4%9Fun+ad%C4%B1%2C+foto%C4%9Fraf%C4%B1+ya+da+ileti%C5%9Fim+bilgisi+yazmay%C4%B1n.%29" target="_blank" rel="noopener">GitHub'da görüş yaz</a> <a class="dugme" href="https://ig.me/m/bar.evreni" target="_blank" rel="noopener">Instagram'dan yaz</a></p>
@@ -290,6 +291,7 @@ ${window.OdugPlan?OdugPlan.html():''}
 <p>Odug ("uyanık"), Bar ailesinden çocuklar için yapılmış bir bilim yapay zekâsıdır. Bilgilerini yetenek paketlerinden alır. Okumayı bilmeyen çocuklar için "Hangisi?" resimli oyunu da vardır; soruları Bar'ın kayıtlı sesiyle, kaydı olmayan cümleleri telefonun kendi Türkçe sesiyle okur. Sürüm ${SURUM}.</p>
 <p><a class="dugme" href="#/">Ana ekrana dön</a></p></div></div>`);
  try{window.OdugPlan&&OdugPlan.bagla()}catch(e){console.error(e)}
+ try{window.OdugOneri&&OdugOneri.bagla()}catch(e){console.error(e)}
  kapiAcik=false}
 
 /* ---------- dışa açık arayüz ---------- */
