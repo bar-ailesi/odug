@@ -1,5 +1,5 @@
 /* Odug — Masal modu: deneyi bitiren çocuğa, deneyin gerçek bilgisinden kısa bir masal.
-   Kayıtlı ses varsa Bar'ın sesiyle, yoksa telefonun yerel Türkçe sesiyle okunur. Kod: GPL-3.0-or-later. Metinler ve sesler: CC BY-NC-SA 4.0. Bar ailesinden. */
+   Kayıtlı ses varsa Bar'ın sesiyle, yoksa telefonun yerel Türkçe sesiyle okunur. Bar Ailesi. Kod: GPL-3.0-or-later, içerik: CC BY-NC-SA 4.0. */
 (function(){
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

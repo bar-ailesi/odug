@@ -1,12 +1,12 @@
 /* Odug çevrimdışı önbellek. Hiçbir isteği dışarı göndermez; yalnız uygulamanın kendi dosyalarını saklar.
    Önce uygulamanın kendisi kaydedilir. Sesler arkadan teker teker iner; inmeyen ses bir sonraki açılışta yeniden denenir. */
-const AD='odug-v1.0.1';
-const PAKETLER=['biyoloji','fizik','kimya','gokyuzu'];
+const AD='odug-v1.1.0';
+const PAKETLER=['biyoloji','fizik','kimya','gokyuzu','vucut','dunya'];
 const CEKIRDEK=['./','index.html','manifest.webmanifest','css/odug.css','js/odug.js',
  'yazi/baloo-2-latin-700-normal.woff2','yazi/baloo-2-latin-ext-700-normal.woff2',
  'yazi/nunito-latin-400-normal.woff2','yazi/nunito-latin-700-normal.woff2',
  'yazi/nunito-latin-ext-400-normal.woff2','yazi/nunito-latin-ext-700-normal.woff2',
- 'js/hangisi_resim.js','js/hangisi_resim2.js','js/hangisi_ses.js','js/hangisi.js','js/ebeveyn.js','js/rehber_sorular.js','js/rehber.js','ses/rehber_sesler.js','ses/secenek_sesler.js','ses/masal_muzik.js','ses/masal_sesler.js','ses/masal_sesler2.js','ses/masal_sesler3.js','ses/masal_sesler4.js','js/masal_metin.js','js/masal.js','js/ag.js',
+ 'js/hangisi_resim.js','js/hangisi_resim2.js','js/hangisi_ses.js','js/hangisi.js','js/ebeveyn.js','js/rehber_sorular.js','js/rehber.js','ses/rehber_sesler.js','ses/rehber_sesler2.js','ses/rehber_sesler3.js','ses/secenek_sesler.js','ses/secenek_sesler2.js','ses/secenek_sesler3.js','ses/masal_muzik.js','ses/masal_sesler.js','ses/masal_sesler2.js','ses/masal_sesler3.js','ses/masal_sesler4.js','ses/masal_sesler5.js','ses/masal_sesler6.js','js/masal_metin.js','js/masal.js','js/defter.js','js/derin.js','js/seviye.js','ses/rozet_sesler.js','js/ag.js',
  'ikon/odug-192.png','ikon/odug-512.png','ikon/odug-maskable-512.png']
  .concat(PAKETLER.flatMap(p=>['paketler/'+p+'/paket.js','paketler/'+p+'/ses.js']));
 
@@ -17,6 +17,7 @@ function sesler(){
  for(const p in S){const o=S[p];
   for(const k in (o.deney||{}))(o.deney[k]||[]).forEach(x=>liste.add(x));
   (o.kart||[]).forEach(a=>(a||[]).forEach(x=>liste.add(x)))}
+ for(const x of [...liste])if(String(x).startsWith('data:'))liste.delete(x);
  liste.add('ses/hangisi_sesler.js');liste.add('ses/hangisi_sesler2.js');
  return[...liste]}
 const SESLER=sesler();

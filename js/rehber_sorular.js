@@ -54,3 +54,30 @@ gokyuzu:{
  krater:[{s:"Ay'ın yüzeyinde krater denen çukurlar var mı?",e:true,a:"Evet. Ay'ın yüzeyi uzaydan gelen taşların açtığı kraterlerle doludur."},
          {s:'Daha hızlı çarpan bir taş daha çok enerji taşır mı?',e:true,a:'Evet. Hızlı çarpan taş daha çok enerji taşır ve daha büyük iz bırakır.'}]}
 };
+window.REHBER_SORU.vucut={
+ nabiz:[{s:'Kalp bir kas mıdır?',e:true,a:'Evet! Kalp, hiç durmadan çalışan güçlü bir kastır. Kanı bütün vücuda pompalar.'},
+  {s:'Kalbimiz sadece biz düşündüğümüzde mi atar?',e:false,a:'Hayır. Kalbimiz biz hiç düşünmesek de, uyurken bile kendi kendine atar.'}],
+ nefes:[{s:'Nefes alınca akciğerlerimiz havayla dolar mı?',e:true,a:'Evet! Nefes alınca iki akciğerimiz havayla dolar, biraz şişer.'},
+  {s:'Nefes verirken yalnız oksijen mi çıkarırız?',e:false,a:'Hayır. Nefes verirken vücudumuzun kullanmadığı karbondioksit gazını da dışarı atarız.'}],
+ tepki:[{s:'Elimizi oynatmak için beynimiz kaslara mesaj gönderir mi?',e:true,a:'Evet! Beynimiz sinirler yoluyla kaslarımıza mesaj gönderir. Bu çok hızlı olur.'},
+  {s:'Bir şeyi fark etmemizle hareket etmemiz aynı anda mı olur?',e:false,a:'Hayır. Arada çok kısa bir süre geçer. Buna tepki süresi denir.'}],
+ korNokta:[{s:'Görmeyi gözümüzle birlikte beynimiz de yapar mı?',e:true,a:'Evet! Göz görüntüyü yakalar, onu anlayan ise beynimizdir.'},
+  {s:'Gözümüzün her yeri ışığı algılar mı?',e:false,a:'Hayır. Gözümüzün arkasında ışığı algılamayan küçük bir yer vardır. Buna kör nokta denir.'}],
+ tatKoku:[{s:'Dilimiz tatlıyı ve ekşiyi ayırt edebilir mi?',e:true,a:'Evet! Dilimiz tatlı, tuzlu, ekşi, acı ve umami tatlarını ayırt eder.'},
+  {s:'Yemeğin lezzetini yalnız dilimizle mi alırız?',e:false,a:'Hayır. Lezzetin büyük kısmını aslında burnumuzla, koklayarak alırız.'}],
+ kas:[{s:'Kaslarımız kasılınca kısalır mı?',e:true,a:'Evet! Kas kasılınca kısalır ve sertleşir. Böylece kemiğimizi çeker.'},
+  {s:'Bir kas kemiği hem çekip hem itebilir mi?',e:false,a:'Hayır. Kaslar yalnız çekebilir. Bu yüzden çiftler hâlinde çalışırlar.'}]};
+window.REHBER_SORU.dunya={
+ deprem:[{s:'Deprem olunca yer sallanır mı?',e:true,a:'Evet! Yerin derinliğindeki kayalar birden kayınca yer sallanır.'},
+  {s:'Deprem olunca hemen merdivene koşmalı mıyız?',e:false,a:'Hayır. Sarsıntı sürerken çök, kapan, tutun. Merdivene ve asansöre koşma.'}],
+ erozyon:[{s:'Ağaçların kökleri toprağı tutar mı?',e:true,a:'Evet! Kökler toprağı bir ağ gibi tutar, yağmur onu kolayca götüremez.'},
+  {s:'Yağmur hiç toprak taşımaz mı?',e:false,a:'Taşır. Akan yağmur suyu, özellikle bitkisiz yamaçlardan çok toprak götürür.'}],
+ buhar:[{s:'Isınan su buhar olup havaya karışır mı?',e:true,a:'Evet! Isınan suyun bir kısmı görünmez su buharına dönüşür ve havaya karışır.'},
+  {s:'Bulutlar pamuktan mı yapılmıştır?',e:false,a:'Hayır. Bulutlar milyonlarca minik su damlacığından oluşur.'}],
+ yanardag:[{s:'Lav erimiş kaya mıdır?',e:true,a:'Evet! Lav, çok ısınıp erimiş kayadır. Soğuyunca yeniden katılaşır.'},
+  {s:'Bütün lavlar aynı hızla mı akar?',e:false,a:'Hayır. Bazı lavlar su gibi hızlı akar, bazıları bal gibi koyudur ve yavaş akar.'}],
+ katman:[{s:'Toprak kat kat mı birikir?',e:true,a:'Evet! Toprak ve kum yüzyıllar boyunca kat kat birikir.'},
+  {s:'En üstteki katman en eski katman mıdır?',e:false,a:'Hayır. Genellikle en alttaki katman en eskidir, çünkü ilk o birikmiştir.'}],
+ meltem:[{s:'Güneşte kum çabuk ısınır mı?',e:true,a:'Evet! Kum güneşte çabuk ısınır, bu yüzden yazın kumsal ayaklarını yakar.'},
+  {s:'Su güneşte kumdan daha çabuk mu ısınır?',e:false,a:'Hayır. Su yavaş ısınır. Bu yüzden yazın deniz kumdan serindir.'}]
+};

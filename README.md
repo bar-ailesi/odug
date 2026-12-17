@@ -6,20 +6,28 @@
 
 ## Neler var?
 
+Altı laboratuvar, 36 deney:
+
 | Laboratuvar | Deneyler |
 |---|---|
 | Biyoloji Laboratuvarı | Maya balonu, su bitkisi ve ışık, patates ve tuzlu su, nişasta testi, fasulye çimlenmesi, sıcak-soğuk suda boya |
 | Fizik Atölyesi | Mıknatıs, sarkaç, tuzlu suda yumurta, bardakların sesi, gölgenin boyu, basit elektrik devresi |
 | Kimya Mutfağı | Lahana suyu ile asit-baz, karbonat-sirke balonu, kristal büyütme, yağ-su-deterjan, çözünme, paslanma |
 | Gökyüzü Gözlemevi | Ay evreleri, gece-gündüz, mevsimler, gezegenlerde ağırlık, gölge saati, krater deneyi |
+| Vücut Laboratuvarı | Kalp atışı, bir nefeste balon, cetveli yakala (tepki süresi), gözdeki kör nokta, burnu tutunca tat, kollardaki kaslar |
+| Dünya Laboratuvarı | Sallanan bina (deprem), yağmur ve toprak (erozyon), kaybolan su (buharlaşma), akan lav, toprağın katmanları, kumsalda rüzgâr |
 
-Her deneyde çocuk önce tahmin eder, koşulları değiştirerek deneyi canlandırır, sonuç tablosunu okur ve nedenini öğrenir. "Evde dene" bölümleri güvenlik notlarıyla birlikte gelir. Anlatımlar sesli dinlenebilir.
+Her deneyde çocuk önce tahmin eder, koşulları değiştirerek deneyi canlandırır, sonuç tablosunu okur ve nedenini öğrenir. "Evde dene" bölümleri güvenlik notlarıyla birlikte gelir. Anlatımlar Bar'ın sesiyle dinlenebilir.
 
 **Bar sorar, sen seç:** Deney istenirse açılır pencerelerle adım adım yürür; Bar her soruyu ve her seçeneği kendi sesiyle okur, çocuk dokunarak seçer.
 
-**Masal modu:** Deneyi bitiren çocuk, o deneyin gerçek bilgisinden yazılmış kısa bir masalı Bar'ın sesiyle dinler (24 deney, 24 masal).
+**Masal modu:** Deneyi bitiren çocuk, o deneyin gerçek bilgisinden yazılmış kısa bir masalı Bar'ın sesiyle dinler (36 deney, 36 masal).
 
-**Ebeveyn köşesi:** Büyükler çocuğun yaşını, öğrenmesini istedikleri konuları ve hedefleri seçer; ana ekranda her gün buna göre bir öneri çıkar. İlerleme ve günlük süre hatırlatması da buradadır. Her şey yalnız cihazda kalır.
+**Deney defteri ve rozetler:** Çocuğun tahminleri ve sonuçları deftere yazılır. 17 rozet vardır; rozet topladıkça yeni Odug karakterleri açılır (Pofuduk, Aşçı, Doktor, Astronot ve Altın Odug). Bütün rozetleri toplayan çocuk "Kendi deneyini tasarla" bölümünü ve ustalık sertifikasını açar.
+
+**Yaş seviyeleri:** 3-5, 6-8 ve 9-12 yaş için anlatım değişir. Küçükler için kısa açıklamalar, büyükler için "Biraz daha derin" bölümleri vardır.
+
+**Ebeveyn köşesi:** Büyükler çocuğun yaşını, öğrenmesini istedikleri konuları ve hedefleri seçer; ana ekranda her gün buna göre bir öneri çıkar. Deney defterinin özeti, ilerleme ve günlük süre hatırlatması da buradadır. Her şey yalnız cihazda kalır.
 
 **Odug'a sor:** Odug serbest sohbet yapmaz. Cevaplarının tamamı uzmanların kontrol edebileceği sabit bilgi kartlarından gelir; bilmediği bir şeyi uydurmaz.
 

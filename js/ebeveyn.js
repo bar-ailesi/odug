@@ -1,6 +1,6 @@
 /* Odug — Ebeveyn köşesi: öğrenme planı, ilerleme özeti, günlük süre hatırlatması.
    Her şey yalnız bu cihazda (localStorage) tutulur; hiçbir yere gönderilmez.
-   Kod: GPL-3.0-or-later. Metinler ve sesler: CC BY-NC-SA 4.0. Bar ailesinden. */
+   Bar Ailesi. Kod: GPL-3.0-or-later, içerik: CC BY-NC-SA 4.0. */
 (function(){
 const PLAN='odug.plan.v1',TAH='odug.tahmin.v1',SURE='odug.sure.v1',ILR='odug.ilerleme.v1',HG='odug.hangisi.v1';
 const oku=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))||v}catch(e){return v}};
@@ -48,7 +48,7 @@ function anaKart(){const p=plan();const ayarli=p.yas||p.konu.length||p.hedef.len
 /* ana ekrandaki laboratuvar kartlarının sırası: seçilenler önce; istenirse diğerleri gizli */
 function sirala(kartlar){const p=plan();if(!p.konu.length)return {on:kartlar,arka:[]};
  const on=[],arka=[];for(const c of kartlar)(p.konu.includes(c.k)?on:arka).push(c);
- return {on,arka:p.gizle?[]:arka}}
+ return {on,arka:p.gizle?arka.filter(c=>!c.k):arka}}
 
 /* ---------- günlük süre ---------- */
 function sureOku(){const s=oku(SURE,{});return s.gun===bugun()?s:{gun:bugun(),sn:0,son:0}}
@@ -70,6 +70,7 @@ function ozet(){const il=oku(ILR,{}),t=oku(TAH,{}),hg=oku(HG,{}),s=sureOku();
  const yildiz=Object.values(hg).reduce((a,b)=>a+(+b||0),0);
  return `<table class="plan-tablo"><thead><tr><th>Laboratuvar</th><th>Biten deney</th><th>Doğru tahmin</th></tr></thead><tbody>${satir}</tbody></table>
  <p>Toplam doğru tahmin: <b>${topD+topY?Math.round(topD/(topD+topY)*100)+'%':'henüz yok'}</b>${topD+topY?` (${topD+topY} kontrolde ${topD} doğru)`:''} · "Hangisi?" yıldızları: <b>${yildiz}</b> · Bugün Odug'da geçen süre: <b>${Math.round(s.sn/60)} dk</b></p>
+ ${window.OdugDefter?OdugDefter.ebeveynOzet():''}
  <p class="kucuk-not">Doğru tahmin oranı bir not değildir. Bilimde yanılmak da öğrenmenin parçasıdır; önemli olan tahmin etmesi ve sonucu kontrol etmesidir.</p>`}
 function ipuclari(){const p=plan();const h=HEDEF.filter(x=>p.hedef.includes(x.k));if(!h.length)return '';
  return `<h3>Bu hafta birlikte deneyin</h3><ul class="plan-ipucu">${h.map(x=>`<li><b>${esc(x.ad)}:</b> ${esc(x.ipucu)}</li>`).join('')}</ul>`}
@@ -77,6 +78,7 @@ function html(){const p=plan();
  return `<section class="plan" id="plan"><h2>Öğrenme planı</h2>
  <p>Çocuğunuzun neleri öğrenmesini istediğinizi seçin. Odug ana ekranda her gün buna göre bir öneri gösterir ve seçtiğiniz laboratuvarları öne alır.</p>
  <h3>Çocuğunuz kaç yaşında?</h3>${secimler('yas',YAS,[p.yas],false)}
+ <p class="kucuk-not">Seviye deneyleri de değiştirir: 3–5 yaşta düğmeler büyür ve açıklamalar kısa gelir ("Devamını oku" ile açılır); 9–12 yaşta her deneyde "Biraz daha derin" bölümü ve bir düşünme sorusu çıkar.</p>
  <h3>Hangi konuları öğrensin?</h3>${secimler('konu',konular(),p.konu,true)}
  <label class="plan-gizle"><input type="checkbox" id="planGizle" ${p.gizle?'checked':''}> Seçmediğim laboratuvarları ana ekranda gösterme</label>
  <h3>Neler kazansın?</h3>${secimler('hedef',HEDEF,p.hedef,true)}
@@ -95,7 +97,7 @@ function bagla(){const kok=document.getElementById('plan');if(!kok)return;
  document.getElementById('planGizle').onchange=e=>{const p=plan();p.gizle=e.target.checked;planYaz(p);kaydet()};
  const s=document.getElementById('planSifirla');let emin=false;
  s.onclick=()=>{if(!emin){emin=true;s.textContent='Emin misiniz? Bir daha basın';s.classList.add('uyar');setTimeout(()=>{emin=false;s.textContent='İlerlemeyi sıfırla';s.classList.remove('uyar')},5000);return}
-  try{[ILR,TAH,HG].forEach(k=>localStorage.removeItem(k))}catch(e){}emin=false;s.textContent='İlerlemeyi sıfırla';s.classList.remove('uyar');document.getElementById('planOzet').innerHTML=ozet();kaydet('İlerleme sıfırlandı. Öğrenme planınız duruyor.')}}
+  try{[ILR,TAH,HG].forEach(k=>localStorage.removeItem(k));window.OdugDefter&&OdugDefter.sifirla()}catch(e){}emin=false;s.textContent='İlerlemeyi sıfırla';s.classList.remove('uyar');document.getElementById('planOzet').innerHTML=ozet();kaydet('İlerleme sıfırlandı. Öğrenme planınız duruyor.')}}
 
 window.OdugPlan={tahmin,anaKart,sirala,html,bagla};
 })();

@@ -173,7 +173,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 @media (max-width:360px){.logo b{font-size:24px}.logo svg{width:34px;height:34px}.logo{gap:5px;flex:none}}
 .kucuk-not{font-size:13px;color:var(--mut)}
 
-/* ---------- Bar sorar (tam sürüm) ---------- */
+/* ---------- Bar sorar ---------- */
 .rh-basla{display:flex;align-items:center;gap:12px;width:100%;margin:8px 0 14px;padding:12px 14px;border-radius:18px;border:2px solid #8a5cff;background:linear-gradient(135deg,#f3edff,#fff);cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
 .rh-basla b{display:block;font-size:18px}.rh-basla small{color:var(--mut);font-size:14px}
 .rh{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(20,16,40,.55);backdrop-filter:blur(3px);animation:rhGir .18s ease-out}
@@ -222,3 +222,59 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .masal-not{opacity:.8;font-style:italic}
 .masal-alt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .masal-alt .dugme:not(.ana){background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+/* ---------- deney defteri ve rozetler (alfa7) ---------- */
+.pk.defter-kart{border-color:#ffb020}
+.defter-ozet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 18px}
+.defter-ozet div{background:var(--pan);border:2px solid var(--ln);border-radius:18px;padding:12px;text-align:center}
+.defter-ozet b{display:block;font-size:28px;line-height:1.1}.defter-ozet span{font-size:14px;color:var(--mut);font-weight:700}
+.defter-bas{font-size:24px;margin:18px 0 10px}
+.rozetler{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.rozet{font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:var(--pan);border:2px solid var(--ln);border-radius:18px;padding:12px 10px}
+.rozet-ik{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font-size:32px;background:light-dark(#f3f0ea,#262838)}
+.rozet.var{border-color:var(--rr)}.rozet.var .rozet-ik{background:color-mix(in srgb,var(--rr) 22%,transparent);box-shadow:0 0 0 3px var(--rr) inset}
+.rozet.yok{opacity:.62}.rozet.yok .rozet-ik{font-size:24px}
+.rozet b{font-size:15px;line-height:1.25}.rozet small{font-size:12.5px;color:var(--mut);line-height:1.3}
+.defter-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.defter-sayfa{background:var(--pan);border:2px solid var(--ln);border-left:6px solid var(--r);border-radius:16px;padding:12px 14px;
+ background-image:repeating-linear-gradient(transparent 0 27px,light-dark(#eef3fb,#23263a) 27px 28px)}
+.defter-sayfa h3{margin:4px 0;font-size:19px}.defter-sayfa h3 a{color:var(--ink)}.defter-sayfa p{margin:4px 0;font-size:15px}
+.ds-ust{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--mut)}
+.ogrendi{color:var(--bl)}
+.defter-bos{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;grid-column:1/-1}
+.rozet-tebrik{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(10,12,30,.55);padding:18px;animation:rtGel .25s ease-out}
+.rozet-kutu{background:var(--pan);border-radius:26px;padding:24px 22px;max-width:360px;width:100%;text-align:center;border:3px solid #ffb020}
+.rozet-kutu h2{margin:4px 0;font-size:26px}.rozet-kutu p{margin:4px 0;color:var(--mut)}
+.rozet-buyuk{width:110px;height:110px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font-size:58px;background:color-mix(in srgb,var(--rr) 25%,transparent);box-shadow:0 0 0 5px var(--rr) inset;animation:rtZipla .7s ease-out}
+.rozet-etiket{display:inline-block;background:#ffb020;color:#1f2340;font-weight:800;border-radius:99px;padding:3px 12px;font-size:14px}
+.rozet-alt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+@keyframes rtGel{from{opacity:0}}@keyframes rtZipla{0%{transform:scale(.3)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.rozet-tebrik,.rozet-buyuk{animation:none}}
+@media (max-width:520px){.defter-ozet b{font-size:22px}.rozetler{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---------- yaşa göre seviye ---------- */
+body.yas-secili .yas-kart{display:none}
+.yas-secim{display:flex;gap:8px;margin:8px 0}
+.yas-secim button{flex:1;font:inherit;font-weight:800;font-size:20px;padding:12px 0;border-radius:14px;border:2px solid #7b61ff;background:transparent;color:var(--ink);cursor:pointer}
+.yas-secim button:hover,.yas-secim button:focus-visible{background:color-mix(in srgb,#7b61ff 18%,transparent)}
+body.yas-35 #tahmin button,body.yas-35 #kon .secim button{font-size:19px;padding:14px 16px;min-height:56px}
+body.yas-35 #basla,body.yas-35 #kontrol{font-size:20px;padding:14px 22px}
+body.yas-35 #nedenYazi{font-size:18px;line-height:1.55}
+.pan.derin{border-left:6px solid #7b61ff}
+.derin-soru{background:color-mix(in srgb,#7b61ff 10%,transparent);border-radius:12px;padding:10px 12px;margin:8px 0}
+.derin-cevap{font-weight:700}
+/* ---------- Odug ailesi (rozet ödülleri) ---------- */
+.yz small{font-size:12.5px;color:var(--mut);font-weight:700;text-align:center;line-height:1.25}
+.yz.kilitli svg{filter:grayscale(1) brightness(.35);opacity:.45}
+.yz.kilitli{cursor:not-allowed}
+.yz.salla{animation:yzSalla .4s}
+@keyframes yzSalla{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.aile-serit{display:flex;align-items:center;gap:12px;background:var(--pan);border:2px solid var(--ln);border-radius:18px;padding:10px 14px;margin:0 0 14px}
+.aile-serit svg{flex:0 0 auto}
+.aile-serit .cubuk{height:10px;border-radius:9px;background:var(--ln);overflow:hidden;margin-top:6px}.aile-serit .cubuk i{display:block;height:100%;background:#ffb020}
+.yeni-odug{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0;font-weight:800}
+.usta-kutu{border:3px solid #f2b705}
+.tasarla label{display:block;font-weight:800;margin:12px 0 4px}
+.tasarla textarea,.tasarla input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px 12px;border-radius:14px;border:2px solid var(--ln);background:var(--pan);color:var(--ink)}
+.sertifika{max-width:720px;margin:0 auto;text-align:center;background:#fffdf5;color:#1f2340;border:10px double #f2b705;border-radius:24px;padding:28px 24px}
+.sertifika h1{font-family:'Baloo 2',sans-serif;font-size:40px;margin:6px 0;color:#c98a00}
+.sertifika .ad{font-size:28px;font-weight:800;border:none;border-bottom:3px dashed #c98a00;background:transparent;text-align:center;width:80%;color:#1f2340;font-family:inherit}
+@media print{header,nav,.yazdirma{display:none!important}body{background:#fff}.sertifika{border-color:#c98a00}}

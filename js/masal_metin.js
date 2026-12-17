@@ -1,4 +1,4 @@
-/* Odug — deney masalları (gerçek bilgiden masal). Metinler: CC BY-NC-SA 4.0. Bar ailesinden. */
+/* Odug — deney masalları (gerçek bilgiden masal). Bar ailesinden. */
 window.MASAL={
 "biyoloji:maya": {
 "b": "Minik Mayalar ve Balon",
@@ -286,6 +286,150 @@ window.MASAL={
 "Ay'ın yüzü de bu tepsi gibidir. Milyonlarca yıl boyunca uzaydan gelen taşlar ona çarpmış.",
 "Ay'da rüzgâr ve yağmur olmadığı için o kraterler hiç silinmemiş.",
 "Dürbünle Ay'a bakarsan o çukurları sen de görebilirsin."
+]
+},
+"vucut:nabiz": {
+"b": "Hiç Uyumayan Davulcu",
+"s": [
+"Senin göğsünün tam ortasında, yumruğun büyüklüğünde bir davulcu yaşar. Adı Kalp'tir.",
+"Kalp hiç uyumaz. Sen uyurken bile güm güm diye davulunu çalar.",
+"Her vuruşta kanı bütün vücuduna gönderir. Kan da kaslarına oksijen taşır.",
+"Bir gün sen bahçede zıplamaya başlamışsın. Bacak kasların bağırmış: Bize daha çok oksijen lazım!",
+"Kalp hemen davulunu hızlandırmış. Güm güm güm! Kan daha hızlı koşmaya başlamış.",
+"Sen dinlenince kasların sakinleşmiş, Kalp de yavaş yavaş eski ritmine dönmüş.",
+"Hareket ettikçe Kalp güçlenir. Davulcuna iyi bak, o senin için hiç durmadan çalışıyor!"
+]
+},
+"vucut:nefes": {
+"b": "İki Süngerin Sırrı",
+"s": [
+"Göğsünün içinde iki pembe sünger yaşarmış. Adları Sağ Akciğer ile Sol Akciğer'miş.",
+"Sen nefes alınca süngerler havayla dolar, biraz şişerlermiş.",
+"Altlarında kubbe gibi bir kas varmış: Diyafram. Diyafram aşağı inince süngerlere yer açılırmış.",
+"Bir gün sen bir balonu şişirmek istemişsin. Önce normal bir nefes almışsın. Balon küçücük kalmış.",
+"Sonra derin bir nefes almışsın. Diyafram iyice inmiş, göğsün genişlemiş, süngerler kocaman dolmuş.",
+"Bu sefer balon çok daha büyük olmuş!",
+"Süngerler havadaki oksijeni kanına verir, kullanılmış havayı da dışarı atar. Her nefeste bunu yaparlar."
+]
+},
+"vucut:tepki": {
+"b": "Beyne Giden Mesajcılar",
+"s": [
+"Vücudunda sinir denen ince yollar vardır. Bu yollarda minik mesajcılar koşar.",
+"Gözündeki mesajcı, kulağındaki mesajcı ve derindeki mesajcı bir yarış yapmaya karar vermiş.",
+"Bir arkadaşın cetveli bırakmış. Mesajcılar hemen beyne koşmuş: Cetvel düşüyor!",
+"Kulak ve deri mesajcıları, göz mesajcısından biraz daha önce gelmiş.",
+"Beyin mesajı alınca parmak kaslarına emir göndermiş: Kapan! Ve cetveli yakalamışsın.",
+"Mesajın gidip gelmesi için geçen bu kısacık zamana tepki süresi denir.",
+"Koşu yarışlarının düdük sesiyle başlamasının bir sebebi de budur. Kulak mesajcısı hızlıdır!"
+]
+},
+"vucut:korNokta": {
+"b": "Gözün Saklı Köşesi",
+"s": [
+"Gözünün arkasında, ışığı yakalayan milyonlarca minik hücre yaşar.",
+"Bu hücreler gördüklerini görme sinirine verir, sinir de beyne taşır.",
+"Ama sinirin gözden çıktığı yerde hiç hücre yoktur. Orası gözün saklı köşesidir. Adı kör noktadır.",
+"Bir gün bir çocuk kâğıda bir çarpı ve bir nokta çizmiş. Bir gözünü kapatıp çarpıya bakmış.",
+"Kâğıdı yavaşça yaklaştırınca nokta birden kaybolmuş! Görüntüsü tam saklı köşeye düşmüş.",
+"Peki neden her gün fark etmeyiz? Çünkü iki gözümüz birbirinin saklı köşesini kapatır.",
+"Beynimiz de oradaki boşluğu çevresindeki renkle doldurur. Beynin usta bir ressamdır."
+]
+},
+"vucut:tatKoku": {
+"b": "Burun ile Dilin Ortaklığı",
+"s": [
+"Ağzında Dil adında çalışkan bir tadıcı yaşarmış. Tatlıyı, tuzluyu, ekşiyi, acıyı ve umamiyi tanırmış.",
+"Ama Dil'in gizli bir ortağı varmış: Burun.",
+"Sen bir elma ısırdığında Dil, bu tatlı, dermiş. Burun da kokusunu alıp, bu elma, diye eklermiş.",
+"Bir gün bir çocuk gözlerini bağlamış ve burnunu sıkıca tutmuş. Sonra elma ve armut yemiş.",
+"Dil iki meyveye de, tatlı, demiş. Ama hangisinin elma hangisinin armut olduğunu bilememiş.",
+"Çünkü lezzetin büyük kısmını Burun anlarmış. Burun kapalıyken Dil tek başına kalmış.",
+"Nezle olduğunda yemeklerin tatsız gelmesinin sebebi de budur. Dil ile Burun birlikte çalışmayı sever."
+]
+},
+"vucut:kas": {
+"b": "Pazı ile Arka Kol",
+"s": [
+"Kolunda iki kas kardeş yaşarmış. Öndekinin adı Pazı, arkadakinin adı Arka Kol'muş.",
+"İkisinin de tek bir gücü varmış: Çekmek. Kaslar itemez, yalnız çekebilir.",
+"Sen kolunu bükmek isteyince Pazı kasılmış, kısalmış ve sertleşmiş. Arka Kol ise gevşemiş.",
+"Kolunu düzeltmek isteyince bu sefer Arka Kol kasılmış, Pazı gevşemiş.",
+"Biri çeker, öbürü dinlenir. İşte böyle sırayla çalışırlarmış.",
+"Vücudunda böyle çalışan altı yüzden fazla kas varmış.",
+"Elini kolunun önüne koyup kolunu bük. Pazı'nın sertleştiğini sen de hissedebilirsin!"
+]
+},
+"dunya:deprem": {
+"b": "Sallanan Masa ve Akıllı Bina",
+"s": [
+"Yerin çok derinlerinde, kocaman kaya levhaları yan yana uyurmuş.",
+"Bazen bu levhalar birbirine sürtünür, birden kayıverirmiş. İşte o zaman yer sallanırmış. Buna deprem denir.",
+"Bir şehirde iki bina yan yana dururmuş. Birinin hiç desteği yokmuş, öbürünün ise çapraz destekleri ve kauçuk ayakları varmış.",
+"Bir gün yer sallanmış. Desteksiz bina bir yana bir yana eğilmiş, çok korkmuş.",
+"Akıllı bina ise kauçuk ayaklarıyla sarsıntıyı yutmuş, çapraz destekleriyle dimdik durmuş.",
+"Binaların içindeki çocuklar da ne yapacaklarını biliyormuş: Çök, kapan, tutun!",
+"Sağlam binalar ve doğru bilgi, depremde bizi korur."
+]
+},
+"dunya:erozyon": {
+"b": "Toprağı Tutan Eller",
+"s": [
+"Bir tepenin iki yamacı varmış. Birinde hiç bitki yokmuş, öbüründe ağaçlar ve çimenler yaşarmış.",
+"Bir gün kara bulutlar gelmiş ve şakır şakır yağmur yağmış.",
+"Çıplak yamaçtaki toprak taneleri tutunacak bir şey bulamamış. Yağmur suyu onları alıp aşağı götürmüş.",
+"Öbür yamaçta ise ağaçların kökleri toprağı minik eller gibi sıkıca tutmuş.",
+"Yapraklar da yağmur damlalarını yakalayıp yavaşlatmış.",
+"Yağmur bitince çıplak yamaçta derin çizikler kalmış, ağaçlı yamaç ise yemyeşil duruyormuş.",
+"Yağmurun toprağı taşımasına erozyon denir. Bir ağaç dikersen, toprağa yeni bir el vermiş olursun."
+]
+},
+"dunya:buhar": {
+"b": "Damla'nın Gökyüzü Yolculuğu",
+"s": [
+"Bir tabağın içinde Damla adında minik bir su damlası yaşarmış.",
+"Bir sabah güneş tabağı ısıtmış. Damla ısındıkça hafiflemiş, hafiflemiş.",
+"Sonunda gözle görülmeyen bir buhar olup havaya uçmuş. Buna buharlaşma denir.",
+"Yükseldikçe hava soğumuş. Damla, başka damlacıklarla birleşip bembeyaz bir bulut olmuş.",
+"Bulut ağırlaştıkça Damla tekrar su olmuş ve yağmurla birlikte yere düşmüş.",
+"Bir dereye, oradan bir göle, sonra yine güneşle göğe...",
+"Damla'nın bu hiç bitmeyen yolculuğuna su döngüsü denir. İçtiğin su da belki bir zamanlar bir buluttu!"
+]
+},
+"dunya:yanardag": {
+"b": "Ateş Dağının İki Lavı",
+"s": [
+"Uzak bir adada uyuyan bir ateş dağı varmış. Derinliklerinde erimiş kaya kaynarmış. Adı magmaymış.",
+"Bir gün dağ uyanmış ve magma dışarı çıkmış. Dışarı çıkan magmaya lav denir.",
+"Bu dağın iki çeşit lavı varmış. Biri su gibi akışkanmış, öbürü bal gibi koyu.",
+"Akışkan lav yamaçtan hızla kaymış, ta denize kadar gitmiş.",
+"Koyu lav ise ağır ağır ilerlemiş ve dağın yakınında birikmiş.",
+"Lav denize ulaşınca soğuyup taş olmuş. Ada biraz daha büyümüş.",
+"Gerçek lav çok sıcak ve tehlikelidir. Biz onu bal ve suyla, güvenle deneriz."
+]
+},
+"dunya:katman": {
+"b": "Toprağın Kat Kat Hikâyesi",
+"s": [
+"Toprak koca bir kitap gibidir. Her sayfası bir katmandır.",
+"Çok çok uzun zaman önce burası bir denizmiş. Bir deniz kabuğu dibe batmış ve kumun altında kalmış.",
+"Yıllar geçtikçe üstüne yeni katmanlar birikmiş. Kabuk taşa dönüşüp fosil olmuş.",
+"Çok sonra buraya insanlar gelmiş. Bir kâse kırılmış ve parçası orta katmanda kalmış.",
+"Daha da yakın bir zamanda bir çocuk oyuncağını düşürmüş. Oyuncak en üstte kalmış.",
+"Bugün bir arkeolog kazı yapınca önce oyuncağı, sonra kâseyi, en sonunda fosili bulmuş.",
+"Ne kadar derine kazarsan, o kadar eski sayfaları okursun."
+]
+},
+"dunya:meltem": {
+"b": "Kum ile Denizin Yarışı",
+"s": [
+"Bir yaz sabahı kumsal ile deniz bir yarışa girmiş. Kim daha çabuk ısınacak?",
+"Güneş ikisini de aynı anda ısıtmaya başlamış.",
+"Kum kısa sürede kızışmış. Çıplak ayakla basan çocuklar zıplamaya başlamış.",
+"Deniz ise yavaş yavaş, sakin sakin ısınmış ve serin kalmış.",
+"Kumun üstündeki sıcak hava hafifleyip yükselmiş. Yerine denizin serin havası koşmuş.",
+"İşte kumsalda esen o serin rüzgâr buymuş. Adı deniz meltemiymiş.",
+"Gece olunca kum çabuk soğumuş, rüzgâr da bu kez karadan denize esmiş."
 ]
 }
 };
