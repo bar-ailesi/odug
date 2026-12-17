@@ -14,3 +14,8 @@ Odug'a katkı verdiğin için teşekkürler!
 2. `index.html` içine script satırını, `sw.js` listesine dosya yolunu ekle.
 3. Her deneyi tarayıcıda dene: tahmin, iki farklı koşul, kontrol, "Neden böyle oldu?".
 4. Odug'a en az on soru sor ve doğru karta gittiğini kontrol et.
+
+## Katkının lisansı
+Odug'a kod, metin, çizim ya da ses gönderen herkes, gönderdiği katkının Odug'un lisanslarıyla (kod için GPL-3.0-or-later, içerik için CC BY-NC-SA 4.0) paylaşılmasını kabul etmiş olur. Yalnız kendine ait ya da paylaşma hakkın olan içerik gönder.
+
+Katkıların Odug adı ve karakterleriyle yayımlanması [MARKA.md](MARKA.md) kurallarına bağlıdır.

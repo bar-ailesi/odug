@@ -53,7 +53,9 @@ Tarayıcıda `index.html` dosyasını açmak yeterlidir. Telefonda "Ana ekrana e
 - Kod: [GPL-3.0-or-later](LICENSE)
 - Metinler, çizimler, sesli anlatımlar ve maskot: [CC BY-NC-SA 4.0](LISANS-ICERIK.md)
 - Yazı tipleri (Nunito, Baloo 2): SIL Open Font License 1.1 (`yazi/OFL.txt`)
-- "Odug" adı ve maskotu marka olarak korunmaktadır; çatallanan (fork) sürümler farklı bir ad kullanmalıdır.
+- "Odug" adı, maskotu ve Odug karakterleri lisansın dışındadır; değiştirilmiş sürümler farklı bir ad kullanmalıdır: [MARKA.md](MARKA.md)
+
+Kullanım koşulları: [KULLANIM_KOSULLARI.md](KULLANIM_KOSULLARI.md)
 
 Gizlilik politikası: [GIZLILIK.md](GIZLILIK.md)
 
