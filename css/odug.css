@@ -283,3 +283,35 @@ body.yas-35 #nedenYazi{font-size:18px;line-height:1.55}
 .deney-oner{margin-top:28px}
 .deney-oner h3{font-size:18px;margin:18px 0 8px}
 .deney-oner-dugmeler{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ---------- Evren Yolculuğu (1.3) ---------- */
+.ev-iki{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;margin-top:10px;align-items:start}
+@media(max-width:880px){.ev-iki{grid-template-columns:minmax(0,1fr)}}
+.ev-sahne{position:relative;border-radius:26px;overflow:hidden;background:#0c0e2e;height:min(74vh,620px);min-height:440px;color:#fff}
+.ev-sahne canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.ev-sayac{position:absolute;left:18px;right:18px;top:12px;pointer-events:none;text-shadow:0 2px 8px #060820}
+.ev-sayac b{display:block;font-family:'Baloo 2',sans-serif;font-size:clamp(28px,5.4vw,42px);line-height:1.05;font-variant-numeric:tabular-nums}.ev-sayac span{font-weight:700;color:#c9d6ff}
+.ev-yol{position:absolute;left:50%;top:92px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:#fff;color:#1f2340;font-weight:700;border-radius:16px;padding:8px 14px;text-align:center}
+.ev-roket{position:absolute;left:14px;bottom:122px;width:74px;pointer-events:none;transform:rotate(14deg);animation:evSuzul 4s ease-in-out infinite}
+.ev-roket>svg{display:block;width:100%;height:auto}.ev-yuz{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:26px;height:26px}.ev-yuz svg{display:block;width:26px;height:26px}
+.ev-alev{opacity:0;transform-origin:60px 146px}.ucuyor .ev-alev{opacity:1;animation:evAlev .16s linear infinite alternate}.ev-roket.ucuyor{animation:evTitre .14s linear infinite alternate}.ev-roket.geri{transform:rotate(180deg);animation:none}
+@keyframes evSuzul{50%{transform:rotate(9deg) translateY(-9px)}}@keyframes evAlev{to{transform:scaleY(1.3)}}@keyframes evTitre{from{transform:rotate(14deg) translateX(-1px)}to{transform:rotate(14deg) translate(1px,-2px)}}
+.ev-kumanda{position:absolute;left:0;right:0;bottom:0;padding:22px 16px 14px;background:linear-gradient(transparent,#0a0c2acc 35%,#0a0c2a)}
+.ev-kumanda input{width:100%;height:34px;margin:0;-webkit-appearance:none;appearance:none;background:none;cursor:pointer;display:block}
+.ev-kumanda input::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,#3fa9ec,#ffd23f 25%,#ff7a45 50%,#a98bff 75%,#ffcf8f)}
+.ev-kumanda input::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,#3fa9ec,#ffd23f 25%,#ff7a45 50%,#a98bff 75%,#ffcf8f)}
+.ev-kumanda input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:#fff;border:5px solid #ff7a45}
+.ev-kumanda input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid #ff7a45}
+.ev-dugme{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:6px}.ev-dugme .dugme{min-height:50px;font-size:18px}.ev-dugme .ana{font-family:'Baloo 2',sans-serif;font-size:24px;background:#e85f28;border-color:#e85f28}.ev-dugme .dugme:disabled{opacity:.45}
+.ev-pan h2{margin:4px 0}.ev-pan p{margin:6px 0}.ev-pan h3{font-size:19px;margin:14px 0 6px}.ev-ek{color:var(--mut)}.ev-ek summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--ink);text-decoration:underline}
+.ev-yaris{list-style:none;margin:0;padding:0}.ev-yaris li{display:grid;grid-template-columns:28px 4em minmax(0,1fr);align-items:baseline;padding:6px 0;border-bottom:1px solid var(--ln)}.ev-yaris i{font-style:normal}.ev-yaris b{text-align:right}
+.ev-soru{margin-top:14px;padding:14px;border-radius:18px;background:light-dark(#fff1c9,#332b14)}.ev-soru .ag-geri{margin:10px 0 0;font-weight:700}.ev-soru .ag-geri.dogru{color:light-dark(#0f7a52,#5fd9a6)}.ev-soru .ag-geri.yanlis{color:light-dark(#b32a30,#ff9a9d)}
+.ev-ara{font-size:26px;margin:24px 0 10px}.ev-pasaport{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;background:#1b2158;color:#fff;border-radius:22px;padding:18px}
+@media(max-width:620px){.ev-pasaport{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ev-damga{text-align:center}.ev-damga canvas{display:block;width:72px;height:72px;margin:0 auto 4px;border-radius:50%;background:#0b0f33;outline:2px dashed #7f8cd6;outline-offset:3px;filter:grayscale(1) brightness(.45)}
+.ev-damga b{font-size:15px;color:#b9c3f5}.ev-damga.var canvas{filter:none;outline:3px solid #ffd23f}.ev-damga.var b{color:#fff}.ev-damga.yeni canvas{animation:evBas .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes evBas{from{transform:scale(2.4) rotate(-24deg);opacity:0}}
+.ev-tamam{grid-column:1/-1;display:flex;gap:14px;align-items:center;border-top:2px dashed #7f8cd6;padding-top:14px}.ev-tamam b{font-size:20px}.ev-tamam p{margin:0;color:#cdd5fb}
+.ev-kart,.pk.ev-ana{background:#1b2158;color:#fff;border-color:#1b2158;text-decoration:none}.ev-kart p,.pk.ev-ana p,.pk.ev-ana .etiket{color:#cdd5fb}
+.ev-mini,.ev-ana-gok{background:radial-gradient(circle at 24% 70%,#3fa9ec 0 15px,transparent 16px),radial-gradient(circle at 56% 34%,#e6e1d4 0 5px,transparent 6px),radial-gradient(circle at 86% 22%,#ffd23f 0 9px,transparent 10px),#0b0f33;border-radius:14px}.ev-mini{width:64px;height:64px}.ev-ana-gok{height:58px;margin-top:auto;position:relative;z-index:1}
+@media(max-width:560px){.ev-roket{width:58px;left:10px}.ev-yuz,.ev-yuz svg{width:21px;height:21px}}

@@ -22,7 +22,7 @@ const SURELER=[0,15,30,45,60];
 function plan(){const p=oku(PLAN,{});return {yas:p.yas||'',konu:p.konu||[],hedef:p.hedef||[],sure:p.sure||0,gizle:!!p.gizle}}
 function planYaz(p){yaz(PLAN,p)}
 function paketler(){const P=Odug.PAKETLER;return Object.keys(P).map(k=>P[k])}
-function konular(){return paketler().map(P=>({k:P.kimlik,ad:P.ad})).concat([{k:'hangisi',ad:'"Hangisi?" resimli oyun'}])}
+function konular(){return paketler().map(P=>({k:P.kimlik,ad:P.ad})).concat([{k:'hangisi',ad:'"Hangisi?" resimli oyun'},{k:'evren',ad:'Evren Yolculuğu'}])}
 
 /* ---------- deney tahminleri ---------- */
 function tahmin(pk,dn,dogru){const t=oku(TAH,{});const a=(t[pk]=t[pk]||{});a[dn]=a[dn]||{d:0,y:0};a[dn][dogru?'d':'y']++;yaz(TAH,t)}

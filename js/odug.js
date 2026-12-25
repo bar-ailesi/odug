@@ -3,7 +3,7 @@
    İnternete bağlanmaz, veri toplamaz, reklam ve takip içermez. */
 (function(){
 'use strict';
-const SURUM='1.2.0';
+const SURUM='1.3.0';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -174,7 +174,7 @@ function rota(){const h=location.hash.replace(/^#\/?/,'').split('/').filter(Bool
  return deneyEkran(P,h[1])}
 
 function anaEkran(){const il=ilerlemeOku();document.title='Odug';
- let kartlar=EK_KART.map(h=>({k:/#\/hangisi"/.test(h)?'hangisi':'',h})).concat(SIRA.map(k=>{const P=PAKETLER[k],n=Object.keys(P.deneyler).length,b=Object.keys(il[k]||{}).filter(d=>P.deneyler[d]).length;
+ let kartlar=EK_KART.map(h=>({k:/#\/hangisi"/.test(h)?'hangisi':/#\/evren"/.test(h)?'evren':'',h})).concat(SIRA.map(k=>{const P=PAKETLER[k],n=Object.keys(P.deneyler).length,b=Object.keys(il[k]||{}).filter(d=>P.deneyler[d]).length;
   return {k,h:`<a class="pk" style="--r:${P.renk}" href="#/${k}"><span class="etiket">${n} deney · ${P.kartlar.length} bilgi kartı</span><h2>${esc(P.ad)}</h2><p>${esc(P.kisa)}</p><div class="cubuk" aria-label="${b} / ${n} deney tamam"><i style="width:${n?b/n*100:0}%"></i></div></a>`}}));
  kartlar=kartlar.filter(c=>c.k).concat(kartlar.filter(c=>!c.k));
  let bugunKart='';if(window.OdugPlan){try{const s=OdugPlan.sirala(kartlar);kartlar=s.on.concat(s.arka);bugunKart=OdugPlan.anaKart()}catch(e){console.error(e)}}
@@ -281,8 +281,8 @@ ${window.OdugOneri?OdugOneri.html():''}
 <h2>Gizlilik</h2>
 <p>Odug hiçbir kişisel bilgi toplamaz, istemez ve hiçbir yere göndermez. Uygulamada hesap, giriş, reklam, analiz aracı, konum, kamera ya da mikrofon kullanımı yoktur. Uygulama internete bağlanmaz; her şey telefonun içinde çalışır.</p>
 <p>Çocuğun "Odug'a sor" bölümüne yazdığı sorular yalnız ekranda gösterilir; saklanmaz, kaydedilmez, gönderilmez. Odug serbest sohbet yapmaz: cevaplarının tamamı uzmanların kontrol edebileceği sabit bilgi kartlarından gelir. Kartlarda cevap yoksa "bilmiyorum" der ve bir büyüğe sormayı önerir. Çocuk soru kutusuna telefon numarası, adres ya da şifre gibi bir şey yazarsa Odug onu nazikçe uyarır.</p>
-<p>Cihazda yalnız şunlar tutulur: hangi deneylerin tamamlandığı, deneylerdeki tahminlerin doğru ya da yanlış çıkma sayısı, seçilen Odug karakteri, "Hangisi?" oyunundaki en iyi yıldız sayıları, deney defterine yazılan tahminler ve sonuçlar, kazanılan rozetler, seçilen yaş seviyesi, bu ekranda seçtiğiniz öğrenme planı ve o gün uygulamada geçen süre (dakika olarak). Bu bilgiler telefondan dışarı çıkmaz; uygulama silinince onlar da silinir.</p>
-<p>"Hangisi?" oyununda Bar'ın sesiyle kaydı olmayan cümleler için telefonun kendi Türkçe sesi kullanılır. Odug yalnız telefonun içinde çalışan sesleri seçer; internetten okuyan sesleri kullanmaz. Okunan cümleler oyunun sabit cümleleridir, çocuğun yazdığı bir şey değildir.</p>
+<p>Cihazda yalnız şunlar tutulur: hangi deneylerin tamamlandığı, deneylerdeki tahminlerin doğru ya da yanlış çıkma sayısı, seçilen Odug karakteri, "Hangisi?" oyunundaki en iyi yıldız sayıları, deney defterine yazılan tahminler ve sonuçlar, kazanılan rozetler, Evren Yolculuğu'nda kazanılan damgalar, seçilen yaş seviyesi, bu ekranda seçtiğiniz öğrenme planı ve o gün uygulamada geçen süre (dakika olarak). Bu bilgiler telefondan dışarı çıkmaz; uygulama silinince onlar da silinir.</p>
+<p>"Hangisi?" oyununda ve Evren Yolculuğu'nda Bar'ın sesiyle kaydı olmayan cümleler için telefonun kendi Türkçe sesi kullanılır. Odug yalnız telefonun içinde çalışan sesleri seçer; internetten okuyan sesleri kullanmaz. Okunan cümleler oyunun sabit cümleleridir, çocuğun yazdığı bir şey değildir.</p>
 <h2>Güvenlik</h2>
 <p>Deneylerin "Evde dene" bölümleri okul fen derslerinde yapılan basit, güvenli deneylerdir ve her birinde güvenlik notu vardır. Yine de evde yapılan her deneyde bir yetişkinin yanında olmasını öneriyoruz. İyot, sıcak su ve bıçak gerektiren adımları bir yetişkin yapmalıdır.</p>
 <h2>Lisans</h2>

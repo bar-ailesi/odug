@@ -9,7 +9,7 @@ Odug çocuklar için yapılmış bir bilim uygulamasıdır ve kişisel bilgi top
 - Uygulama internete bağlanmaz; ağ izni istemez.
 - Konum, kamera, mikrofon, rehber ve dosya izni istemez.
 - "Odug'a sor" bölümüne yazılan sorular yalnız ekranda gösterilir; saklanmaz, kaydedilmez, hiçbir yere gönderilmez.
-- Cihazda yalnız uygulamanın kendi kayıtları tutulur: tamamlanan deneyler, deney defterindeki tahminler ve sonuçlar, kazanılan rozetler, seçilen Odug karakteri ve yaş seviyesi, ebeveyn köşesindeki öğrenme planı ve günlük süre. Bu bilgiler cihazdan çıkmaz ve uygulama silinince silinir. Ustalık sertifikasına yazılan isim kaydedilmez.
+- Cihazda yalnız uygulamanın kendi kayıtları tutulur: tamamlanan deneyler, deney defterindeki tahminler ve sonuçlar, kazanılan rozetler, Evren Yolculuğu damgaları, seçilen Odug karakteri ve yaş seviyesi, ebeveyn köşesindeki öğrenme planı ve günlük süre. Bu bilgiler cihazdan çıkmaz ve uygulama silinince silinir. Ustalık sertifikasına yazılan isim kaydedilmez.
 - Uygulamada satın alma ve dış bağlantı yoktur. Büyükler için olan bölüm ebeveyn kapısının arkasındadır.
 
 Sorularınız için: [iletişim adresi mağaza hesabı açılınca eklenecek]

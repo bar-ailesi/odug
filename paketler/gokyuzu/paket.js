@@ -371,7 +371,11 @@ kartlar:[
 "büyük"
 ],
 "c": "Gökyüzü gözlemine bir büyüğünle çık, sıcak giyin ve karanlık yerde dikkatli yürü. En önemli kural: Güneş'e asla doğrudan bakma."
-}
+},
+{"a": ["andromeda", "komşu gökada", "komşu galaksi"], "c": "Andromeda, bize komşu olan büyük gökadadır. Yaklaşık 2,5 milyon ışık yılı uzaktadır. Çok karanlık bir yerde gözle küçük bir bulut gibi görülebilir."},
+{"a": ["voyager", "en uzak araç", "en uzağa giden"], "c": "Voyager 1, insanların en uzağa gönderdiği araçtır. 1977'de yola çıktı ve Kasım 2026'da bizden bir ışık günü uzağa ulaştı. İçinde Dünya'dan sesler taşıyan altın bir plak vardır."},
+{"a": ["en yakın yıldız", "proksima", "proxima"], "oncelik": 0.4, "c": "Bize en yakın yıldız Güneş'tir. Güneş'ten sonra en yakın yıldız Proksima'dır. Işığı bize yaklaşık 4 yıl 3 ayda gelir."},
+{"a": ["evrenin kenarı", "evrenin sonu", "evren ne kadar büyük", "evren"], "c": "Görebildiğimiz evrenin kenarı her yönde yaklaşık 46 milyar ışık yılı uzaktadır. Ötesinin ışığı bize henüz ulaşmadı. Evrenin tamamının ne kadar büyük olduğunu kimse bilmiyor."}
 ],
 oneriler:["Ay neden her gece farklı görünür?", "Gece ve gündüz nasıl olur?", "Yazın neden hava sıcak?", "Ay'da ne kadar ağır olurum?", "Kayan yıldız nedir?", "Güneş'e bakabilir miyim?", "Odug ne demek?"]
 });

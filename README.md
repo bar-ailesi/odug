@@ -29,6 +29,8 @@ Her deneyde çocuk önce tahmin eder, koşulları değiştirerek deneyi canland�
 
 **Ebeveyn köşesi:** Büyükler çocuğun yaşını, öğrenmesini istedikleri konuları ve hedefleri seçer; ana ekranda her gün buna göre bir öneri çıkar. Deney defterinin özeti, ilerleme ve günlük süre hatırlatması da buradadır. Her şey yalnız cihazda kalır.
 
+**Evren Yolculuğu:** Çocuk Odug'un roketiyle Dünya'dan görebildiğimiz evrenin kenarına 14 durakta uçar. Uzaklıklar her an gerçek ölçekle çizilir; altı soruyu bilen evren pasaportuna altı damga kazanır. Kıta haritası: Natural Earth (kamu malı).
+
 **Deney öner:** Aileler ebeveyn köşesinden başka derslerde ve konularda (matematik, Türkçe, sosyal bilgiler, sağlık ve daha fazlası) deney önerebilir. Öneri GitHub'da açılır; uygun bulunanlar güvenlik kontrolünden geçirilip sonraki sürümlere eklenir. Önerilenler: [deney önerileri](https://github.com/bar-ailesi/odug/issues?q=label%3A%22deney+%C3%B6nerisi%22).
 
 **Odug'a sor:** Odug serbest sohbet yapmaz. Cevaplarının tamamı uzmanların kontrol edebileceği sabit bilgi kartlarından gelir; bilmediği bir şeyi uydurmaz.
