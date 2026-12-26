@@ -346,3 +346,27 @@ body.yas-35 .adim3,body.yas-35 .lab .tab{display:none}
 .pk.yz-kart{background:#2b78b5;border-color:#2b78b5;color:#fff}.pk.yz-kart p,.pk.yz-kart .etiket{color:#e3f3ff}
 .yz-mini{position:relative;z-index:1;height:58px;margin-top:auto;border-radius:14px;background:linear-gradient(#fdf3d9 42%,#8fd6f7 42%,#2f8fd0);overflow:hidden}.sorkart .yz-mini{width:72px;height:64px;margin:0}
 .yz-mini i{position:absolute;border-radius:50%}.yz-mini i:nth-child(1){width:22px;height:22px;background:#d9363e;left:18%;top:22%}.yz-mini i:nth-child(2){width:30px;height:12px;border-radius:4px;background:#c98b4a;left:46%;top:32%}.yz-mini i:nth-child(3){width:20px;height:15px;background:#6c7387;right:8%;bottom:4px}
+
+/* ---------- 1.5: sesli mod (3-5), bilim notu (9-12), haftalık özet ---------- */
+.oku{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:0;background:#e85f28;color:#fff;cursor:pointer;padding:0;flex:none}
+.selam .oku-selam svg{width:30px;height:30px}.yz-pkart{text-decoration:none;color:inherit}
+@media(max-width:520px){.plan-tablo td:not(:first-child),.plan-tablo th:not(:first-child){white-space:normal}}
+.oku-selam{display:inline-grid;width:64px;height:64px;vertical-align:middle;margin-left:6px}
+.sesli-kutu{position:relative;display:grid}.sesli-kutu .oku{position:absolute;right:10px;top:10px;z-index:3;box-shadow:0 0 0 4px var(--pan)}
+.sesli-resim{display:flex;gap:8px;margin-top:auto}.sesli-resim svg{width:30%;max-width:78px;height:auto;aspect-ratio:1;background:#fff;border-radius:16px;padding:5px;border:2px solid var(--ln)}
+body.yas-35 .pk p,body.yas-35 .pk .etiket,body.yas-35 .pk .cubuk,body.yas-35 .selam-yazi,body.yas-35 .pbas p,body.yas-35 .kay,body.yas-35 .dk span,body.yas-35 .dk em{display:none}
+body.yas-35 .pk h2,body.yas-35 .dk b{padding-right:62px;font-size:25px}body.yas-35 .pk{min-height:170px}body.yas-35 .dk{min-height:92px;justify-content:center}
+body.yas-35 .pk .hg-mini svg{width:23%;height:auto}body.yas-35 .pk .yz-mini,body.yas-35 .pk .ev-ana-gok{height:86px}
+body.yas-35 .ev-pan h3,body.yas-35 .ev-yaris,body.yas-35 .yz-tablo,body.yas-35 .yz-say,body.yas-35 .yz-pan h3{display:none}
+body.yas-35 .ev-pan p,body.yas-35 .esl .sonuc{font-size:19px}body.yas-35 .cips button{min-height:60px;font-size:19px}
+.sonra{grid-column:1/-1}.sonra summary{font-weight:700;color:var(--mut);cursor:pointer;min-height:44px;display:flex;align-items:center}
+.soyluyor{outline:5px solid #ffb020!important;outline-offset:2px}
+.yz-soru button{display:flex;align-items:center;justify-content:center;gap:10px}.yz-soru button svg{width:44px;height:30px;border-radius:6px;background:#fdf3d9}
+.olcu{display:block;height:8px;border-radius:9px;background:var(--ln);margin-top:5px;overflow:hidden}.olcu b{display:block;height:100%;background:#3d7bff}
+.not-form label{font-weight:700;display:block}.not-form textarea{display:block;width:100%;margin:6px 0 10px;font:inherit;font-weight:400;font-size:17px;padding:10px 12px;border-radius:14px;border:2px solid var(--ln);background:var(--bg);color:var(--ink);resize:vertical}.not-form p{margin:8px 0 0;font-weight:700}
+.not-pan{grid-column:1/-1}.not-ac summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.haftalik{background:var(--pan);border:2px solid var(--ln);border-radius:20px;padding:16px 18px;margin:16px 0}.haftalik h2{margin-top:0!important}.haf-bas{font-size:20px}.haf-bas b{display:block;font-family:'Baloo 2',sans-serif;font-size:30px;line-height:1.15}
+.haf-cubuk{list-style:none;padding:0!important;margin:12px 0}.haf-cubuk li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0}.haf-cubuk i{height:16px;border-radius:8px;background:var(--ln);overflow:hidden}.haf-cubuk i b{display:block;height:100%}.haf-cubuk em{font-style:normal;font-weight:700;font-size:15px}
+@media(max-width:520px){.haf-cubuk li{grid-template-columns:minmax(0,1fr) auto}.haf-cubuk i{grid-column:1/-1;grid-row:2}}
+.mallar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:12px 0}.mal{border:2px solid var(--ln);border-radius:16px;padding:14px}.mal h4{font:700 21px 'Baloo 2',sans-serif;margin:0}.mal p{margin:2px 0 8px;font-size:15px;color:var(--mut)!important}
+.mal label{display:flex;gap:10px;align-items:center;min-height:44px}.mal input{width:24px;height:24px;flex:none;accent-color:#1f7a5a}.mal input:checked+span{text-decoration:line-through;color:var(--mut)}.mal summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}

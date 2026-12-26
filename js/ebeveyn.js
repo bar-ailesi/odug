@@ -97,7 +97,7 @@ function bagla(){const kok=document.getElementById('plan');if(!kok)return;
  document.getElementById('planGizle').onchange=e=>{const p=plan();p.gizle=e.target.checked;planYaz(p);kaydet()};
  const s=document.getElementById('planSifirla');let emin=false;
  s.onclick=()=>{if(!emin){emin=true;s.textContent='Emin misiniz? Bir daha basın';s.classList.add('uyar');setTimeout(()=>{emin=false;s.textContent='İlerlemeyi sıfırla';s.classList.remove('uyar')},5000);return}
-  try{[ILR,TAH,HG,'odug.evren.v1','odug.yuzdur.v1','odug.son.v1'].forEach(k=>localStorage.removeItem(k));window.OdugDefter&&OdugDefter.sifirla()}catch(e){}emin=false;s.textContent='İlerlemeyi sıfırla';s.classList.remove('uyar');document.getElementById('planOzet').innerHTML=ozet();kaydet('İlerleme sıfırlandı. Öğrenme planınız duruyor.')}}
+  try{[ILR,TAH,HG,'odug.evren.v1','odug.yuzdur.v1','odug.son.v1','odug.hafta.v1'].forEach(k=>localStorage.removeItem(k));window.OdugDefter&&OdugDefter.sifirla()}catch(e){}emin=false;s.textContent='İlerlemeyi sıfırla';s.classList.remove('uyar');document.getElementById('planOzet').innerHTML=ozet();kaydet('İlerleme sıfırlandı. Öğrenme planınız duruyor.')}}
 
 window.OdugPlan={tahmin,anaKart,sirala,html,bagla};
 })();

@@ -140,20 +140,24 @@ document.addEventListener('pointerdown',sesAc,{capture:true});document.addEventL
 const engellendi=()=>{const d=document.getElementById('hgDinle');if(d)d.classList.add('cagir')};
 const kayitli=id=>((window.HANGISI_SES||{})[id]);
 let sesYukleniyor=null;
+/* tek bir ses dosyasını bir kez yükler; soyle() yüklenmekte olanı kısa süre bekler */
+const ekSes={};let bekleyen=0;
+function sesEk(y){if(ekSes[y])return ekSes[y];bekleyen++;return ekSes[y]=new Promise(r=>{const e=document.createElement('script');e.src=y;const b=o=>{bekleyen--;if(!o)delete ekSes[y];r(o)};e.onload=()=>b(true);e.onerror=()=>b(false);document.head.appendChild(e)})}
 function sesPaketi(){const yol=[].concat(window.HANGISI_SES_YOL||[]);if(!yol.length)return Promise.resolve();if(sesYukleniyor)return sesYukleniyor;
  const yukle=y=>new Promise(r=>{const e=document.createElement('script');e.src=y;e.onload=()=>r(true);e.onerror=()=>r(false);document.head.appendChild(e)});
  sesYukleniyor=Promise.all(yol.map(yukle)).then(s=>{if(s.includes(false))sesYukleniyor=null});return sesYukleniyor}
 function sus(){try{oynatici.pause()}catch(e){}if(calan){calan=null}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 /* parcalar: [[sesKimliği, metin], ...] sırayla söylenir. Kayıtlı ses yoksa telefonun Türkçe sesi okur. */
 let soyNo=0;
-function soyle(parcalar){sus();const benim=++soyNo;let i=0;
- const sonraki=()=>{if(benim!==soyNo||i>=parcalar.length)return;const [id,metin]=parcalar[i++];const d=kayitli(id);
+function soyle(parcalar){sus();const benim=++soyNo;let i=0;const t0=Date.now();
+ const basla=()=>{if(benim!==soyNo)return;if(bekleyen>0&&!kayitli(parcalar[0]&&parcalar[0][0])&&Date.now()-t0<5000)return void setTimeout(basla,120);sonraki()};
+ const sonraki=()=>{if(benim!==soyNo)return;if(i>=parcalar.length){document.querySelectorAll('.soyluyor').forEach(x=>x.classList.remove('soyluyor'));return}const [id,metin,el]=parcalar[i++];document.querySelectorAll('.soyluyor').forEach(x=>x.classList.remove('soyluyor'));if(el&&el.isConnected)el.classList.add('soyluyor');const d=kayitli(id);
   const sentez=()=>{let bitti=false;const devam=()=>{if(!bitti){bitti=true;setTimeout(sonraki,120)}};
    try{const ss=window.speechSynthesis;if(!ss)return devam();const u=new SpeechSynthesisUtterance(metin);u.lang='tr-TR';
     const v=ss.getVoices().find(v=>/^tr/i.test(v.lang)&&v.localService);if(!v)return devam();u.voice=v;u.rate=.92;u.onend=devam;u.onerror=devam;ss.speak(u);
     setTimeout(devam,1500+metin.length*110)}catch(e){devam()}};
   if(d){const a=oynatici;calan=a;a.onended=()=>setTimeout(sonraki,150);a.onerror=sentez;a.src=d;const pr=a.play();pr&&pr.then(()=>{acildi=true;const x=document.getElementById('hgDinle');x&&x.classList.remove('cagir')}).catch(e=>{if(e&&e.name==='NotAllowedError'){engellendi();return}sentez()})}else sentez()};
- sonraki()}
+ basla()}
 
 /* ---------- kayıt: yalnız en iyi yıldızlar ---------- */
 const KAYIT='odug.hangisi.v1';
@@ -219,7 +223,7 @@ function oyun(sevId){const sev=SEVIYE.find(v=>v.id===sevId);if(!sev)return giris
   soyle([[yildiz>=8?'son_cok':yildiz>=5?'son_iyi':'son_deneme',metin]])}
  sesPaketi().then(yeni)}
 
-Odug.soyle=soyle;Odug.sus=sus;Odug.sesPaketi=sesPaketi;
+Odug.soyle=soyle;Odug.sus=sus;Odug.sesPaketi=sesPaketi;Odug.sesEk=sesEk;
 Odug.rotaEkle('hangisi',h=>h[1]?oyun(h[1].split('?')[0]):giris());
 Odug.anaKartEkle(`<a class="pk hg-ana" style="--r:#ffb020" href="#/hangisi"><span class="etiket">Resimli oyun · okumayan da oynar</span><h2>Hangisi?</h2><p>Odug sorar, sen resme dokunursun. Bardak hangisi? Hangisi canlı?</p><div class="hg-mini">${['bardak','kedi','elma','yildiz'].map(k=>resim(k)).join('')}</div></a>`);
 for(const [id,L] of Object.entries(LAB))Odug.paketKartEkle&&Odug.paketKartEkle(id,`<div class="sorkart hg-labkart" style="--r:${L.renk}"><div class="hg-mini">${L.adlar.slice(0,3).map(k=>resim(k)).join('')}</div><div><b>Resimli soru: Hangisi?</b><p>Odug sesli sorar, sen doğru resme dokunursun.</p></div><a class="dugme ana" href="#/hangisi/${id}">Oyna</a></div>`);

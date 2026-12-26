@@ -35,6 +35,10 @@ Her deneyde çocuk önce tahmin eder, koşulları değiştirerek deneyi canland�
 
 **Tahmin mührü:** Her deneyde tahmin deneyden önce mühürlenir; sonunda tahmin ile gerçek sonuç yan yana gelir. Seçilen Odug deney boyunca tepki verir.
 
+**Yaşa göre deneyim:** 3–5 yaşta sesli mod vardır: ana ekran resimlerle ve dinleme düğmeleriyle gelir, deneyler "Bar sorar" ile sesli yürür. 9–12 yaşta çocuk deftere bilim notu yazar.
+
+**Haftalık keşif özeti:** Aile, çocuğun son 7 günde en çok hangi bölümde vakit geçirdiğini ve evde birlikte yapılacak deneylerin malzeme listesini görür. Bilgi cihazdan çıkmaz.
+
 **Deney öner:** Aileler ebeveyn köşesinden başka derslerde ve konularda (matematik, Türkçe, sosyal bilgiler, sağlık ve daha fazlası) deney önerebilir. Öneri GitHub'da açılır; uygun bulunanlar güvenlik kontrolünden geçirilip sonraki sürümlere eklenir. Önerilenler: [deney önerileri](https://github.com/bar-ailesi/odug/issues?q=label%3A%22deney+%C3%B6nerisi%22).
 
 **Odug'a sor:** Odug serbest sohbet yapmaz. Cevaplarının tamamı uzmanların kontrol edebileceği sabit bilgi kartlarından gelir; bilmediği bir şeyi uydurmaz.

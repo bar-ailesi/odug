@@ -26,6 +26,14 @@ const CISIM=[
 const BUL=Object.fromEntries(CISIM.map(c=>[c.k,c]));
 const SU=[{ad:'Musluk suyu',y:1,c:['#8fd6f7','#2f8fd0']},{ad:'Çok tuzlu su',y:1.15,c:['#a9e4dd','#3a9c9c']}];
 const yuzer=(c,s)=>c.y<SU[s].y;
+/* sözler: ekrandaki yazı ile Bar'ın kaydı aynı yerden gelir */
+const SOZ={soru:c=>['yz_'+c.k+'_soru',c.ad+': sence yüzer mi, batar mı?'],
+ muhur:y=>['yz_muhur_'+(y?'yuzer':'batar'),`Tahminin mühürlendi: ${y?'yüzer':'batar'}. Bakalım haklı çıkacak mısın?`],
+ sonuc:(c,s,ok)=>['yz_'+c.k+(s&&c.t?'_tuz':'')+(ok?'_evet':'_hayir'),(ok?'Tahminin tuttu! ':'Harika bir yanılma! ')+(s&&c.t?c.t:c.n)],
+ su:(s,L)=>L.length?['yz_su_'+s+'_'+L.map(c=>c.k).join('_'),s?`Suya bol tuz attık. Bak, ${L.map(c=>c.ad.toLocaleLowerCase('tr')).join(' ve ')} yukarı çıkıyor!`:`Musluk suyuna döndük. ${L.map((c,i)=>i?c.ad.toLocaleLowerCase('tr'):c.ad).join(' ve ')} yine batıyor.`]:s?['yz_tuz','Suya bol tuz attık. Çiğ yumurtayı bir dene!']:['yz_musluk','Musluk suyuna döndük.'],
+ bos:['yz_bos','Su boşaldı. Yeni bir şey seç!']};
+const DEGISEN=CISIM.filter(c=>yuzer(c,0)!==yuzer(c,1));
+Odug.yuzdurCumleler=()=>[SOZ.bos,SOZ.muhur(1),SOZ.muhur(0)].concat(CISIM.map(SOZ.soru),CISIM.flatMap(c=>[0,1].flatMap(s=>s&&!c.t?[]:[SOZ.sonuc(c,s,1),SOZ.sonuc(c,s,0)])),[0,1].flatMap(s=>[[],[DEGISEN[0]],[DEGISEN[1]],DEGISEN].map(L=>SOZ.su(s,L))));
 
 /* ---------- çizimler: (0,0) orta nokta ---------- */
 const el=(X,x,y,a,b,c,r)=>{X.fillStyle=c;X.beginPath();X.ellipse(x,y,a,b,r||0,0,PI2);X.fill()};
@@ -48,7 +56,7 @@ const CIZ={
 function ekran(){document.title='Yüzer mi, batar mı? · Odug';Odug.sonYaz({h:'#/yuzdur',ad:'Yüzer mi, batar mı?'});let K=oku(),su=0,secili=null,bekle=false,icerde=[],damla=[],anim=0,son=0,W=0,H=0,ol=1,duzey=0;
  Odug.ekran(`<div class="w yz-sayfa"><div class="pbas"><h1>Yüzer mi, batar mı?</h1></div>
  <div class="yz-iki"><div><div class="yz-sahne"><canvas id="yzCv" role="img" aria-label="Su dolu büyük akvaryum"></canvas>
-   <div class="yz-soru" id="yzSoru" hidden><b id="yzSoruYazi"></b><div><button type="button" class="yz-y" data-t="1">Yüzer</button><button type="button" class="yz-b" data-t="0">Batar</button></div></div></div>
+   <div class="yz-soru" id="yzSoru" hidden><b id="yzSoruYazi"></b><div><button type="button" class="yz-y" data-t="1"><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M2 17q5-5 10 0t10 0 10 0 10 0V30H2Z" fill="#9fdcf5"/><circle cx="22" cy="12" r="8" fill="#ffb020"/></svg>Yüzer</button><button type="button" class="yz-b" data-t="0"><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M2 5q5-5 10 0t10 0 10 0 10 0V30H2Z" fill="#9fdcf5"/><circle cx="22" cy="21" r="8" fill="#ffb020"/></svg>Batar</button></div></div></div>
   <div class="yz-raf" id="yzRaf" aria-label="Cisimler">${CISIM.map(c=>`<button type="button" data-k="${c.k}"><canvas></canvas><span>${esc(c.ad)}</span></button>`).join('')}</div></div>
  <div class="pan yz-pan"><div class="esl"><span class="esl-yuz" id="yzYuz">${Odug.YUZ(72)}</span><div class="sonuc" id="yzNot" aria-live="polite">Bir şey seç ve suya sürükle. İstersen yalnız dokun.</div></div>
   <h3>Hangi su?</h3><div class="cips" id="yzSu">${SU.map((s,i)=>`<button type="button" data-i="${i}" class="${i?'':'on'}" aria-pressed="${!i}">${s.ad}</button>`).join('')}</div>
@@ -58,7 +66,7 @@ function ekran(){document.title='Yüzer mi, batar mı? · Odug';Odug.sonYaz({h:'
  <div class="sorkart">${Odug.YUZ(56)}<div><b>Yumurtayı gerçekten yüzdürmek ister misin?</b><p>Fizik Atölyesi'nde bu deneyin evde nasıl yapılacağı var.</p></div><a class="dugme ana" href="#/fizik/yuzme">Deneye git</a></div></div>`,()=>{cancelAnimationFrame(anim);ro.disconnect();Odug.sus&&Odug.sus();removeEventListener('pointermove',tasi);removeEventListener('pointerup',birak);removeEventListener('pointercancel',birak);golge&&golge.remove()});
  const cv=$('yzCv'),X=cv.getContext('2d');let golge=null,tut=null;
  const yuz=t=>{const y=$('yzYuz');if(y)y.innerHTML=Odug.YUZ(72,undefined,t)};
- const de=(m,id,t)=>{$('yzNot').textContent=m;yuz(t);Odug.soyle&&id&&Odug.soyle([[id,m]])};
+ const de=([id,m],t)=>{$('yzNot').textContent=m;yuz(t);Odug.soyle&&id&&Odug.soyle([[id,m]])};
  for(const b of $('yzRaf').children){const c=BUL[b.dataset.k],q=b.querySelector('canvas'),o=2;q.width=120*o;q.height=88*o;const x=q.getContext('2d');x.scale(o,o);x.translate(60,46);CIZ[c.k](x,c.w,c.h)}
  const suUst=()=>H*.36-duzey,taban=()=>H-20;
  function boyutla(){const r=cv.getBoundingClientRect();if(!r.width)return;const eW=W;W=r.width;H=r.height;ol=Math.max(.72,Math.min(1.15,W/560));const o=Math.min(2,devicePixelRatio||1);cv.width=W*o;cv.height=H*o;X.setTransform(o,0,0,o,0,0);if(eW)icerde.forEach(z=>{z.x*=W/eW});ciz()}
@@ -91,20 +99,19 @@ function ekran(){document.title='Yüzer mi, batar mı? · Odug';Odug.sonYaz({h:'
   const n=CISIM.filter(c=>Object.keys(K.b[c.k]||{}).length).length;$('yzSay').textContent=n>=CISIM.length?'Hepsini denedin! Sen bir su bilginisin.':`${n} / ${CISIM.length} cismi denedin`;
   for(const b of $('yzRaf').children)b.classList.toggle('suda',icerde.some(z=>z.c.k===b.dataset.k))}
  function sonuc(z){const c=z.c,y=yuzer(c,su),ok=z.tah===y;K.b[c.k]=K.b[c.k]||{};K.b[c.k][su]=ok?1:0;yaz(K);tablo();
-  const n=su&&c.t?c.t:c.n;de((ok?'Tahminin tuttu! ':'Harika bir yanılma! ')+n,'yz_'+c.k+(su&&c.t?'_tuz':'')+(ok?'_evet':'_hayir'),ok?'sevinc':'saskin')}
+  de(SOZ.sonuc(c,su,ok),ok?'sevinc':'saskin')}
  function getir(k,x){if(bekle){const z=icerde.find(q=>q.asili);if(z){icerde.splice(icerde.indexOf(z),1)}}
   const v=icerde.findIndex(z=>z.c.k===k);if(v>=0)icerde.splice(v,1);
   const c=BUL[k],z={c,x:x===undefined?W/2:x,y:H*.17,v:0,f:Math.random()*6,asili:1};icerde.push(z);bekle=true;$('yzSoruYazi').textContent=c.ad+' ne yapacak?';$('yzSoru').hidden=false;tablo();
-  de(c.ad+': sence yüzer mi, batar mı?','yz_'+k+'_soru','merak');if(azHareket)ciz();$('yzSoru').querySelector('button').focus({preventScroll:true})}
+  de(SOZ.soru(c),'merak');if(azHareket)ciz();$('yzSoru').querySelector('button').focus({preventScroll:true})}
  $('yzSoru').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=icerde.find(q=>q.asili);if(!z)return;z.tah=b.dataset.t==='1';z.asili=0;z.y=H*.17;bekle=false;$('yzSoru').hidden=true;
-  de(`Tahminin mühürlendi: ${z.tah?'yüzer':'batar'}. Bakalım haklı çıkacak mısın?`,z.tah?'yz_muhur_yuzer':'yz_muhur_batar','merak');
+  de(SOZ.muhur(z.tah),'merak');
   if(azHareket){for(let i=0;i<900;i++)fizik(.016);ciz()}const s=su;setTimeout(()=>{if($('yzNot')&&icerde.includes(z)&&s===su)sonuc(z)},azHareket?500:2600)};
  $('yzSu').onclick=e=>{const b=e.target.closest('button');if(!b||+b.dataset.i===su)return;su=+b.dataset.i;for(const x of $('yzSu').children){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)}
   for(const z of icerde)if(!z.asili){const b=K.b[z.c.k]=K.b[z.c.k]||{};if(b[su]===undefined)b[su]=2}yaz(K);
   const deg=icerde.filter(z=>!z.asili&&yuzer(z.c,0)!==yuzer(z.c,1));if(azHareket){for(let i=0;i<900;i++)fizik(.016);ciz()}tablo();
-  if(deg.length){de(su?`Suya bol tuz attık. Bak, ${deg.map(z=>z.c.ad.toLocaleLowerCase('tr')).join(' ve ')} yukarı çıkıyor!`:`Musluk suyuna döndük. ${deg.map(z=>z.c.ad).join(' ve ')} yine batıyor.`,'yz_su_'+su+'_'+deg.map(z=>z.c.k).join('_'),'saskin')}
-  else de(su?'Suya bol tuz attık. Çiğ yumurtayı bir dene!':'Musluk suyuna döndük.',su?'yz_tuz':'yz_musluk')};
- $('yzBos').onclick=()=>{icerde=[];bekle=false;$('yzSoru').hidden=true;tablo();de('Su boşaldı. Yeni bir şey seç!','yz_bos');if(azHareket)ciz()};
+  de(SOZ.su(su,DEGISEN.filter(c=>deg.some(z=>z.c===c))),deg.length?'saskin':undefined)};
+ $('yzBos').onclick=()=>{icerde=[];bekle=false;$('yzSoru').hidden=true;tablo();de(SOZ.bos);if(azHareket)ciz()};
  /* sürükleme: parmak kımıldarsa taşır, kımıldamazsa dokunma sayılır */
  function tasi(e){if(!tut||e.pointerId!==tut.id)return;if(!golge){if(Math.hypot(e.clientX-tut.x,e.clientY-tut.y)<7)return;const c=BUL[tut.k];golge=document.createElement('canvas');golge.className='yz-golge';golge.width=240;golge.height=176;const x=golge.getContext('2d');x.scale(2,2);x.translate(60,46);CIZ[c.k](x,c.w,c.h);document.body.appendChild(golge)}
   golge.style.transform=`translate(${e.clientX-60}px,${e.clientY-46}px)`}
@@ -112,7 +119,7 @@ function ekran(){document.title='Yüzer mi, batar mı? · Odug';Odug.sonYaz({h:'
  let atla=false;$('yzRaf').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||e.button)return;tut={k:b.dataset.k,x:e.clientX,y:e.clientY,id:e.pointerId};if(e.target.hasPointerCapture&&e.target.hasPointerCapture(e.pointerId))e.target.releasePointerCapture(e.pointerId)});
  $('yzRaf').onclick=e=>{const b=e.target.closest('button');if(!b||atla)return;getir(b.dataset.k);const r=cv.getBoundingClientRect();if(r.top<60||r.top>innerHeight*.5)cv.scrollIntoView({behavior:azHareket?'auto':'smooth',block:'center'})};
  addEventListener('pointermove',tasi);addEventListener('pointerup',birak);addEventListener('pointercancel',birak);
- const ro=new ResizeObserver(boyutla);ro.observe(cv);boyutla();tablo();Odug.sesPaketi&&Odug.sesPaketi();
+ const ro=new ResizeObserver(boyutla);ro.observe(cv);boyutla();tablo();Odug.sesEk&&Odug.sesEk('ses/yeni_sesler.js');
  if(!azHareket)anim=requestAnimationFrame(n=>{son=n;dongu(n)});
  }
 const mini=()=>`<div class="yz-mini" aria-hidden="true"><i></i><i></i><i></i></div>`;
