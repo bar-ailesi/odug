@@ -22,7 +22,7 @@ const SURELER=[0,15,30,45,60];
 function plan(){const p=oku(PLAN,{});return {yas:p.yas||'',konu:p.konu||[],hedef:p.hedef||[],sure:p.sure||0,gizle:!!p.gizle}}
 function planYaz(p){yaz(PLAN,p)}
 function paketler(){const P=Odug.PAKETLER;return Object.keys(P).map(k=>P[k])}
-function konular(){return paketler().map(P=>({k:P.kimlik,ad:P.ad})).concat([{k:'hangisi',ad:'"Hangisi?" resimli oyun'},{k:'evren',ad:'Evren Yolculuğu'}])}
+function konular(){return paketler().map(P=>({k:P.kimlik,ad:P.ad})).concat([{k:'hangisi',ad:'"Hangisi?" resimli oyun'},{k:'evren',ad:'Evren Yolculuğu'},{k:'yuzdur',ad:'Yüzer mi, batar mı?'}])}
 
 /* ---------- deney tahminleri ---------- */
 function tahmin(pk,dn,dogru){const t=oku(TAH,{});const a=(t[pk]=t[pk]||{});a[dn]=a[dn]||{d:0,y:0};a[dn][dogru?'d':'y']++;yaz(TAH,t)}
@@ -30,7 +30,7 @@ function tahmin(pk,dn,dogru){const t=oku(TAH,{});const a=(t[pk]=t[pk]||{});a[dn]
 /* ---------- bugün için öneri ---------- */
 function oneri(){const p=plan(),il=oku(ILR,{});
  let secili=p.konu.filter(k=>Odug.PAKETLER[k]);if(!secili.length)secili=paketler().map(P=>P.kimlik);
- const adaylar=[];for(const k of secili){const P=Odug.PAKETLER[k];for(const d of Object.keys(P.deneyler))if(!(il[k]||{})[d]){adaylar.push([k,d]);break}}
+ const adaylar=[];for(const k of secili){const P=Odug.PAKETLER[k];for(const d of OdugSeviye.sirala(P))if(!(il[k]||{})[d]){adaylar.push([k,d]);break}}
  if(!adaylar.length)return null;
  const g=bugun().split('-').reduce((a,b)=>a+ +b,0);return adaylar[g%adaylar.length]}
 function anaKart(){const p=plan();const ayarli=p.yas||p.konu.length||p.hedef.length;if(!ayarli)return '';
@@ -78,7 +78,7 @@ function html(){const p=plan();
  return `<section class="plan" id="plan"><h2>Öğrenme planı</h2>
  <p>Çocuğunuzun neleri öğrenmesini istediğinizi seçin. Odug ana ekranda her gün buna göre bir öneri gösterir ve seçtiğiniz laboratuvarları öne alır.</p>
  <h3>Çocuğunuz kaç yaşında?</h3>${secimler('yas',YAS,[p.yas],false)}
- <p class="kucuk-not">Seviye deneyleri de değiştirir: 3–5 yaşta düğmeler büyür ve açıklamalar kısa gelir ("Devamını oku" ile açılır); 9–12 yaşta her deneyde "Biraz daha derin" bölümü ve bir düşünme sorusu çıkar.</p>
+ <p class="kucuk-not">Seviye, ana ekrandaki sırayı ve deneyleri değiştirir: 3–5 yaşta resimli oyunlar öne gelir, küçüklere uygun deneyler "Sana göre" diye işaretlenir, düğmeler büyür ve açıklamalar kısa gelir ("Devamını oku" ile açılır); 9–12 yaşta her deneyde "Biraz daha derin" bölümü ve bir düşünme sorusu çıkar.</p>
  <h3>Hangi konuları öğrensin?</h3>${secimler('konu',konular(),p.konu,true)}
  <label class="plan-gizle"><input type="checkbox" id="planGizle" ${p.gizle?'checked':''}> Seçmediğim laboratuvarları ana ekranda gösterme</label>
  <h3>Neler kazansın?</h3>${secimler('hedef',HEDEF,p.hedef,true)}
@@ -97,7 +97,7 @@ function bagla(){const kok=document.getElementById('plan');if(!kok)return;
  document.getElementById('planGizle').onchange=e=>{const p=plan();p.gizle=e.target.checked;planYaz(p);kaydet()};
  const s=document.getElementById('planSifirla');let emin=false;
  s.onclick=()=>{if(!emin){emin=true;s.textContent='Emin misiniz? Bir daha basın';s.classList.add('uyar');setTimeout(()=>{emin=false;s.textContent='İlerlemeyi sıfırla';s.classList.remove('uyar')},5000);return}
-  try{[ILR,TAH,HG].forEach(k=>localStorage.removeItem(k));window.OdugDefter&&OdugDefter.sifirla()}catch(e){}emin=false;s.textContent='İlerlemeyi sıfırla';s.classList.remove('uyar');document.getElementById('planOzet').innerHTML=ozet();kaydet('İlerleme sıfırlandı. Öğrenme planınız duruyor.')}}
+  try{[ILR,TAH,HG,'odug.evren.v1','odug.yuzdur.v1','odug.son.v1'].forEach(k=>localStorage.removeItem(k));window.OdugDefter&&OdugDefter.sifirla()}catch(e){}emin=false;s.textContent='İlerlemeyi sıfırla';s.classList.remove('uyar');document.getElementById('planOzet').innerHTML=ozet();kaydet('İlerleme sıfırlandı. Öğrenme planınız duruyor.')}}
 
 window.OdugPlan={tahmin,anaKart,sirala,html,bagla};
 })();

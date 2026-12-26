@@ -34,6 +34,7 @@ function rozetler(){const L=[
  {k:'masal3',i:'🌙',ad:'Masal Dinleyici',ne:'3 masal dinle.',ok:v=>(v.s.masal||0)>=3},
  {k:'soru5',i:'❓',ad:'Meraklı',ne:"Odug'a 5 soru sor.",ok:v=>(v.s.soru||0)>=5},
  {k:'bar5',i:'🗣️',ad:'Bar ile Düşünen',ne:'"Bar sorar" ile 5 deney yap.',ok:v=>(v.s.rehber||0)>=5},
+ {k:'muhur5',i:'🔏',ad:'Sözünün Eri',ne:'5 tahminini mühürle ve sonuna kadar kontrol et.',ok:v=>(v.s.muhur||0)>=5},
  {k:'yildiz10',i:'⭐',ad:'Resim Ustası',ne:'"Hangisi?" oyununda 10 yıldız topla.',ok:v=>v.yildiz>=10}];
  for(const P of paketler()){const n=Object.keys(P.deneyler).length;L.push({k:'lab_'+P.kimlik,i:'🏅',renk:P.renk,ad:P.ad.split(' ')[0]+' Kâşifi',tam:P.ad,ne:P.ad+"'ndaki "+n+' deneyin hepsini bitir.',ok:v=>v.biten[P.kimlik]>=n,lab:P.kimlik})}
  L.push({k:'usta',i:'👑',ad:'Odug Ustası',ne:'Bütün deneyleri bitir.',ok:v=>paketler().every(P=>v.biten[P.kimlik]>=Object.keys(P.deneyler).length)});
@@ -72,7 +73,7 @@ function aileSerit(n){const L=Odug.YUZLER.map((Y,i)=>[Y,i]).filter(([Y])=>Y.kili
  const [Y,i]=sira,onceki=(L[L.indexOf(sira)-1]||[{kilit:0}])[0].kilit,yuz=Math.round(100*(n-onceki)/(Y.kilit-onceki));
  return `<a class="aile-serit" href="#/yuzler" style="color:inherit;text-decoration:none">${Odug.YUZ(64,i)}<div style="flex:1"><b>${Y.kilit-n} rozet daha:</b> ${esc(Y.ad)} açılacak.<div class="cubuk"><i style="width:${Math.max(4,yuz)}%"></i></div></div></a>`}
 function ustaMi(){return Odug.rozetSayisi()>=17}
-function kilitliEkran(){Odug.ekran(`<div class="w"><div class="pan" style="text-align:center">${Odug.YUZ(90,Odug.YUZLER.length-1)}<h1>Odug Ustası paketi</h1><p>Bu bölüm 17 rozetin hepsini toplayınca açılır. Şu an ${Odug.rozetSayisi()} rozetin var.</p><a class="dugme ana" href="#/defter">Rozetlerime bak</a></div></div>`)}
+function kilitliEkran(){Odug.ekran(`<div class="w"><div class="pan" style="text-align:center">${Odug.YUZ(90,Odug.YUZLER.length-1)}<h1>Odug Ustası paketi</h1><p>Bu bölüm 17 rozet toplayınca açılır. Şu an ${Odug.rozetSayisi()} rozetin var.</p><a class="dugme ana" href="#/defter">Rozetlerime bak</a></div></div>`)}
 function tasarla(){document.title='Kendi deneyini tasarla · Odug';if(!ustaMi())return kilitliEkran();
  Odug.ekran(`<div class="w" style="max-width:720px"><div class="pbas"><h1>Kendi deneyini tasarla</h1><p>Artık sen bir Odug Ustasısın. Merak ettiğin bir soruyu kendin dene ve deftere yaz. Evde deney yaparken bir büyüğün yanında olsun.</p></div>
  <form class="pan tasarla" id="tsForm" autocomplete="off">
@@ -89,7 +90,7 @@ function tasarla(){document.title='Kendi deneyini tasarla · Odug';if(!ustaMi())
 function sertifika(){document.title='Ustalık sertifikası · Odug';if(!ustaMi())return kilitliEkran();const v=veri();const t=new Date();
  Odug.ekran(`<div class="w"><div class="sertifika">${Odug.YUZ(110,Odug.YUZLER.length-1)}<p style="margin:4px 0;font-weight:800;letter-spacing:.1em">ODUG</p><h1>Ustalık Sertifikası</h1>
  <p>Bu sertifika</p><input class="ad" aria-label="Çocuğun adı" placeholder="adını buraya yaz" maxlength="40"><p>adlı bilim insanına,</p>
- <p>Odug'un ${v.toplam} deneyini tamamladığı, ${v.dogru} tahmini tuttuğu ve 17 rozetin hepsini topladığı için verilmiştir.</p>
+ <p>Odug'un ${v.toplam} deneyini tamamladığı, ${v.dogru} tahmini tuttuğu ve en az 17 rozet topladığı için verilmiştir.</p>
  <p style="font-weight:800">${t.getDate()} ${AYLAR[t.getMonth()]} ${t.getFullYear()}</p><p class="kucuk-not">Bar Ailesi · Odug</p></div>
  <p class="yazdirma" style="text-align:center;margin:16px 0 40px"><button class="dugme ana" type="button" id="yazdir">Yazdır</button> <a class="dugme" href="#/defter">Deftere dön</a><br><span class="kucuk-not">Yazdıramıyorsan ekran görüntüsü alıp saklayabilirsin. Yazdığın ad hiçbir yere kaydedilmez.</span></p></div>`);
  document.getElementById('yazdir').onclick=()=>{try{window.print()}catch(e){}}}
@@ -104,7 +105,7 @@ function ekran(){document.title='Deney defterim · Odug';const R=rozetListe(),d=
   <h3>${esc(x.soru)}</h3><p><b>Tahminim:</b> ${esc(x.tah)}</p>${x.mal?`<p><b>Malzemeler:</b> ${esc(x.mal)}</p>`:''}${x.ne?`<p><b>Ne yaptım:</b> ${esc(x.ne)}</p>`:''}<p><b>Ne buldum:</b> ${esc(x.bul)}</p></article>`;
   const Pk=P[x.pk],D=Pk&&Pk.deneyler[x.k];if(!D)return'';
   return `<article class="defter-sayfa" style="--r:${Pk.renk}"><div class="ds-ust"><span>${tarih(x.t)} · ${esc(Pk.ad)}</span><span class="${x.dogru?'dogru':'ogrendi'}">${x.dogru?'Tahmin tuttu':'Yeni bir şey öğrendim'}</span></div>
-  <h3><a href="#/${x.pk}/${x.k}">${esc(D.ad)}</a></h3><p><b>Tahminim:</b> ${esc(x.tah)}${x.dogru?'':` · <b>Doğrusu:</b> ${esc(x.dog)}`}</p>
+  <h3><a href="#/${x.pk}/${x.k}">${esc(D.ad)}</a></h3><div class="yanyana ${x.dogru?'tuttu':''}"><div><small>Tahminim</small><b>${esc(x.tah)}</b>${Odug.MUHUR}</div><div><small>Gerçekte olan</small><b>${esc(x.dog)}</b></div></div>
   ${x.den&&x.den.length?`<table class="tab"><thead><tr><th>Koşul</th><th>${esc(D.olcu)}</th></tr></thead><tbody>${x.den.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>`:''}</article>`}).join(''):
   `<div class="pan defter-bos">${Odug.YUZ(70)}<p>Defterin henüz boş. Bir deney yap, tahminini kontrol et; ne bulduğun buraya yazılsın.</p><a class="dugme ana" href="#/">Bir laboratuvar seç</a></div>`;
  Odug.ekran(`<div class="w" style="max-width:980px"><div class="pbas"><h1>Deney defterim</h1><p>Yaptığın her deney burada. Tahminin tutmasa da yazılır, çünkü bilim insanları yanıldıkları deneyi de not eder.</p></div>
@@ -120,7 +121,7 @@ Odug.rotaEkle('defter',ekran);
 Odug.anaKartEkle(`<a class="pk defter-kart" style="--r:#ffb020" href="#/defter"><span class="etiket">Rozetler · deney notların</span><h2>📒 Deney defterim</h2><p>Ne tahmin ettin, ne buldun? Kazandığın rozetler burada.</p></a>`);
 Odug.deneyKanca(ctx=>{const k=document.getElementById('kontrol');if(!k)return;
  k.addEventListener('click',()=>{const S=ctx.S;if(S.tahmin===null||S.deneme.length<2)return;
-  deftereYaz(ctx,S.tahmin===ctx.D.dogru);if(rhHash===location.hash){rhHash=null;say('rehber')}rozetBak()})});
+  deftereYaz(ctx,S.tahmin===ctx.D.dogru);say('muhur');if(rhHash===location.hash){rhHash=null;say('rehber')}rozetBak()})});
 let rhHash=null;
 document.addEventListener('click',e=>{if(e.target.closest('#masalAc,#masalOku'))say('masal');if(e.target.closest('#rhBasla'))rhHash=location.hash},true);
 addEventListener('hashchange',()=>setTimeout(rozetBak,300));

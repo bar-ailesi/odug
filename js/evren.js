@@ -223,7 +223,7 @@ const roket=()=>`<svg viewBox="0 0 120 190" aria-hidden="true"><g class="ev-alev
 function resimle(kok){for(const c of kok.querySelectorAll('canvas[data-r]')){const b=c.clientWidth||+c.dataset.b||64,o=Math.min(2,devicePixelRatio||1);c.width=c.height=b*o;const X=c.getContext('2d');X.scale(o,o);RESIM[c.dataset.r](X,b/2,b/2,b*(c.dataset.r==='gunes'?.4:.44))}}
 const yas=()=>window.OdugSeviye?OdugSeviye.yas():'';
 const kisalt=m=>yas()==='3-5'?(m.match(/[^.!?]+[.!?]+/g)||[m]).slice(0,2).join('').trim():m;
-function ekran(){document.title='Evren Yolculuğu · Odug';let K=kayitOku();K.damga=K.damga||{};
+function ekran(yol){document.title='Evren Yolculuğu · Odug';let K=kayitOku();K.damga=K.damga||{};
  Odug.ekran(`<div class="w ev"><div class="pbas"><h1>Evren Yolculuğu</h1></div>
  <div class="ev-iki"><div class="ev-sahne" id="evSahne"><canvas id="evCv" role="img" aria-label="Dünya'dan uzaklaşan uzay manzarası"></canvas>
   <div class="ev-sayac"><b id="evUzak"></b><span id="evNereden"></span></div><div class="ev-yol" id="evYol" hidden></div><div class="ev-roket" id="evRoket">${roket()}</div>
@@ -238,17 +238,18 @@ function ekran(){document.title='Evren Yolculuğu · Odug';let K=kayitOku();K.da
   $('evNereden').textContent=D.gunesten?'Güneş\'ten uzakta':D.merkez?'Samanyolu\'nun ortasından uzakta':D.o==='iss'?'yerden yukarıda':'Dünya\'dan uzakta';$('evKol').value=Math.round(u*1000);$('evKol').setAttribute('aria-valuetext',$('evUzak').textContent);
   $('evGeri').disabled=u<=.001;$('evUc').textContent=u>=SON-.001?'Eve dön':'Uç!'}
  function pasaport(yeni){$('evPas').innerHTML=DAMGA.map(([k,ad])=>`<div class="ev-damga ${K.damga[k]?'var':''} ${yeni===k?'yeni':''}"><canvas data-r="${k}" data-b="72"></canvas><b>${ad}</b></div>`).join('')+(DAMGA.every(([k])=>K.damga[k])?`<div class="ev-tamam">${Odug.YUZ(64)}<div><b>Sen artık bir Evren Yolcususun!</b><p>Altı damganın hepsini topladın.</p></div></div>`:'');resimle($('evPas'))}
- function panel(ses){const D=DURAK[i],Q=D.soru,m=kisalt(D.metin),isikSn=D.isik?D.isik*31557600:D.d/ISIK;
+ function panel(ses){$('evRoket').querySelector('.ev-yuz').innerHTML=Odug.YUZ(40);const D=DURAK[i],Q=D.soru,m=kisalt(D.metin),isikSn=D.isik?D.isik*31557600:D.d/ISIK;
   const satir=[['araba','🚗','Araba',D.d/100*3600],['ucak','✈️','Uçak',D.d/900*3600],['isik','💡','Işık',isikSn]].filter(r=>!D.yarissiz||r[0]==='isik');
   $('evPan').innerHTML=`<div class="ag-ust"><span class="adim">${i+1}. durak / ${DURAK.length}</span><button type="button" class="dinle" id="evDinle" aria-label="Dinle"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
   <h2>${esc(D.ad)}</h2><p>${esc(m)}</p>${yas()==='9-12'?`<p class="ev-ek">${esc(D.ek)}</p>`:yas()==='3-5'?'':`<details class="ev-ek"><summary>Daha fazlasını merak ediyorum</summary><p>${esc(D.ek)}</p></details>`}
   ${Q?`<div class="ev-soru"><b>${esc(Q.s)}</b><div class="cips">${Q.sec.map((s,k)=>`<button type="button" data-k="${k}">${esc(s)}</button>`).join('')}</div><p class="ag-geri" id="evCevap">${K.damga[Q.d]?'Bu damgayı kazandın.':'Doğru bil, pasaportuna damga kazan!'}</p></div>`:''}
   <h3>${D.yarissiz?'Işığı ne zaman yola çıktı?':D.gunesten?'Güneş\'ten buraya ne kadar sürer?':D.merkez?'Buradan ortasına ne kadar sürer?':'Buraya ne kadar sürer?'}</h3><ul class="ev-yaris">${satir.map(r=>`<li><span aria-hidden="true">${r[1]}</span><i>${r[2]}</i><b>${sure(r[3])}${D.yarissiz?' önce':''}</b></li>`).join('')}</ul>`;
   $('evDinle').onclick=()=>konus([[D.id,m]].concat(Q?[[D.id+'_soru',Q.s]]:[]));
-  if(Q)$('evPan').querySelector('.cips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.k===Q.c;for(const x of b.parentNode.children)x.classList.toggle('on',x===b);const c=$('evCevap');c.textContent=ok?Q.evet:Q.hayir;c.className='ag-geri '+(ok?'dogru':'yanlis');
+  if(Q)$('evPan').querySelector('.cips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.k===Q.c;for(const x of b.parentNode.children)x.classList.toggle('on',x===b);const c=$('evCevap');c.textContent=ok?Q.evet:Q.hayir;c.className='ag-geri '+(ok?'dogru':'yanlis');$('evRoket').querySelector('.ev-yuz').innerHTML=Odug.YUZ(40,undefined,ok?'sevinc':'saskin');
    konus([[D.id+(ok?'_evet':'_hayir'),ok?Q.evet:Q.hayir]]);if(ok&&!K.damga[Q.d]){K.damga[Q.d]=Date.now();kayitYaz(K);pasaport(Q.d)}};
   if(ses)konus([[D.id,m]].concat(Q?[[D.id+'_soru',Q.s]]:[]))}
- function uc(h){cancelAnimationFrame(ucusId);Odug.sus&&Odug.sus();h=Math.max(0,Math.min(SON,h));const b=u,ileri=h>b,yol=$('evYol'),bit=()=>{u=h;i=h;S.ayarla(u);sayac();$('evRoket').classList.remove('ucuyor','geri');yol.hidden=true;panel(true)};
+ const kal=()=>Odug.sonYaz(i>0&&i<SON?{h:'#/evren/'+i,ad:'Evren Yolculuğu: '+DURAK[i].ad}:{h:'#/evren',ad:'Evren Yolculuğu'});
+ function uc(h){cancelAnimationFrame(ucusId);Odug.sus&&Odug.sus();h=Math.max(0,Math.min(SON,h));const b=u,ileri=h>b,yol=$('evYol'),bit=()=>{u=h;i=h;S.ayarla(u);sayac();$('evRoket').classList.remove('ucuyor','geri');yol.hidden=true;panel(true);kal()};
   if(azHareket||h===b)return bit();
   const adim=Math.abs(Math.log10(S.olcek(h)/S.olcek(b))),sur=Math.min(6500,1700+850*adim),t0=performance.now();$('evRoket').classList.add('ucuyor');$('evRoket').classList.toggle('geri',!ileri);
   const n=ileri&&Math.abs(h-b)<=1?DURAK[h].yol:h===0?'Eve dönüyoruz!':'';yol.textContent=n;yol.hidden=!n;
@@ -257,9 +258,10 @@ function ekran(){document.title='Evren Yolculuğu · Odug';let K=kayitOku();K.da
  $('evKol').oninput=e=>{cancelAnimationFrame(ucusId);$('evRoket').classList.remove('ucuyor','geri');$('evYol').hidden=true;u=+e.target.value/1000;const y=Math.round(u);S.ayarla(u);sayac();if(y!==i&&Math.abs(u-y)<.3){Odug.sus&&Odug.sus();i=y;panel(false)}};
  $('evKol').onchange=()=>{const y=Math.round(u);if(Math.abs(u-y)<.12)uc(y)};
  $('evCv').onclick=e=>{const k=S.dokun(e.clientX,e.clientY),y=DURAK.findIndex(D=>D.o===k);if(y>=0&&y!==u)uc(y)};
- sayac();panel(true);pasaport()}
+ {const b=parseInt((yol||[])[1],10);if(b>0&&b<=SON){u=i=b;S.ayarla(u)}}
+ sayac();panel(true);pasaport();kal()}
 
-Odug.rotaEkle('evren',ekran);
+Odug.rotaEkle('evren',h=>ekran(h));
 Odug.paketKartEkle('gokyuzu',`<a class="sorkart ev-kart" href="#/evren"><div class="ev-mini" aria-hidden="true"></div><div><b>Evren Yolculuğu</b><p>Odug'un roketine bin, Dünya'dan evrenin kenarına uç. 6 damga topla.</p></div><span class="dugme ana">Uçalım</span></a>`);
 Odug.anaKartEkle(`<a class="pk ev-ana" style="--r:#ffd23f" href="#/evren"><span class="etiket">14 durak · 6 damga</span><h2>Evren Yolculuğu</h2><p>Odug'un roketine bin. Ay'ı, gezegenleri ve yıldızları geç, evrenin kenarına uç!</p><div class="ev-ana-gok" aria-hidden="true"></div></a>`);
 /* Bar'ın sesiyle kaydedilecek cümleler */

@@ -182,7 +182,7 @@ const soruMetni=s=>s.tur==='kavram'?s.k.soru:N[s.hedef].ad+' hangisi?';
 const soruSesi=s=>s.tur==='kavram'?'k_'+s.k.id+'_soru':s.hedef+'_soru';
 
 /* ---------- ekranlar ---------- */
-function giris(){document.title='Hangisi? · Odug';sus();sesPaketi();const iyi=enIyiOku();
+function giris(){document.title='Hangisi? · Odug';Odug.sonYaz({h:'#/hangisi',ad:'Hangisi?'});sus();sesPaketi();const iyi=enIyiOku();
  Odug.ekran(`<div class="w"><div class="pbas hg-bas">${Odug.YUZ(84)}<div><h1>Hangisi?</h1><p>Odug bir şey sorar, sen resme dokunursun. Okuma bilmesen de oynayabilirsin, Odug sorusunu sesli söyler. Yanılırsan Odug sana ipucu verir.</p></div></div>
  <div class="hg-seviyeler">${SEVIYE.filter(v=>!v.lab).map(v=>`<a class="pk hg-sv" style="--r:${v.renk}" href="#/hangisi/${v.id}"><span class="etiket">${esc(v.kisa)}</span><h2>${esc(v.ad)}</h2><span class="hg-yildiz" aria-label="En iyi: ${iyi[v.id]||0} / ${TUR} yıldız">${'★'.repeat(Math.round((iyi[v.id]||0)/2))}${'☆'.repeat(5-Math.round((iyi[v.id]||0)/2))}</span></a>`).join('')}</div>
  <h2 class="hg-ara">Laboratuvarlarda Hangisi?</h2><div class="hg-seviyeler">${SEVIYE.filter(v=>v.lab).map(v=>`<a class="pk hg-sv" style="--r:${v.renk}" href="#/hangisi/${v.id}"><span class="etiket">${esc(v.kisa)}</span><h2>${esc(v.ad)}</h2><span class="hg-yildiz" aria-label="En iyi: ${iyi[v.id]||0} / ${TUR} yıldız">${'★'.repeat(Math.round((iyi[v.id]||0)/2))}${'☆'.repeat(5-Math.round((iyi[v.id]||0)/2))}</span></a>`).join('')}</div>
@@ -196,20 +196,20 @@ function oyun(sevId){const sev=SEVIYE.find(v=>v.id===sevId);if(!sev)return giris
  <div class="hg-izgara" id="hgIzgara"></div></div>`,sus);
  const sayac=()=>{$('hgSayac').textContent=`${Math.min(no+1,TUR)} / ${TUR}  ·  ★ ${yildiz}`};
  const yeni=()=>{if(no>=TUR||!deste[no])return bitti();s=deste[no];yanlis=0;kilit=false;sayac();
-  $('hgSoru').textContent=soruMetni(s);$('hgNot').textContent='';$('hgYuz').classList.remove('sevinc');
+  $('hgSoru').textContent=soruMetni(s);$('hgNot').textContent='';$('hgYuz').classList.remove('sevinc');$('hgYuz').innerHTML=Odug.YUZ(70);
   const iz=$('hgIzgara');iz.className='hg-izgara n'+s.secenek.length;
   iz.innerHTML=s.secenek.map(k=>`<button type="button" class="hg-resim" data-k="${k}" aria-label="${esc(N[k].ad)}">${resim(k)}</button>`).join('');
   soyle([[soruSesi(s),soruMetni(s)]])};
  $('hgDinle').onclick=()=>soyle([[soruSesi(s),soruMetni(s)]]);
  $('hgIzgara').onclick=e=>{const b=e.target.closest('.hg-resim');if(!b||kilit||b.disabled)return;const k=b.dataset.k;
-  if(k===s.hedef){kilit=true;const puan=yanlis===0?1:0;yildiz+=puan;b.classList.add('dogru');$('hgYuz').classList.add('sevinc');
+  if(k===s.hedef){kilit=true;const puan=yanlis===0?1:0;yildiz+=puan;b.classList.add('dogru');$('hgYuz').classList.add('sevinc');$('hgYuz').innerHTML=Odug.YUZ(70,undefined,'sevinc');
    for(const x of $('hgIzgara').children)if(x!==b)x.classList.add('soluk');
    const bi=Math.floor(Math.random()*BRAVO.length);
    const ek=s.tur==='kavram'?N[k].bu:'';
    $('hgNot').textContent=BRAVO[bi]+(puan?' Bir yıldız kazandın.':'')+(ek?' '+ek:'');
    soyle([['bravo'+(bi+1),BRAVO[bi]]].concat(ek?[[k+'_bu',ek]]:[]));sayac();
    no++;setTimeout(yeni,ek?3200:1700);return}
-  yanlis++;b.classList.remove('yanlis');void b.offsetWidth;b.classList.add('yanlis');b.disabled=true;
+  yanlis++;$('hgYuz').innerHTML=Odug.YUZ(70,undefined,'saskin');b.classList.remove('yanlis');void b.offsetWidth;b.classList.add('yanlis');b.disabled=true;
   if(s.tur==='kavram'){$('hgNot').textContent=N[k].bu+' '+s.k.ipucu;soyle([[k+'_bu',N[k].bu],['k_'+s.k.id+'_ipucu',s.k.ipucu]])}
   else{$('hgNot').textContent=N[k].bu+' '+N[s.hedef].ipucu;soyle([[k+'_bu',N[k].bu],[s.hedef+'_ipucu',N[s.hedef].ipucu]])}
   if(yanlis>=2){const d=$('hgIzgara').querySelector(`[data-k="${s.hedef}"]`);d&&d.classList.add('isaret')}};

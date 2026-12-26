@@ -23,13 +23,17 @@ Her deneyde çocuk önce tahmin eder, koşulları değiştirerek deneyi canland�
 
 **Masal modu:** Deneyi bitiren çocuk, o deneyin gerçek bilgisinden yazılmış kısa bir masalı Bar'ın sesiyle dinler (36 deney, 36 masal).
 
-**Deney defteri ve rozetler:** Çocuğun tahminleri ve sonuçları deftere yazılır. 17 rozet vardır; rozet topladıkça yeni Odug karakterleri açılır (Pofuduk, Aşçı, Doktor, Astronot ve Altın Odug). Bütün rozetleri toplayan çocuk "Kendi deneyini tasarla" bölümünü ve ustalık sertifikasını açar.
+**Deney defteri ve rozetler:** Çocuğun tahminleri ve sonuçları deftere yazılır. 18 rozet vardır; rozet topladıkça yeni Odug karakterleri açılır (Pofuduk, Aşçı, Doktor, Astronot ve Altın Odug). Bütün rozetleri toplayan çocuk "Kendi deneyini tasarla" bölümünü ve ustalık sertifikasını açar.
 
 **Yaş seviyeleri:** 3-5, 6-8 ve 9-12 yaş için anlatım değişir. Küçükler için kısa açıklamalar, büyükler için "Biraz daha derin" bölümleri vardır.
 
 **Ebeveyn köşesi:** Büyükler çocuğun yaşını, öğrenmesini istedikleri konuları ve hedefleri seçer; ana ekranda her gün buna göre bir öneri çıkar. Deney defterinin özeti, ilerleme ve günlük süre hatırlatması da buradadır. Her şey yalnız cihazda kalır.
 
 **Evren Yolculuğu:** Çocuk Odug'un roketiyle Dünya'dan görebildiğimiz evrenin kenarına 14 durakta uçar. Uzaklıklar her an gerçek ölçekle çizilir; altı soruyu bilen evren pasaportuna altı damga kazanır. Kıta haritası: Natural Earth (kamu malı).
+
+**Yüzer mi, batar mı?:** Çocuk 12 cismi suya sürükler, tahminini mühürler ve ne olduğunu görür. Suya tuz atınca yumurta yukarı çıkar.
+
+**Tahmin mührü:** Her deneyde tahmin deneyden önce mühürlenir; sonunda tahmin ile gerçek sonuç yan yana gelir. Seçilen Odug deney boyunca tepki verir.
 
 **Deney öner:** Aileler ebeveyn köşesinden başka derslerde ve konularda (matematik, Türkçe, sosyal bilgiler, sağlık ve daha fazlası) deney önerebilir. Öneri GitHub'da açılır; uygun bulunanlar güvenlik kontrolünden geçirilip sonraki sürümlere eklenir. Önerilenler: [deney önerileri](https://github.com/bar-ailesi/odug/issues?q=label%3A%22deney+%C3%B6nerisi%22).
 
